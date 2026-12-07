@@ -212,9 +212,9 @@
       <li><strong>Q</strong> — קבוצה סופית של מצבים חבויים.</li>
       <li><strong>θ</strong> — שלוש קבוצות הסתברויות:
         <ul>
-          <li>הסתברויות התחלה <span class="term">S<sub>k</sub> = P(H<sub>1</sub> = k)</span> — איזה מצב מתחילים בו.</li>
-          <li>הסתברויות מעבר <span class="term">A<sub>k,ℓ</sub> = P(H<sub>i+1</sub> = ℓ | H<sub>i</sub> = k)</span> — בדיוק כמו בשרשרת מרקוב רגילה.</li>
-          <li>הסתברויות פלט <span class="term">B<sub>k,a</sub> = P(X<sub>i</sub> = a | H<sub>i</sub> = k)</span> — מה הסיכוי לראות סמל <span class="term">a</span> בהינתן שהמצב הוא <span class="term">k</span>.</li>
+          <li>הסתברויות התחלה \(S_{k} = P(H_{1} = k)\) — איזה מצב מתחילים בו.</li>
+          <li>הסתברויות מעבר \(A_{k,\ell} = P(H_{i+1} = \ell | H_{i} = k)\) — בדיוק כמו בשרשרת מרקוב רגילה.</li>
+          <li>הסתברויות פלט \(B_{k,a} = P(X_{i} = a | H_{i} = k)\) — מה הסיכוי לראות סמל \(a\) בהינתן שהמצב הוא \(k\).</li>
         </ul>
       </li>
     </ul>
@@ -242,9 +242,9 @@
 <div class="box formula">
   <div class="box-head"><span class="icon">📐</span>הסתברות מסלול הסתברות־פלט יחד</div>
   <div class="box-body">
-    <p>נתון מסלול חבוי <span class="term">H<sub>1</sub>=h<sub>1</sub>, …, H<sub>n</sub>=h<sub>n</sub></span> וסדרת פלט <span class="term">X<sub>1</sub>=x<sub>1</sub>, …, X<sub>n</sub>=x<sub>n</sub></span>. ההסתברות המשותפת:</p>
+    <p>נתון מסלול חבוי \(H_{1}=h_{1}, \ldots , H_{n}=h_{n}\) וסדרת פלט \(X_{1}=x_{1}, \ldots , X_{n}=x_{n}\). ההסתברות המשותפת:</p>
     <p>$$P(X_1=x_1,\ldots,X_n=x_n,\ H_1=h_1,\ldots,H_n=h_n) = S_{h_1} \cdot B_{h_1,x_1} \cdot \prod_{i=1}^{n-1} A_{h_i,h_{i+1}} \cdot B_{h_{i+1},x_{i+1}}$$</p>
-    <p>הרעיון: כפלת ההסתברות להתחיל ב־<span class="term">h<sub>1</sub></span>, לפלוט <span class="term">x<sub>1</sub></span>, לעבור ל־<span class="term">h<sub>2</sub></span>, לפלוט <span class="term">x<sub>2</sub></span>, וכן הלאה.</p>
+    <p>הרעיון: כפלת ההסתברות להתחיל ב־\(h_{1}\), לפלוט \(x_{1}\), לעבור ל־\(h_{2}\), לפלוט \(x_{2}\), וכן הלאה.</p>
   </div>
 </div>
 
@@ -253,22 +253,22 @@
 <div class="box theory">
   <div class="box-head"><span class="icon">📘</span>מה ויטרבי פותר</div>
   <div class="box-body">
-    <p>בהינתן סדרת פלט <span class="term">x<sub>1</sub>, …, x<sub>n</sub></span>, נמצא את הסדרה החבויה <span class="term">h*<sub>1</sub>, …, h*<sub>n</sub></span> ש<strong>ממקסמת</strong> את ההסתברות המשותפת:</p>
+    <p>בהינתן סדרת פלט \(x_{1}, \ldots , x_{n}\), נמצא את הסדרה החבויה \(h^*_{1}, \ldots , h^*_{n}\) ש<strong>ממקסמת</strong> את ההסתברות המשותפת:</p>
     <p>$$h^* = \arg\max_{h_1,\ldots,h_n} P(X_1=x_1,\ldots,X_n=x_n,\ H_1=h_1,\ldots,H_n=h_n)$$</p>
-    <p>הפתרון הנאיבי (לעבור על כל הסדרות) — אקספוננציאלי <span class="term">|Q|<sup>n</sup></span>. ויטרבי משתמש בתכנון דינמי וירד ל־<span class="term">O(n·|Q|<sup>2</sup>)</span>.</p>
+    <p>הפתרון הנאיבי (לעבור על כל הסדרות) — אקספוננציאלי \(|Q|^{n}\). ויטרבי משתמש בתכנון דינמי וירד ל־\(O(n\cdot |Q|^{2})\).</p>
   </div>
 </div>
 
 <div class="box formula">
   <div class="box-head"><span class="icon">📐</span>אלגוריתם ויטרבי</div>
   <div class="box-body">
-    <p>נגדיר <span class="term">V<sub>i</sub>(ℓ)</span> = ההסתברות המקסימלית של תת־סדרה <span class="term">h<sub>1</sub>, …, h<sub>i</sub></span> שמסתיימת ב־<span class="term">ℓ</span>, יחד עם הפלט הנצפה עד שלב <span class="term">i</span>.</p>
+    <p>נגדיר \(V_{i}(\ell )\) = ההסתברות המקסימלית של תת־סדרה \(h_{1}, \ldots , h_{i}\) שמסתיימת ב־\(\ell\), יחד עם הפלט הנצפה עד שלב \(i\).</p>
     <p><strong>אתחול</strong> (i=1):</p>
     <p>$$V_1(\ell) = S_\ell \cdot B_{\ell,x_1}$$</p>
     <p><strong>צעד רקורסיבי</strong> (i = 1, …, n−1):</p>
     <p>$$V_{i+1}(\ell) = B_{\ell,x_{i+1}} \cdot \max_{k \in Q} \bigl\{ V_i(k) \cdot A_{k,\ell} \bigr\}$$</p>
     <p>$$P_{i+1}(\ell) = \arg\max_{k \in Q} \bigl\{ V_i(k) \cdot A_{k,\ell} \bigr\}$$</p>
-    <p><strong>שחזור (backtrace)</strong>: בוחרים את <span class="term">h*<sub>n</sub> = arg max V<sub>n</sub>(ℓ)</span>, ואז עוקבים אחורה <span class="term">h*<sub>i</sub> = P<sub>i+1</sub>(h*<sub>i+1</sub>)</span>.</p>
+    <p><strong>שחזור (backtrace)</strong>: בוחרים את \(h^*_{n} = \arg \max V_{n}(\ell )\), ואז עוקבים אחורה \(h^*_{i} = P_{i+1}(h^*_{i+1})\).</p>
   </div>
 </div>
 
@@ -286,16 +286,16 @@
 <div class="box theory">
   <div class="box-head"><span class="icon">📘</span>מה Forward פותר</div>
   <div class="box-body">
-    <p>בהינתן סדרת פלט <span class="term">x<sub>1</sub>, …, x<sub>n</sub></span>, נחשב את ההסתברות לקבל את הסדרה הזו <strong>על פני כל המסלולים האפשריים</strong>:</p>
+    <p>בהינתן סדרת פלט \(x_{1}, \ldots , x_{n}\), נחשב את ההסתברות לקבל את הסדרה הזו <strong>על פני כל המסלולים האפשריים</strong>:</p>
     <p>$$P(X_1=x_1, \ldots, X_n=x_n) = \sum_{h_1,\ldots,h_n} P(X_1=x_1,\ldots,X_n=x_n, H_1=h_1,\ldots,H_n=h_n)$$</p>
-    <p>שוב, סכימה ישירה אקספוננציאלית — Forward משתמש בתכנון דינמי דומה לויטרבי, עם <span class="term">∑</span> במקום <span class="term">max</span>.</p>
+    <p>שוב, סכימה ישירה אקספוננציאלית — Forward משתמש בתכנון דינמי דומה לויטרבי, עם \(\sum\) במקום \(\max\).</p>
   </div>
 </div>
 
 <div class="box formula">
   <div class="box-head"><span class="icon">📐</span>אלגוריתם Forward</div>
   <div class="box-body">
-    <p>נגדיר <span class="term">f<sub>i</sub>(ℓ) = P(X<sub>1</sub>=x<sub>1</sub>, …, X<sub>i</sub>=x<sub>i</sub>, H<sub>i</sub>=ℓ)</span>.</p>
+    <p>נגדיר \(f_{i}(\ell ) = P(X_{1}=x_{1}, \ldots , X_{i}=x_{i}, H_{i}=\ell )\).</p>
     <p><strong>אתחול</strong>:</p>
     <p>$$f_1(\ell) = S_\ell \cdot B_{\ell,x_1}$$</p>
     <p><strong>צעד רקורסיבי</strong>:</p>
@@ -315,7 +315,7 @@
         <tr><td>מה הסיכוי לפלט?</td><td>Forward</td><td class="num">∑</td></tr>
       </tbody>
     </table>
-    <p>אותה רקורסיה בדיוק, רק האופרטור שונה. ושניהם זקוקים לאותם נתונים: <span class="term">S, A, B</span>.</p>
+    <p>אותה רקורסיה בדיוק, רק האופרטור שונה. ושניהם זקוקים לאותם נתונים: \(S, A, B\).</p>
   </div>
 </div>
 
@@ -324,9 +324,9 @@
 <div class="box theory">
   <div class="box-head"><span class="icon">📘</span>מה Posterior פותר</div>
   <div class="box-body">
-    <p>בהינתן <strong>כל</strong> סדרת הפלט (גם זו שאחרי הזמן <span class="term">i</span>), מה ההסתברות שבזמן <span class="term">i</span> היינו במצב <span class="term">k</span>?</p>
+    <p>בהינתן <strong>כל</strong> סדרת הפלט (גם זו שאחרי הזמן \(i\)), מה ההסתברות שבזמן \(i\) היינו במצב \(k\)?</p>
     <p>$$P(H_i = k \mid X_1=x_1, \ldots, X_n=x_n) = \frac{P(X_1, \ldots, X_n, H_i = k)}{P(X_1, \ldots, X_n)}$$</p>
-    <p>שימוש: בכל זמן <span class="term">i</span> נבחר את המצב עם <span class="term">P</span> הגדול ביותר. <strong>שונה</strong> מויטרבי — ויטרבי מקסם את הסדרה כולה, Posterior מקסם מצב מצב.</p>
+    <p>שימוש: בכל זמן \(i\) נבחר את המצב עם \(P\) הגדול ביותר. <strong>שונה</strong> מויטרבי — ויטרבי מקסם את הסדרה כולה, Posterior מקסם מצב מצב.</p>
   </div>
 </div>
 
@@ -377,7 +377,7 @@
     <p>חשבו (בלי מחשב) מהו החיזוי עבור מצב רוחו של מודי. פרטו את כל החישובים. כיוון שיש רק 4 תצפיות — אין צורך ב־log.</p>
     <button class="reveal-btn" onclick="this.parentElement.parentElement.classList.toggle('open')">הצג פתרון</button>
     <div class="solution">
-      <p>נמשיך את החישוב מהדוגמה לעיל (3 שעות) — הוספנו אחרי <span class="term">V<sub>3</sub></span> עוד שלב.</p>
+      <p>נמשיך את החישוב מהדוגמה לעיל (3 שעות) — הוספנו אחרי \(V_{3}\) עוד שלב.</p>
       <p><strong>נזכיר את הערכים אחרי 3 שעות:</strong> <span class="term">V<sub>3</sub>(שמח) = 0.03136, V<sub>3</sub>(עצבני) = 0.01152</span>.</p>
       <p><strong>צעד 4 (x<sub>4</sub> = מחייך):</strong></p>
       <ul>
@@ -393,7 +393,7 @@
 <div class="box exercise">
   <div class="box-head"><span class="icon">📝</span>תרגיל 2 — חזרות אנדרו לפנטום (שאלה לדוגמה HMM)</div>
   <div class="box-body">
-    <p>אנדרו מקיים חזרות לשירים עבור מחזמר. יש 3 זמרים אפשריים, כל חזרה כוללת בין 0 ל־3 מהם. ביום שבו <span class="term">i</span> זמרים בחזרה, מספר העוזבים ביום למחרת מתפלג <span class="term">U{0, 1, …, i}</span> בדידה אחידה. ביום שבו <span class="term">j</span> זמרים <strong>לא</strong> בחזרה, מספר המצטרפים ביום למחרת מתפלג <span class="term">U{0, …, j}</span>. ביום הראשון כל 3 הזמרים השתתפו.</p>
+    <p>אנדרו מקיים חזרות לשירים עבור מחזמר. יש 3 זמרים אפשריים, כל חזרה כוללת בין 0 ל־3 מהם. ביום שבו \(i\) זמרים בחזרה, מספר העוזבים ביום למחרת מתפלג \(U\{0, 1, \ldots , i\}\) בדידה אחידה. ביום שבו \(j\) זמרים <strong>לא</strong> בחזרה, מספר המצטרפים ביום למחרת מתפלג \(U\{0, \ldots , j\}\). ביום הראשון כל 3 הזמרים השתתפו.</p>
     <p>כל שיר בחזרה הוא 'יפה מאד' או 'נהדר' לפי:</p>
     <ul>
       <li>פחות מ־2 זמרים ← תמיד 'יפה מאד'.</li>
@@ -403,12 +403,12 @@
     <p>נדגמו 3 החזרות הראשונות; השיר הראשון 'נהדר', השני 'נהדר', השלישי 'יפה מאד'. חזו בעזרת ויטרבי כמה זמרים בכל אחת מ־3 החזרות.</p>
     <button class="reveal-btn" onclick="this.parentElement.parentElement.classList.toggle('open')">הצג פתרון</button>
     <div class="solution">
-      <p><strong>1) שרשרת המעבר (A).</strong> מצבים <span class="term">Q = {0, 1, 2, 3}</span>. מ־<span class="term">i</span> זמרים: עוזבים <span class="term">L ~ U{0,…,i}</span>, מצטרפים <span class="term">J ~ U{0,…,3−i}</span>, <span class="term">L</span> ו־<span class="term">J</span> בלתי תלויים. המצב הבא <span class="term">i' = i − L + J</span>.</p>
-      <p>למשל מ־<span class="term">i=3</span>: <span class="term">L∈{0,1,2,3}</span> כל אחד בהסת׳ <span class="term">¼</span>, <span class="term">J=0</span> בודאות (אין מי שיצטרף). אז <span class="term">i' = 3 − L</span> מתפלג <span class="term">U{0,1,2,3}</span> בהסת׳ <span class="term">¼</span> לכל ערך.</p>
-      <p>למשל מ־<span class="term">i=0</span>: <span class="term">L=0</span>, <span class="term">J∈{0,1,2,3}</span> כל אחד <span class="term">¼</span>. <span class="term">i' = J</span> מתפלג <span class="term">U{0,1,2,3}</span>.</p>
-      <p>למשל מ־<span class="term">i=2</span>: <span class="term">L∈{0,1,2}</span> כל אחד <span class="term">⅓</span>, <span class="term">J∈{0,1}</span> כל אחד <span class="term">½</span>. <span class="term">i' = 2−L+J</span>; ערכים אפשריים <span class="term">{0,1,2,3}</span>.</p>
-      <p>מ־<span class="term">i=1</span>: <span class="term">L∈{0,1}</span> כל אחד <span class="term">½</span>, <span class="term">J∈{0,1,2}</span> כל אחד <span class="term">⅓</span>. <span class="term">i' = 1−L+J</span>.</p>
-      <p>מטריצת המעבר (שורה = מצב נוכחי <span class="term">i</span>, עמודה = מצב הבא):</p>
+      <p><strong>1) שרשרת המעבר (A).</strong> מצבים \(Q = \{0, 1, 2, 3\}\). מ־\(i\) זמרים: עוזבים \(L \sim U\{0,\ldots ,i\}\), מצטרפים \(J \sim U\{0,\ldots ,3-i\}\), \(L\) ו־\(J\) בלתי תלויים. המצב הבא \(i' = i - L + J\).</p>
+      <p>למשל מ־\(i=3\): \(L\in \{0,1,2,3\}\) כל אחד בהסת׳ \(\tfrac14\), \(J=0\) בודאות (אין מי שיצטרף). אז \(i' = 3 - L\) מתפלג \(U\{0,1,2,3\}\) בהסת׳ \(\tfrac14\) לכל ערך.</p>
+      <p>למשל מ־\(i=0\): \(L=0\), \(J\in \{0,1,2,3\}\) כל אחד \(\tfrac14\). \(i' = J\) מתפלג \(U\{0,1,2,3\}\).</p>
+      <p>למשל מ־\(i=2\): \(L\in \{0,1,2\}\) כל אחד \(\tfrac13\), \(J\in \{0,1\}\) כל אחד \(\tfrac12\). \(i' = 2-L+J\); ערכים אפשריים \(\{0,1,2,3\}\).</p>
+      <p>מ־\(i=1\): \(L\in \{0,1\}\) כל אחד \(\tfrac12\), \(J\in \{0,1,2\}\) כל אחד \(\tfrac13\). \(i' = 1-L+J\).</p>
+      <p>מטריצת המעבר (שורה = מצב נוכחי \(i\), עמודה = מצב הבא):</p>
       <table>
         <thead><tr><th></th><th>i'=0</th><th>i'=1</th><th>i'=2</th><th>i'=3</th></tr></thead>
         <tbody>
@@ -428,21 +428,21 @@
           <tr><td>i=3</td><td class="num">1</td><td class="num">0</td></tr>
         </tbody>
       </table>
-      <p><strong>3) ויטרבי.</strong> אתחול: ביום 1 כל 3 הזמרים, כלומר <span class="term">P(H<sub>1</sub>=3) = 1</span>. הפלט הראשון 'נהדר':</p>
-      <p><span class="term">V<sub>1</sub>(3) = 1 · 1 = 1</span>, <span class="term">V<sub>1</sub>(0) = V<sub>1</sub>(1) = V<sub>1</sub>(2) = 0</span>.</p>
-      <p><strong>צעד 2 (x<sub>2</sub> = N):</strong> רק מצבים שפולטים N בהסת׳ &gt; 0 רלוונטיים — i=2 (½) ו־i=3 (1). מה־"באים" — רק <span class="term">V<sub>1</sub>(3) = 1</span> חיובי.</p>
+      <p><strong>3) ויטרבי.</strong> אתחול: ביום 1 כל 3 הזמרים, כלומר \(P(H_{1}=3) = 1\). הפלט הראשון 'נהדר':</p>
+      <p>\(V_{1}(3) = 1 \cdot 1 = 1\), \(V_{1}(0) = V_{1}(1) = V_{1}(2) = 0\).</p>
+      <p><strong>צעד 2 (x<sub>2</sub> = N):</strong> רק מצבים שפולטים N בהסת׳ &gt; 0 רלוונטיים — i=2 (½) ו־i=3 (1). מה־"באים" — רק \(V_{1}(3) = 1\) חיובי.</p>
       <ul>
-        <li><span class="term">V<sub>2</sub>(2) = B<sub>2,N</sub> · V<sub>1</sub>(3) · A<sub>3,2</sub> = ½ · 1 · ¼ = ⅛ = 0.125</span></li>
-        <li><span class="term">V<sub>2</sub>(3) = 1 · 1 · ¼ = ¼ = 0.25</span></li>
+        <li>\(V_{2}(2) = B_{2,N} \cdot V_{1}(3) \cdot A_{3,2} = \tfrac12 \cdot 1 \cdot \tfrac14 = \tfrac18 = 0.125\)</li>
+        <li>\(V_{2}(3) = 1 \cdot 1 \cdot \tfrac14 = \tfrac14 = 0.25\)</li>
       </ul>
       <p><strong>צעד 3 (x<sub>3</sub> = Y):</strong> פולטים Y: i=0 (1), i=1 (1), i=2 (½), i=3 (0).</p>
       <ul>
-        <li><span class="term">V<sub>3</sub>(0) = 1 · max{0.125·⅙, 0.25·¼} = max{0.0208, 0.0625} = 0.0625</span> ← מ־i=3</li>
-        <li><span class="term">V<sub>3</sub>(1) = 1 · max{0.125·⅓, 0.25·¼} = max{0.0417, 0.0625} = 0.0625</span> ← מ־i=3</li>
-        <li><span class="term">V<sub>3</sub>(2) = ½ · max{0.125·⅓, 0.25·¼} = ½ · 0.0625 = 0.03125</span> ← מ־i=3</li>
-        <li><span class="term">V<sub>3</sub>(3) = 0 · ... = 0</span></li>
+        <li>\(V_{3}(0) = 1 \cdot \max \{0.125\cdot \tfrac16, 0.25\cdot \tfrac14\} = \max \{0.0208, 0.0625\} = 0.0625\) ← מ־i=3</li>
+        <li>\(V_{3}(1) = 1 \cdot \max \{0.125\cdot \tfrac13, 0.25\cdot \tfrac14\} = \max \{0.0417, 0.0625\} = 0.0625\) ← מ־i=3</li>
+        <li>\(V_{3}(2) = \tfrac12 \cdot \max \{0.125\cdot \tfrac13, 0.25\cdot \tfrac14\} = \tfrac12 \cdot 0.0625 = 0.03125\) ← מ־i=3</li>
+        <li>\(V_{3}(3) = 0 \cdot ... = 0\)</li>
       </ul>
-      <p><strong>שחזור:</strong> <span class="term">V<sub>3</sub>(0) = V<sub>3</sub>(1) = 0.0625</span> — תיקו! נחזיר את שתי האפשרויות (אם יש זמרים <span class="term">0</span> או <span class="term">1</span> בחזרה 3, מ־<span class="term">i<sub>2</sub>=3</span>, מ־<span class="term">i<sub>1</sub>=3</span>):</p>
+      <p><strong>שחזור:</strong> \(V_{3}(0) = V_{3}(1) = 0.0625\) — תיקו! נחזיר את שתי האפשרויות (אם יש זמרים \(0\) או \(1\) בחזרה 3, מ־\(i_{2}=3\), מ־\(i_{1}=3\)):</p>
       <p>סדרה אפשרית 1: <strong>3, 3, 0</strong>. סדרה אפשרית 2: <strong>3, 3, 1</strong>. שתיהן ממקסמות.</p>
       <p>אינטואיציה: 'נהדר' פעמיים ← כנראה היו 3 זמרים בחזרות 1, 2. ואז 'יפה מאד' ← לא 3 זמרים בחזרה 3.</p>
     </div>
@@ -452,19 +452,19 @@
 <div class="box exercise">
   <div class="box-head"><span class="icon">📝</span>תרגיל 3 — בעיית קונספט</div>
   <div class="box-body">
-    <p>בקזינו לא הוגן, יש קוביה הוגנת (פלט 1–6 בהסת׳ <span class="term">⅙</span>) וקוביה מוטה (פלט 6 בהסת׳ 0.5, שאר ב־0.1). מעבר מהוגנת למוטה: 0.05. ממוטה להוגנת: 0.1. ההתחלה הוגנת בהסת׳ 1.</p>
-    <p>(א) רשמו את <span class="term">A</span>, <span class="term">B</span>, <span class="term">S</span>. (ב) חשבו את <span class="term">V<sub>2</sub></span> אם הסדרה היא (6, 6). (ג) אם אנחנו רואים סדרה (6, 6, 6, 6, 6) — איזה מסלול אתם <strong>צופים</strong> שויטרבי יחזיר, ומדוע?</p>
+    <p>בקזינו לא הוגן, יש קוביה הוגנת (פלט 1–6 בהסת׳ \(\tfrac16\)) וקוביה מוטה (פלט 6 בהסת׳ 0.5, שאר ב־0.1). מעבר מהוגנת למוטה: 0.05. ממוטה להוגנת: 0.1. ההתחלה הוגנת בהסת׳ 1.</p>
+    <p>(א) רשמו את \(A\), \(B\), \(S\). (ב) חשבו את \(V_{2}\) אם הסדרה היא (6, 6). (ג) אם אנחנו רואים סדרה (6, 6, 6, 6, 6) — איזה מסלול אתם <strong>צופים</strong> שויטרבי יחזיר, ומדוע?</p>
     <button class="reveal-btn" onclick="this.parentElement.parentElement.classList.toggle('open')">הצג פתרון</button>
     <div class="solution">
-      <p><strong>(א)</strong> <span class="term">Q = {הוגנת, מוטה}</span>, <span class="term">Σ = {1,2,3,4,5,6}</span>.</p>
+      <p><strong>(א)</strong> <span class="term">Q = {הוגנת, מוטה}</span>, \(\Sigma = \{1,2,3,4,5,6\}\).</p>
       <p><span class="term">S<sub>הוגנת</sub> = 1, S<sub>מוטה</sub> = 0</span>.</p>
-      <p><span class="term">A</span>: <span class="term">A<sub>הוג,הוג</sub>=0.95, A<sub>הוג,מוט</sub>=0.05, A<sub>מוט,הוג</sub>=0.1, A<sub>מוט,מוט</sub>=0.9</span>.</p>
+      <p>\(A\): <span class="term">A<sub>הוג,הוג</sub>=0.95, A<sub>הוג,מוט</sub>=0.05, A<sub>מוט,הוג</sub>=0.1, A<sub>מוט,מוט</sub>=0.9</span>.</p>
       <p><span class="term">B<sub>הוג,6</sub>=⅙ ≈ 0.167, B<sub>מוט,6</sub>=0.5</span>.</p>
       <p><strong>(ב)</strong> <span class="term">V<sub>1</sub>(הוג) = 1 · ⅙ = 0.167, V<sub>1</sub>(מוט) = 0 · 0.5 = 0</span>.</p>
       <p><span class="term">V<sub>2</sub>(הוג) = ⅙ · max{0.167·0.95, 0·0.1} = ⅙ · 0.159 = 0.0265</span>.</p>
       <p><span class="term">V<sub>2</sub>(מוט) = 0.5 · max{0.167·0.05, 0·0.9} = 0.5 · 0.00833 = 0.00417</span>.</p>
       <p>אחרי 2 שלבים — עדיין הוגנת מובילה.</p>
-      <p><strong>(ג)</strong> ההסת׳ ה־apriori להישאר הוגנת היא מאוד גבוהה (0.95), אבל הסת׳ ה־conditional לראות 6 חמש פעמים ברצף בקובייה הוגנת היא <span class="term">(⅙)<sup>5</sup> ≈ 0.00013</span>; במוטה <span class="term">0.5<sup>5</sup> = 0.03125</span> — פי 240. בשלב מסוים העובדה שראינו רצף ארוך של 6 גוברת על אינרציית המעבר. ויטרבי כנראה יצביע על <strong>מוטה</strong> מהשלב השני־שלישי והלאה.</p>
+      <p><strong>(ג)</strong> ההסת׳ ה־apriori להישאר הוגנת היא מאוד גבוהה (0.95), אבל הסת׳ ה־conditional לראות 6 חמש פעמים ברצף בקובייה הוגנת היא \((\tfrac16)^{5} \approx 0.00013\); במוטה \(0.5^{5} = 0.03125\) — פי 240. בשלב מסוים העובדה שראינו רצף ארוך של 6 גוברת על אינרציית המעבר. ויטרבי כנראה יצביע על <strong>מוטה</strong> מהשלב השני־שלישי והלאה.</p>
     </div>
   </div>
 </div>

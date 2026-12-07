@@ -208,10 +208,10 @@
   <div class="box-body">
     <ul>
       <li><strong>אוכלוסייה</strong> — כל הפרטים בעלי התכונה הנחקרת.</li>
-      <li><strong>פרמטר</strong> — גודל המאפיין את האוכלוסייה ואינו ידוע. אותיות יווניות: <span class="term">μ, σ, p</span>.</li>
+      <li><strong>פרמטר</strong> — גודל המאפיין את האוכלוסייה ואינו ידוע. אותיות יווניות: \(\mu , \sigma , p\).</li>
       <li><strong>מדגם</strong> — תת־קבוצה אקראית מהאוכלוסייה.</li>
-      <li><strong>סטטיסטי</strong> — כל חישוב שנעשה על המדגם. אותיות לטיניות: <span class="term">X̄, S, P̂</span>.</li>
-      <li><strong>אומד</strong> — סטטיסטי שמשמש לאמידת פרמטר באוכלוסייה. למשל <span class="term">X̄</span> אומד את <span class="term">μ</span>.</li>
+      <li><strong>סטטיסטי</strong> — כל חישוב שנעשה על המדגם. אותיות לטיניות: \(\bar{X}, S, \hat{P}\).</li>
+      <li><strong>אומד</strong> — סטטיסטי שמשמש לאמידת פרמטר באוכלוסייה. למשל \(\bar{X}\) אומד את \(\mu\).</li>
     </ul>
     <p>הסקה סטטיסטית כוללת שני ענפים: <strong>אמידה</strong> (להעריך את ערך הפרמטר) ו<strong>בדיקת השערות</strong> (להחליט אם הנחה מסוימת על הפרמטר נכונה).</p>
   </div>
@@ -222,12 +222,12 @@
 <div class="box theory">
   <div class="box-head"><span class="icon">📘</span>H₀ נגד H₁</div>
   <div class="box-body">
-    <p><strong>השערת האפס <span class="term">H<sub>0</sub></span></strong> — "שום דבר מעניין לא קורה". המצב הקיים, המצב הסטנדרטי, מה שמתחרים מנסים להפריך. נטל ההוכחה <strong>תמיד</strong> על מי שטוען נגדה.</p>
-    <p><strong>השערת המחקר <span class="term">H<sub>1</sub></span></strong> — מה שמישהו טוען שמתרחש (משהו חדש, שונה, יוצא דופן).</p>
+    <p><strong>השערת האפס \(H_{0}\)</strong> — "שום דבר מעניין לא קורה". המצב הקיים, המצב הסטנדרטי, מה שמתחרים מנסים להפריך. נטל ההוכחה <strong>תמיד</strong> על מי שטוען נגדה.</p>
+    <p><strong>השערת המחקר \(H_{1}\)</strong> — מה שמישהו טוען שמתרחש (משהו חדש, שונה, יוצא דופן).</p>
     <p>שתי החלטות אפשריות בלבד:</p>
     <ol>
-      <li><strong>דחיית <span class="term">H<sub>0</sub></span></strong> — מסיקים ש־<span class="term">H<sub>1</sub></span> נכונה.</li>
-      <li><strong>אי־דחיית <span class="term">H<sub>0</sub></span></strong> — לא מספיק ראיות; נשארים עם <span class="term">H<sub>0</sub></span>. <em>זה לא בהכרח אומר ש־<span class="term">H<sub>0</sub></span> נכונה!</em> רק שאין מספיק ראיות נגדה.</li>
+      <li><strong>דחיית \(H_{0}\)</strong> — מסיקים ש־\(H_{1}\) נכונה.</li>
+      <li><strong>אי־דחיית \(H_{0}\)</strong> — לא מספיק ראיות; נשארים עם \(H_{0}\). <em>זה לא בהכרח אומר ש־\(H_{0}\) נכונה!</em> רק שאין מספיק ראיות נגדה.</li>
     </ol>
   </div>
 </div>
@@ -244,8 +244,8 @@
 <div class="box theory">
   <div class="box-head"><span class="icon">📘</span>החלוקה הקריטית</div>
   <div class="box-body">
-    <p><strong>אזור דחייה <span class="term">C</span></strong> — אוסף תוצאות המדגם שעבורן <strong>נדחה</strong> את <span class="term">H<sub>0</sub></span>.</p>
-    <p><strong>אזור קבלה <span class="term">C̄</span></strong> — אוסף תוצאות המדגם שעבורן <strong>לא נדחה</strong> את <span class="term">H<sub>0</sub></span>.</p>
+    <p><strong>אזור דחייה \(C\)</strong> — אוסף תוצאות המדגם שעבורן <strong>נדחה</strong> את \(H_{0}\).</p>
+    <p><strong>אזור קבלה \(\bar{C}\)</strong> — אוסף תוצאות המדגם שעבורן <strong>לא נדחה</strong> את \(H_{0}\).</p>
     <p>כל מדגם אפשרי נופל באחד מהשניים. <strong>החלטה על אזור הדחייה היא בעצם החלטה על המבחן עצמו</strong>.</p>
   </div>
 </div>
@@ -369,8 +369,8 @@
 <div class="box example">
   <div class="box-head"><span class="icon">💡</span>דוגמה — סארק או מייקל</div>
   <div class="box-body">
-    <p>זמן המדיטציה היומי של מייקל מתפלג <span class="term">X ~ N(20, 9)</span>, ושל סארק <span class="term">Y ~ N(30, 1)</span> (השונויות, לא סטיות תקן).</p>
-    <p>טילי רשמה זמן ולא יודעת של מי. <span class="term">H<sub>0</sub>:</span> סארק. <span class="term">H<sub>1</sub>:</span> מייקל. אזור דחייה: <span class="term">C = {זמן ≤ 28}</span>.</p>
+    <p>זמן המדיטציה היומי של מייקל מתפלג \(X \sim N(20, 9)\), ושל סארק \(Y \sim N(30, 1)\) (השונויות, לא סטיות תקן).</p>
+    <p>טילי רשמה זמן ולא יודעת של מי. \(H_{0}:\) סארק. \(H_{1}:\) מייקל. אזור דחייה: <span class="term">C = {זמן ≤ 28}</span>.</p>
     <p><strong>α</strong> = P<sub>סארק</sub>(זמן ≤ 28) = P(Z ≤ (28−30)/1) = P(Z ≤ −2) = Φ(−2) ≈ <strong>0.0228</strong>.</p>
     <p><strong>β</strong> = P<sub>מייקל</sub>(זמן &gt; 28) = P(Z &gt; (28−20)/3) = P(Z &gt; 2.67) = 1 − Φ(2.67) ≈ <strong>0.0038</strong>.</p>
     <p><strong>עוצמה</strong> = 1 − β ≈ 0.9962. מבחן מצוין: שתי הטעויות נמוכות. הסיבה: ההתפלגויות מופרדות היטב (בעיקר בגלל ה־σ של סארק שהיא קטנה — σ=1).</p>
@@ -382,13 +382,13 @@
 <div class="box theory">
   <div class="box-head"><span class="icon">📘</span>איך למצוא את המבחן בעל העוצמה המקסימלית</div>
   <div class="box-body">
-    <p>נתון מדגם <span class="term">X<sub>1</sub>, …, X<sub>n</sub></span>, ופונקציית הנראות <span class="term">L</span>. ההשערות:</p>
+    <p>נתון מדגם \(X_{1}, \ldots , X_{n}\), ופונקציית הנראות \(L\). ההשערות:</p>
     <p>$$H_0: L = L_0 \quad,\quad H_1: L = L_1$$</p>
     <p><strong>יחס הנראות:</strong></p>
     <p>$$\lambda(X_1, \ldots, X_n) = \frac{L_{H_1}(X_1, \ldots, X_n)}{L_{H_0}(X_1, \ldots, X_n)}$$</p>
     <p><strong>הלמה (Neyman−Pearson):</strong> המבחן בעל העוצמה המקסימלית, מבין כל המבחנים עם רמת מובהקות ≤ α, הוא:</p>
     <p>$$C = \{ \lambda(X_1, \ldots, X_n) > K \}$$</p>
-    <p>כאשר <span class="term">K</span> נקבע כך ש־<span class="term">P<sub>H<sub>0</sub></sub>(λ &gt; K) = α</span>.</p>
+    <p>כאשר \(K\) נקבע כך ש־\(P_{H_{0}}(\lambda &gt; K) = \alpha\).</p>
     <p><strong>אינטואיציה:</strong> דחה כאשר ההסת׳ של המדגם תחת H₁ הרבה יותר גדולה מתחת H₀ — אז המדגם "מעיד נגד" H₀.</p>
   </div>
 </div>
@@ -401,8 +401,8 @@
     <p>במקום לקבוע אזור דחייה מראש, אפשר לחשב את <strong>p-value</strong>: ההסת׳ לקבל תוצאה כפי שהתקבלה במדגם <strong>או קיצונית ממנה</strong>, תחת הנחת H₀.</p>
     <p>כלל ההחלטה השקול:</p>
     <ul>
-      <li><span class="term">p.v ≤ α</span> ← דחה את H₀.</li>
-      <li><span class="term">p.v &gt; α</span> ← אל תדחה את H₀.</li>
+      <li>\(\text{p.v} \le \alpha\) ← דחה את H₀.</li>
+      <li>\(\text{p.v} &gt; \alpha\) ← אל תדחה את H₀.</li>
     </ul>
     <p><strong>היתרון של p-value</strong>: הוא קיצוניות־רציפה. p=0.049 ו־p=0.001 שניהם דוחים ב־α=0.05, אבל השני הרבה יותר חזק.</p>
   </div>
@@ -414,12 +414,12 @@
   <div class="box-head"><span class="icon">📝</span>תרגיל 1 — ניסוח השערות (תרגיל בית 6, שאלה 1: דוגמת מודי 4 שעות)</div>
   <div class="box-body">
     <p>חברת תרופות טוענת שהיא ייצרה תרופה שמקצרת את זמן ההחלמה משפעת (התוחלת המקורית: שבוע, σ = 2 ימים).</p>
-    <p>(א) רשמו את <span class="term">H<sub>0</sub></span> ואת <span class="term">H<sub>1</sub></span>. (ב) מה המשמעות של טעות מסוג ראשון? (ג) של טעות מסוג שני?</p>
+    <p>(א) רשמו את \(H_{0}\) ואת \(H_{1}\). (ב) מה המשמעות של טעות מסוג ראשון? (ג) של טעות מסוג שני?</p>
     <button class="reveal-btn" onclick="this.parentElement.parentElement.classList.toggle('open')">הצג פתרון</button>
     <div class="solution">
       <p>(א) הטענה היא של החברה (משהו חדש קורה) ← היא <strong>H<sub>1</sub></strong>:</p>
-      <p><span class="term">H<sub>0</sub>: μ = 7</span> (התרופה לא משנה כלום)</p>
-      <p><span class="term">H<sub>1</sub>: μ &lt; 7</span> (זמן ההחלמה התקצר)</p>
+      <p>\(H_{0}: \mu = 7\) (התרופה לא משנה כלום)</p>
+      <p>\(H_{1}: \mu &lt; 7\) (זמן ההחלמה התקצר)</p>
       <p>(ב) <strong>טעות מסוג ראשון</strong>: דחינו את H₀ למרות שהיא נכונה. כלומר נכריז שהתרופה עובדת — אבל בעצם היא לא. תוצאה: התרופה תאושר לשיווק לחינם, אנשים יקבלו אותה לחינם, ואין שיפור. הסת׳ = α.</p>
       <p>(ג) <strong>טעות מסוג שני</strong>: לא דחינו את H₀ למרות שהיא לא נכונה. התרופה עובדת — אבל לא הכרזנו על זה. תוצאה: תרופה מועילה לא מאושרת, אנשים סובלים יותר זמן. הסת׳ = β.</p>
     </div>
@@ -432,8 +432,8 @@
     <p>במערכת המשפט מקובלת חזקת החפות: נאשם חף מפשע עד שהוכחה אשמתו. נסחו את H₀, H₁, ושני סוגי הטעויות.</p>
     <button class="reveal-btn" onclick="this.parentElement.parentElement.classList.toggle('open')">הצג פתרון</button>
     <div class="solution">
-      <p><span class="term">H<sub>0</sub>:</span> הנאשם חף מפשע (זה ה"מצב ההתחלתי" — נטל ההוכחה על התביעה).</p>
-      <p><span class="term">H<sub>1</sub>:</span> הנאשם אשם.</p>
+      <p>\(H_{0}:\) הנאשם חף מפשע (זה ה"מצב ההתחלתי" — נטל ההוכחה על התביעה).</p>
+      <p>\(H_{1}:\) הנאשם אשם.</p>
       <p><strong>טעות מסוג ראשון</strong>: הרשענו חף מפשע. <em>זה החמור יותר בעיני המשפט — לכן הסת׳ α קטנה מאוד</em>.</p>
       <p><strong>טעות מסוג שני</strong>: זיכינו אשם.</p>
       <p>סדר העדיפויות במערכת המשפט: עדיף לזכות אשם (β) מאשר להרשיע חף (α). זה אומר במונחים סטטיסטיים: α נמוכה מאוד, גם אם המחיר הוא β גבוה יותר.</p>
@@ -445,17 +445,17 @@
   <div class="box-head"><span class="icon">📝</span>תרגיל 3 — חישוב α, β, π (תרגיל בית 6, שאלה 2)</div>
   <div class="box-body">
     <p>על מדף הספרים של ורד 5 ספרים של ג'יין אוסטן; אחד מהם 'גאווה ודעה קדומה' — האהוב עליה. ורד בוחרת באקראי עד שתמצא את הספר האהוב.</p>
-    <p><span class="term">H<sub>0</sub>:</span> בחירה <strong>ללא</strong> החזרה. <span class="term">H<sub>1</sub>:</span> בחירה <strong>עם</strong> החזרה.</p>
-    <p>אזור דחייה: <span class="term">C = {X &gt; 2}</span> (יותר מ־2 בחירות ← עם החזרה).</p>
+    <p>\(H_{0}:\) בחירה <strong>ללא</strong> החזרה. \(H_{1}:\) בחירה <strong>עם</strong> החזרה.</p>
+    <p>אזור דחייה: \(C = \{X &gt; 2\}\) (יותר מ־2 בחירות ← עם החזרה).</p>
     <p>חשבו α ו־β.</p>
     <button class="reveal-btn" onclick="this.parentElement.parentElement.classList.toggle('open')">הצג פתרון</button>
     <div class="solution">
-      <p><span class="term">X</span> = מספר הבחירות עד שמוצאים את הספר האהוב.</p>
-      <p><strong>תחת H<sub>0</sub> (ללא החזרה):</strong> <span class="term">X</span> מתפלג אחיד על <span class="term">{1, 2, 3, 4, 5}</span> בהסת׳ <span class="term">⅕</span> כל אחד.</p>
-      <p>α = P<sub>H<sub>0</sub></sub>(X &gt; 2) = P(X ∈ {3, 4, 5}) = <span class="term">⅗ = 0.6</span>. <em>α גבוהה מאוד</em> — אזור דחייה רע.</p>
-      <p><strong>תחת H<sub>1</sub> (עם החזרה):</strong> בכל ניסיון הסת׳ ¹⁄₅ למצוא. <span class="term">X ~ G(0.2)</span> גיאומטרית. <span class="term">P(X = k) = (0.8)<sup>k−1</sup> · 0.2</span>.</p>
-      <p>β = P<sub>H<sub>1</sub></sub>(X ≤ 2) = P(X=1) + P(X=2) = 0.2 + 0.16 = <span class="term">0.36</span>.</p>
-      <p>אזור דחייה רע — שתי הטעויות גבוהות. שיפור אפשרי: דרוש <span class="term">X &gt; 5</span> כדי לדחות H₀ (כי תחת H₀ זה <strong>בלתי אפשרי</strong> — α=0). אבל זה יעלה את β מאוד.</p>
+      <p>\(X\) = מספר הבחירות עד שמוצאים את הספר האהוב.</p>
+      <p><strong>תחת H<sub>0</sub> (ללא החזרה):</strong> \(X\) מתפלג אחיד על \(\{1, 2, 3, 4, 5\}\) בהסת׳ \(\tfrac15\) כל אחד.</p>
+      <p>α = P<sub>H<sub>0</sub></sub>(X &gt; 2) = P(X ∈ {3, 4, 5}) = \(\tfrac35 = 0.6\). <em>α גבוהה מאוד</em> — אזור דחייה רע.</p>
+      <p><strong>תחת H<sub>1</sub> (עם החזרה):</strong> בכל ניסיון הסת׳ ¹⁄₅ למצוא. \(X \sim G(0.2)\) גיאומטרית. \(P(X = k) = (0.8)^{k-1} \cdot 0.2\).</p>
+      <p>β = P<sub>H<sub>1</sub></sub>(X ≤ 2) = P(X=1) + P(X=2) = 0.2 + 0.16 = \(0.36\).</p>
+      <p>אזור דחייה רע — שתי הטעויות גבוהות. שיפור אפשרי: דרוש \(X &gt; 5\) כדי לדחות H₀ (כי תחת H₀ זה <strong>בלתי אפשרי</strong> — α=0). אבל זה יעלה את β מאוד.</p>
     </div>
   </div>
 </div>

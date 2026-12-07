@@ -206,15 +206,15 @@
 <div class="box theory">
   <div class="box-head"><span class="icon">📘</span>הסיטואציה</div>
   <div class="box-body">
-    <p>נתון משתנה מקרי שיכול לקבל ערכים ב־<span class="term">k</span> קטגוריות. החוקר טוען שההתפלגות שלהן היא <span class="term">(p<sub>1</sub>, …, p<sub>k</sub>)</span> מסוימת. נדגום <span class="term">n</span> תצפיות, ונספור את השכיחות בכל קטגוריה.</p>
-    <p><strong>H<sub>0</sub>:</strong> ההתפלגות היא <span class="term">(p<sub>1</sub>, …, p<sub>k</sub>)</span>. <strong>H<sub>1</sub>:</strong> ההתפלגות שונה.</p>
+    <p>נתון משתנה מקרי שיכול לקבל ערכים ב־\(k\) קטגוריות. החוקר טוען שההתפלגות שלהן היא \((p_{1}, \ldots , p_{k})\) מסוימת. נדגום \(n\) תצפיות, ונספור את השכיחות בכל קטגוריה.</p>
+    <p><strong>H<sub>0</sub>:</strong> ההתפלגות היא \((p_{1}, \ldots , p_{k})\). <strong>H<sub>1</sub>:</strong> ההתפלגות שונה.</p>
   </div>
 </div>
 
 <div class="box formula">
   <div class="box-head"><span class="icon">📐</span>סטטיסטי המבחן</div>
   <div class="box-body">
-    <p>נסמן <span class="term">O<sub>i</sub></span> = מספר התצפיות בקטגוריה <span class="term">i</span> במדגם (Observed). תחת H<sub>0</sub>, הציפייה היא:</p>
+    <p>נסמן \(O_{i}\) = מספר התצפיות בקטגוריה \(i\) במדגם (Observed). תחת H<sub>0</sub>, הציפייה היא:</p>
     <p>$$E_i = p_i \cdot n$$</p>
     <p>סטטיסטי המבחן:</p>
     <p>$$\chi^2_s = \sum_{i=1}^k \frac{(O_i - E_i)^2}{E_i} \sim_{H_0} \chi^2_{k-1}$$</p>
@@ -265,7 +265,7 @@
 <div class="box warn">
   <div class="box-head"><span class="icon">⚠️</span>תנאי תקפות</div>
   <div class="box-body">
-    <p>המבחן מבוסס על קירוב נורמלי לבינום (כל <span class="term">O<sub>i</sub></span> בינומית). דרישה: <strong>בכל תא של ה־Expected</strong> ערך ≥ 5. אם לא — מאחדים קטגוריות ומקטינים את <span class="term">k</span>.</p>
+    <p>המבחן מבוסס על קירוב נורמלי לבינום (כל \(O_{i}\) בינומית). דרישה: <strong>בכל תא של ה־Expected</strong> ערך ≥ 5. אם לא — מאחדים קטגוריות ומקטינים את \(k\).</p>
   </div>
 </div>
 
@@ -274,11 +274,11 @@
   <div class="box-body">
     <ol>
       <li>בניית טבלת Observed מהמדגם.</li>
-      <li>בניית טבלת Expected: <span class="term">E<sub>i</sub> = p<sub>i</sub> · n</span>.</li>
-      <li>וודא <span class="term">E<sub>i</sub> ≥ 5</span> בכל תא.</li>
-      <li>חישוב <span class="term">χ²<sub>s</sub></span>.</li>
-      <li>חישוב <span class="term">p.v = P(χ²<sub>k−1</sub> ≥ χ²<sub>s</sub>)</span> מטבלה או scipy.</li>
-      <li>השוואה ל־α. אם <span class="term">p.v ≤ α</span> ← דחה.</li>
+      <li>בניית טבלת Expected: \(E_{i} = p_{i} \cdot n\).</li>
+      <li>וודא \(E_{i} \ge 5\) בכל תא.</li>
+      <li>חישוב \(\chi ^{2}_{s}\).</li>
+      <li>חישוב \(\text{p.v} = P(\chi ^{2}_{k-1} \ge \chi ^{2}_{s})\) מטבלה או scipy.</li>
+      <li>השוואה ל־α. אם \(\text{p.v} \le \alpha\) ← דחה.</li>
     </ol>
   </div>
 </div>
@@ -288,29 +288,29 @@
 <div class="box theory">
   <div class="box-head"><span class="icon">📘</span>הסיטואציה</div>
   <div class="box-body">
-    <p>נתון מדגם של n תצפיות, בכל אחת שני משתנים שמיים. משתנה A עם <span class="term">r</span> קטגוריות, משתנה B עם <span class="term">c</span> קטגוריות. השאלה: האם A ו־B בלתי־תלויים?</p>
+    <p>נתון מדגם של n תצפיות, בכל אחת שני משתנים שמיים. משתנה A עם \(r\) קטגוריות, משתנה B עם \(c\) קטגוריות. השאלה: האם A ו־B בלתי־תלויים?</p>
     <p><strong>H<sub>0</sub>:</strong> A ו־B בלתי־תלויים. <strong>H<sub>1</sub>:</strong> תלויים.</p>
-    <p>תזכורת: A ו־B בלתי־תלויים ⇔ <span class="term">P(A<sub>i</sub> ∩ B<sub>j</sub>) = P(A<sub>i</sub>) · P(B<sub>j</sub>)</span> לכל (i, j).</p>
+    <p>תזכורת: A ו־B בלתי־תלויים ⇔ \(P(A_{i} \cap B_{j}) = P(A_{i}) \cdot P(B_{j})\) לכל (i, j).</p>
   </div>
 </div>
 
 <div class="box formula">
   <div class="box-head"><span class="icon">📐</span>חישוב Expected מתחת ל־H<sub>0</sub></div>
   <div class="box-body">
-    <p>נסמן <span class="term">O<sub>i,j</sub></span> = שכיחות בצירוף <span class="term">(A<sub>i</sub>, B<sub>j</sub>)</span> במדגם. תחת H<sub>0</sub>:</p>
+    <p>נסמן \(O_{i,j}\) = שכיחות בצירוף \((A_{i}, B_{j})\) במדגם. תחת H<sub>0</sub>:</p>
     <p>$$E_{i,j} = \frac{(\text{סכום שורה }i)(\text{סכום עמודה }j)}{\text{סך הכל }n}$$</p>
     <p>(זה ההסת׳ של A<sub>i</sub> כפול הסת׳ של B<sub>j</sub>, כפול n.)</p>
     <p>סטטיסטי המבחן:</p>
     <p>$$\chi^2_s = \sum_{i=1}^r \sum_{j=1}^c \frac{(O_{i,j} - E_{i,j})^2}{E_{i,j}} \sim_{H_0} \chi^2_{(r-1)(c-1)}$$</p>
-    <p>דרגות חופש: <span class="term">(r−1)(c−1)</span>. אינטואיציה: ברגע שמילאת <span class="term">(r−1)·(c−1)</span> תאים, השאר נקבעים מסכומי השורות והעמודות.</p>
-    <p>p-value: <span class="term">P(χ²<sub>(r−1)(c−1)</sub> ≥ χ²<sub>s</sub>)</span>. שוב — חד־צדדי ימני.</p>
+    <p>דרגות חופש: \((r-1)(c-1)\). אינטואיציה: ברגע שמילאת \((r-1)\cdot (c-1)\) תאים, השאר נקבעים מסכומי השורות והעמודות.</p>
+    <p>p-value: \(P(\chi ^{2}_{(r-1)(c-1)} \ge \chi ^{2}_{s})\). שוב — חד־צדדי ימני.</p>
   </div>
 </div>
 
 <h2>3 · ערכים קריטיים — חי בריבוע</h2>
 
 <div class="box summary">
-  <div class="box-head"><span class="icon">📋</span>טבלה מקוצרת (ערכים קריטיים <span class="term">χ²<sub>df, 0.95</sub></span> ו־<span class="term">χ²<sub>df, 0.99</sub></span>)</div>
+  <div class="box-head"><span class="icon">📋</span>טבלה מקוצרת (ערכים קריטיים \(\chi ^{2}_{\text{df}, 0.95}\) ו־\(\chi ^{2}_{\text{df}, 0.99}\))</div>
   <div class="box-body">
     <table>
       <thead><tr><th>df</th><th>α=0.05</th><th>α=0.01</th></tr></thead>
@@ -325,7 +325,7 @@
         <tr><td class="num">10</td><td class="num">18.307</td><td class="num">23.209</td></tr>
       </tbody>
     </table>
-    <p>אם <span class="term">χ²<sub>s</sub> &gt;</span> ערך קריטי ← דחייה.</p>
+    <p>אם \(\chi ^{2}_{s} &gt;\) ערך קריטי ← דחייה.</p>
   </div>
 </div>
 
@@ -337,9 +337,9 @@
     <p>מנדל מצא: 315 עגול־צהוב, 108 עגול־ירוק, 101 מקומט־צהוב, 32 מקומט־ירוק. לפי התיאוריה: יחס 9:3:3:1. בדקו טיב התאמה ברמת מובהקות 5%.</p>
     <button class="reveal-btn" onclick="this.parentElement.parentElement.classList.toggle('open')">הצג פתרון</button>
     <div class="solution">
-      <p>סה"כ <span class="term">n = 315 + 108 + 101 + 32 = 556</span>.</p>
-      <p>הסת׳ צפויות: <span class="term">9/16, 3/16, 3/16, 1/16</span>.</p>
-      <p>Expected: <span class="term">E<sub>1</sub> = 556·9/16 = 312.75, E<sub>2</sub> = E<sub>3</sub> = 556·3/16 = 104.25, E<sub>4</sub> = 556·1/16 = 34.75</span>.</p>
+      <p>סה"כ \(n = 315 + 108 + 101 + 32 = 556\).</p>
+      <p>הסת׳ צפויות: \(9/16, 3/16, 3/16, 1/16\).</p>
+      <p>Expected: \(E_{1} = 556\cdot 9/16 = 312.75, E_{2} = E_{3} = 556\cdot 3/16 = 104.25, E_{4} = 556\cdot 1/16 = 34.75\).</p>
       <p>בכל תא E ≥ 5 ✓.</p>
       <table>
         <thead><tr><th>קטגוריה</th><th>O</th><th>E</th><th>(O−E)²/E</th></tr></thead>
@@ -350,8 +350,8 @@
           <tr><td>מקומט ירוק</td><td class="num">32</td><td class="num">34.75</td><td class="num">0.2176</td></tr>
         </tbody>
       </table>
-      <p><span class="term">χ²<sub>s</sub> = 0.0162 + 0.1349 + 0.1014 + 0.2176 ≈ 0.470</span></p>
-      <p>df = k − 1 = 3. קריטי <span class="term">χ²<sub>3, 0.95</sub> = 7.815</span>. <span class="term">0.470 ≪ 7.815</span> ← <strong>לא דוחים</strong>. הנתונים מתאימים מצוין למודל של מנדל.</p>
+      <p>\(\chi ^{2}_{s} = 0.0162 + 0.1349 + 0.1014 + 0.2176 \approx 0.470\)</p>
+      <p>df = k − 1 = 3. קריטי \(\chi ^{2}_{3, 0.95} = 7.815\). \(0.470 \ll 7.815\) ← <strong>לא דוחים</strong>. הנתונים מתאימים מצוין למודל של מנדל.</p>
       <p>(p-value ≈ 0.925 — התאמה כל כך טובה שיש חושדים שמנדל "ביישר" את הנתונים. אבל זה דיון לקורס היסטוריה של המדע.)</p>
     </div>
   </div>
@@ -381,9 +381,9 @@
         </tbody>
       </table>
       <p>בכל תא E ≥ 5 ✓.</p>
-      <p><span class="term">χ²<sub>s</sub> = (60−55)²/55 + (30−30)²/30 + (10−15)²/15 + (50−55)²/55 + (30−30)²/30 + (20−15)²/15</span></p>
-      <p><span class="term">= 25/55 + 0 + 25/15 + 25/55 + 0 + 25/15 = 0.4545 + 1.6667 + 0.4545 + 1.6667 ≈ 4.242</span></p>
-      <p>df = (r−1)(c−1) = 1·2 = 2. קריטי <span class="term">χ²<sub>2, 0.95</sub> = 5.991</span>. <span class="term">4.242 &lt; 5.991</span> ← <strong>לא דוחים</strong>. אין מספיק ראיות לתלות.</p>
+      <p>\(\chi ^{2}_{s} = (60-55)^{2}/55 + (30-30)^{2}/30 + (10-15)^{2}/15 + (50-55)^{2}/55 + (30-30)^{2}/30 + (20-15)^{2}/15\)</p>
+      <p>\(= 25/55 + 0 + 25/15 + 25/55 + 0 + 25/15 = 0.4545 + 1.6667 + 0.4545 + 1.6667 \approx 4.242\)</p>
+      <p>df = (r−1)(c−1) = 1·2 = 2. קריטי \(\chi ^{2}_{2, 0.95} = 5.991\). \(4.242 &lt; 5.991\) ← <strong>לא דוחים</strong>. אין מספיק ראיות לתלות.</p>
       <p>(p-value ≈ 0.120 — מאשר scipy שראינו בהרצאה.)</p>
     </div>
   </div>
@@ -414,15 +414,15 @@
       </table>
       <p>בכל תא E ≥ 5 ✓.</p>
       <p><strong>חישוב הסטטיסטי:</strong></p>
-      <p><span class="term">χ²<sub>s</sub> = (60−48)²/48 + (60−72)²/72 + (20−32)²/32 + (60−48)²/48</span></p>
-      <p><span class="term">= 144/48 + 144/72 + 144/32 + 144/48 = 3 + 2 + 4.5 + 3 = 12.5</span></p>
+      <p>\(\chi ^{2}_{s} = (60-48)^{2}/48 + (60-72)^{2}/72 + (20-32)^{2}/32 + (60-48)^{2}/48\)</p>
+      <p>\(= 144/48 + 144/72 + 144/32 + 144/48 = 3 + 2 + 4.5 + 3 = 12.5\)</p>
       <p>df = (r−1)(c−1) = 1·1 = 1.</p>
 
       <p><strong>שיטה 1 — סטטיסטי מול ערך קריטי</strong></p>
-      <p>קריטי ברמה α=0.01: <span class="term">χ²<sub>1, 0.99</sub> = 6.635</span>. <span class="term">12.5 &gt; 6.635</span> ← <strong>דוחים</strong>.</p>
+      <p>קריטי ברמה α=0.01: \(\chi ^{2}_{1, 0.99} = 6.635\). \(12.5 &gt; 6.635\) ← <strong>דוחים</strong>.</p>
 
       <p><strong>שיטה 2 — p-value</strong></p>
-      <p><span class="term">p.v = P(χ²<sub>1</sub> ≥ 12.5) ≈ 0.0004</span> (מ־scipy.stats.chi2.sf). <span class="term">0.0004 ≪ 0.01</span> ← <strong>דוחים</strong>.</p>
+      <p>\(\text{p.v} = P(\chi ^{2}_{1} \ge 12.5) \approx 0.0004\) (מ־scipy.stats.chi2.sf). \(0.0004 \ll 0.01\) ← <strong>דוחים</strong>.</p>
       <p>שתי השיטות מסכימות, ועם הפרש דרמטי: יש תלות חזקה בין מגדר להנאה ממדע בדיוני. שיעור הנהנים בקרב הגברים (50%) גבוה בהרבה משיעור הנהנות בקרב הנשים (25%).</p>
     </div>
   </div>

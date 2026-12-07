@@ -222,7 +222,7 @@
   <div class="box-head"><span class="icon">📘</span>מה זה ולמה</div>
   <div class="box-body">
     <p>הגרסה הא־פרמטרית של t מזווג. דורש <strong>ערכים מספריים</strong> (כי מחשבים הפרשים) אבל לא דורש נורמליות. הנחה היחידה: התפלגות ההפרשים <strong>סימטרית</strong>. תחת H<sub>0</sub> סימטרית מסביב ל־0.</p>
-    <p><span class="term">H<sub>0</sub>:</span> אין הבדל בין שני הגדלים המושווים. <span class="term">H<sub>1</sub>:</span> יש הבדל (חד־צדדי או דו־צדדי).</p>
+    <p>\(H_{0}:\) אין הבדל בין שני הגדלים המושווים. \(H_{1}:\) יש הבדל (חד־צדדי או דו־צדדי).</p>
   </div>
 </div>
 
@@ -230,10 +230,10 @@
   <div class="box-head"><span class="icon">📐</span>שלבי המבחן</div>
   <div class="box-body">
     <ol>
-      <li>בכל זוג, חשב הפרש <span class="term">D<sub>i</sub> = X<sub>i</sub> − Y<sub>i</sub></span>.</li>
-      <li>"זרוק" את ההפרשים השווים ל־0. נסמן <span class="term">n*</span> = מספר ההפרשים האפקטיביים (לא־אפסיים).</li>
+      <li>בכל זוג, חשב הפרש \(D_{i} = X_{i} - Y_{i}\).</li>
+      <li>"זרוק" את ההפרשים השווים ל־0. נסמן \(n^*\) = מספר ההפרשים האפקטיביים (לא־אפסיים).</li>
       <li>דרג את ה<strong>ערכים המוחלטים</strong> של ההפרשים מהקטן לגדול. הפרשים זהים ← דרגה ממוצעת.</li>
-      <li>חשב <span class="term">R<sub>+</sub><sup>S</sup></span> = סכום הדרגות של ההפרשים <strong>החיוביים</strong> במדגם.</li>
+      <li>חשב \(R_{+}^{S}\) = סכום הדרגות של ההפרשים <strong>החיוביים</strong> במדגם.</li>
       <li>חשב את מובהקות התוצאה.</li>
     </ol>
   </div>
@@ -242,16 +242,16 @@
 <div class="box formula">
   <div class="box-head"><span class="icon">📐</span>התפלגות הסטטיסטי תחת H<sub>0</sub></div>
   <div class="box-body">
-    <p>כאשר <span class="term">n* ≥ 12</span> (לעיתים מסתפקים ב־n* ≥ 8) — קירוב נורמלי:</p>
+    <p>כאשר \(n^* \ge 12\) (לעיתים מסתפקים ב־n* ≥ 8) — קירוב נורמלי:</p>
     <p>$$R_+ \sim_{H_0} N\!\left(\frac{n^*(n^*+1)}{4},\ \frac{n^*(n^*+1)(2n^*+1)}{24}\right)$$</p>
-    <p>(ו־R<sub>−</sub> מתפלג זהה.) זה מסתמך על: <span class="term">R<sub>+</sub> + R<sub>−</sub> = n*(n*+1)/2</span> (סכום כל הדרגות 1..n*).</p>
+    <p>(ו־R<sub>−</sub> מתפלג זהה.) זה מסתמך על: \(R_{+} + R_{-} = n^*(n^*+1)/2\) (סכום כל הדרגות 1..n*).</p>
     <p>p-value:</p>
     <ul>
-      <li>חד־צדדי ימני (H<sub>1</sub>: X &gt; Y): <span class="term">p.v = P(R<sub>+</sub> ≥ R<sub>+</sub><sup>S</sup>)</span></li>
-      <li>חד־צדדי שמאלי: <span class="term">p.v = P(R<sub>+</sub> ≤ R<sub>+</sub><sup>S</sup>)</span></li>
-      <li>דו־צדדי: פי 2 מהקטן מבין השניים (תלוי בכיוון שבו <span class="term">R<sub>+</sub><sup>S</sup></span> רחוק מהתוחלת).</li>
+      <li>חד־צדדי ימני (H<sub>1</sub>: X &gt; Y): \(\text{p.v} = P(R_{+} \ge R_{+}^{S})\)</li>
+      <li>חד־צדדי שמאלי: \(\text{p.v} = P(R_{+} \le R_{+}^{S})\)</li>
+      <li>דו־צדדי: פי 2 מהקטן מבין השניים (תלוי בכיוון שבו \(R_{+}^{S}\) רחוק מהתוחלת).</li>
     </ul>
-    <p><strong>תיקון רציפות:</strong> <span class="term">R<sub>+</sub></span> בדיד — מקרבים <span class="term">P(R<sub>+</sub> ≥ k)</span> ב־<span class="term">P(Y ≥ k − 0.5)</span> ו־<span class="term">P(R<sub>+</sub> ≤ k)</span> ב־<span class="term">P(Y ≤ k + 0.5)</span>. למדגמים קטנים (n* בערך 12–20) זה הבדל משמעותי.</p>
+    <p><strong>תיקון רציפות:</strong> \(R_{+}\) בדיד — מקרבים \(P(R_{+} \ge k)\) ב־\(P(Y \ge k - 0.5)\) ו־\(P(R_{+} \le k)\) ב־\(P(Y \le k + 0.5)\). למדגמים קטנים (n* בערך 12–20) זה הבדל משמעותי.</p>
     <p><strong>מדגם קטן מאוד</strong> (n* &lt; 8): חישוב מדויק על־ידי ספירת כל הצירופים האפשריים של סימני ההפרשים, כפי שמדגימה דוגמה 1.</p>
   </div>
 </div>
@@ -259,14 +259,14 @@
 <div class="box formula">
   <div class="box-head"><span class="icon">📐</span>אזורי דחייה (קירוב נורמלי)</div>
   <div class="box-body">
-    <p>נסמן <span class="term">μ<sub>R</sub> = n*(n*+1)/4</span>, <span class="term">σ<sub>R</sub> = √[n*(n*+1)(2n*+1)/24]</span>. אז תחת H<sub>0</sub>: <span class="term">Z<sub>s</sub> = (R<sub>+</sub><sup>S</sup> − μ<sub>R</sub>) / σ<sub>R</sub> ~ N(0,1)</span>.</p>
+    <p>נסמן \(\mu _{R} = n^*(n^*+1)/4\), \(\sigma _{R} = \sqrt{n^*(n^*+1)(2n^*+1)/24}\). אז תחת H<sub>0</sub>: \(Z_{s} = (R_{+}^{S} - \mu _{R}) / \sigma _{R} \sim N(0,1)\).</p>
     <p><strong>חד־צדדי ימני</strong> (H<sub>1</sub>: X &gt; Y, ערכי X נוטים לגדולים, R<sub>+</sub> גדול):</p>
     $$C = \bigl\{ R_+ \ge \mu_R + Z_{1-\alpha}\, \sigma_R \bigr\} \;=\; \bigl\{ Z_s \ge Z_{1-\alpha} \bigr\}$$
     <p><strong>חד־צדדי שמאלי</strong> (H<sub>1</sub>: X &lt; Y, R<sub>+</sub> קטן):</p>
     $$C = \bigl\{ R_+ \le \mu_R - Z_{1-\alpha}\, \sigma_R \bigr\} \;=\; \bigl\{ Z_s \le -Z_{1-\alpha} \bigr\}$$
     <p><strong>דו־צדדי</strong>:</p>
     $$C = \bigl\{ |R_+ - \mu_R| \ge Z_{1-\alpha/2}\, \sigma_R \bigr\} \;=\; \bigl\{ |Z_s| \ge Z_{1-\alpha/2} \bigr\}$$
-    <p>הערה: לקפדנות יש להחיל גם פה תיקון רציפות (<span class="term">±0.5</span>) על <span class="term">R<sub>+</sub><sup>S</sup></span> לפני התקנון.</p>
+    <p>הערה: לקפדנות יש להחיל גם פה תיקון רציפות (\(\pm 0.5\)) על \(R_{+}^{S}\) לפני התקנון.</p>
   </div>
 </div>
 
@@ -285,28 +285,28 @@
   <div class="box-head"><span class="icon">📐</span>שלבי המבחן + התפלגות</div>
   <div class="box-body">
     <ol>
-      <li>סופרים בכמה זוגות ההפרש שונה מ־0 ← <span class="term">n*</span>.</li>
-      <li>סופרים בכמה ההפרש חיובי ← <span class="term">S<sub>+</sub><sup>S</sup></span>.</li>
-      <li>תחת H<sub>0</sub>, <span class="term">S<sub>+</sub> ~ B(n*, 0.5)</span> בינומית.</li>
+      <li>סופרים בכמה זוגות ההפרש שונה מ־0 ← \(n^*\).</li>
+      <li>סופרים בכמה ההפרש חיובי ← \(S_{+}^{S}\).</li>
+      <li>תחת H<sub>0</sub>, \(S_{+} \sim B(n^*, 0.5)\) בינומית.</li>
       <li>לקירוב נורמלי (n* גדול):</li>
     </ol>
     <p>$$S_+ \sim_{H_0} N(0.5 n^*,\ 0.25 n^*)$$</p>
     <p>p-value מחושב כרגיל לפי הכיוון.</p>
-    <p><strong>תיקון רציפות:</strong> <span class="term">S<sub>+</sub></span> בדיד (סופר אירועים), והקירוב הוא רציף. כשמחשבים <span class="term">P(S<sub>+</sub> ≥ k)</span> מקרבים ב־<span class="term">P(Y ≥ k − 0.5)</span>, וכן <span class="term">P(S<sub>+</sub> ≤ k)</span> ב־<span class="term">P(Y ≤ k + 0.5)</span> (בדומה לפרק 2).</p>
+    <p><strong>תיקון רציפות:</strong> \(S_{+}\) בדיד (סופר אירועים), והקירוב הוא רציף. כשמחשבים \(P(S_{+} \ge k)\) מקרבים ב־\(P(Y \ge k - 0.5)\), וכן \(P(S_{+} \le k)\) ב־\(P(Y \le k + 0.5)\) (בדומה לפרק 2).</p>
   </div>
 </div>
 
 <div class="box formula">
   <div class="box-head"><span class="icon">📐</span>אזורי דחייה (קירוב נורמלי)</div>
   <div class="box-body">
-    <p>נסמן <span class="term">μ<sub>S</sub> = 0.5 n*</span>, <span class="term">σ<sub>S</sub> = √(0.25 n*) = 0.5√n*</span>. אז תחת H<sub>0</sub>: <span class="term">Z<sub>s</sub> = (S<sub>+</sub><sup>S</sup> − μ<sub>S</sub>) / σ<sub>S</sub> ~ N(0,1)</span>.</p>
-    <p><strong>חד־צדדי ימני</strong> (H<sub>1</sub>: <span class="term">p<sup>+</sup> &gt; 0.5</span>, נטייה לחיוביים, S<sub>+</sub> גדול):</p>
+    <p>נסמן \(\mu _{S} = 0.5 n^*\), \(\sigma _{S} = \sqrt{0.25 n^*} = 0.5\sqrt{n^*}\). אז תחת H<sub>0</sub>: \(Z_{s} = (S_{+}^{S} - \mu _{S}) / \sigma _{S} \sim N(0,1)\).</p>
+    <p><strong>חד־צדדי ימני</strong> (H<sub>1</sub>: \(p^{+} &gt; 0.5\), נטייה לחיוביים, S<sub>+</sub> גדול):</p>
     $$C = \bigl\{ S_+ \ge \mu_S + Z_{1-\alpha}\, \sigma_S \bigr\} \;=\; \bigl\{ Z_s \ge Z_{1-\alpha} \bigr\}$$
-    <p><strong>חד־צדדי שמאלי</strong> (H<sub>1</sub>: <span class="term">p<sup>+</sup> &lt; 0.5</span>):</p>
+    <p><strong>חד־צדדי שמאלי</strong> (H<sub>1</sub>: \(p^{+} &lt; 0.5\)):</p>
     $$C = \bigl\{ S_+ \le \mu_S - Z_{1-\alpha}\, \sigma_S \bigr\} \;=\; \bigl\{ Z_s \le -Z_{1-\alpha} \bigr\}$$
     <p><strong>דו־צדדי</strong>:</p>
     $$C = \bigl\{ |S_+ - \mu_S| \ge Z_{1-\alpha/2}\, \sigma_S \bigr\} \;=\; \bigl\{ |Z_s| \ge Z_{1-\alpha/2} \bigr\}$$
-    <p>כתמיד מומלץ להחיל תיקון רציפות (<span class="term">±0.5</span>) על <span class="term">S<sub>+</sub><sup>S</sup></span> לפני התקנון.</p>
+    <p>כתמיד מומלץ להחיל תיקון רציפות (\(\pm 0.5\)) על \(S_{+}^{S}\) לפני התקנון.</p>
   </div>
 </div>
 
@@ -326,7 +326,7 @@
   <div class="box-body">
     <ol>
       <li>דרג את <strong>כל</strong> התצפיות ביחד (משתי הקבוצות) מהקטן לגדול. ערכים זהים ← דרגה ממוצעת.</li>
-      <li>חשב <span class="term">R<sub>X</sub><sup>S</sup></span> = סכום הדרגות של הנתונים במדגם X.</li>
+      <li>חשב \(R_{X}^{S}\) = סכום הדרגות של הנתונים במדגם X.</li>
       <li>חשב p-value לפי הכיוון.</li>
     </ol>
     <p><strong>הקשר בין R<sub>X</sub> ל־R<sub>Y</sub>:</strong></p>
@@ -338,35 +338,35 @@
 <div class="box formula">
   <div class="box-head"><span class="icon">📐</span>התפלגות תחת H<sub>0</sub></div>
   <div class="box-body">
-    <p>כאשר <span class="term">max{n<sub>X</sub>, n<sub>Y</sub>} ≥ 10</span>:</p>
+    <p>כאשר \(\max \{n_{X}, n_{Y}\} \ge 10\):</p>
     <p>$$R_X \sim_{H_0} N\!\left(\frac{n_X(n+1)}{2},\ \frac{n_X n_Y (n+1)}{12}\right)$$</p>
     <p>(ו־R<sub>Y</sub> סימטרית.) p-value כרגיל לפי הכיוון.</p>
-    <p><strong>תיקון רציפות:</strong> <span class="term">R<sub>X</sub></span> בדיד (סכום דרגות) — מקרבים <span class="term">P(R<sub>X</sub> ≥ k)</span> ב־<span class="term">P(Y ≥ k − 0.5)</span> ו־<span class="term">P(R<sub>X</sub> ≤ k)</span> ב־<span class="term">P(Y ≤ k + 0.5)</span>. במדגמים קטנים זה משמעותי.</p>
+    <p><strong>תיקון רציפות:</strong> \(R_{X}\) בדיד (סכום דרגות) — מקרבים \(P(R_{X} \ge k)\) ב־\(P(Y \ge k - 0.5)\) ו־\(P(R_{X} \le k)\) ב־\(P(Y \le k + 0.5)\). במדגמים קטנים זה משמעותי.</p>
   </div>
 </div>
 
 <div class="box formula">
   <div class="box-head"><span class="icon">📐</span>אזורי דחייה (קירוב נורמלי)</div>
   <div class="box-body">
-    <p>נסמן <span class="term">μ<sub>R</sub> = n<sub>X</sub>(n+1)/2</span>, <span class="term">σ<sub>R</sub> = √[n<sub>X</sub> n<sub>Y</sub> (n+1)/12]</span>. אז תחת H<sub>0</sub>: <span class="term">Z<sub>s</sub> = (R<sub>X</sub><sup>S</sup> − μ<sub>R</sub>) / σ<sub>R</sub> ~ N(0,1)</span>.</p>
+    <p>נסמן \(\mu _{R} = n_{X}(n+1)/2\), \(\sigma _{R} = \sqrt{n_{X} n_{Y} (n+1)/12}\). אז תחת H<sub>0</sub>: \(Z_{s} = (R_{X}^{S} - \mu _{R}) / \sigma _{R} \sim N(0,1)\).</p>
     <p><strong>חד־צדדי ימני</strong> (H<sub>1</sub>: X נוטה לערכים גדולים יותר מ־Y, R<sub>X</sub> גדול):</p>
     $$C = \bigl\{ R_X \ge \mu_R + Z_{1-\alpha}\, \sigma_R \bigr\} \;=\; \bigl\{ Z_s \ge Z_{1-\alpha} \bigr\}$$
     <p><strong>חד־צדדי שמאלי</strong> (H<sub>1</sub>: X נוטה לערכים קטנים יותר):</p>
     $$C = \bigl\{ R_X \le \mu_R - Z_{1-\alpha}\, \sigma_R \bigr\} \;=\; \bigl\{ Z_s \le -Z_{1-\alpha} \bigr\}$$
     <p><strong>דו־צדדי</strong>:</p>
     $$C = \bigl\{ |R_X - \mu_R| \ge Z_{1-\alpha/2}\, \sigma_R \bigr\} \;=\; \bigl\{ |Z_s| \ge Z_{1-\alpha/2} \bigr\}$$
-    <p>(אותם אזורי דחייה מתאימים ל־R<sub>Y</sub> בהחלפת אינדקסים, ול־M<sub>X</sub> = U עם תוחלת ושונות מתאימות.) בקפדנות — תיקון רציפות (<span class="term">±0.5</span>) על <span class="term">R<sub>X</sub><sup>S</sup></span> לפני התקנון.</p>
+    <p>(אותם אזורי דחייה מתאימים ל־R<sub>Y</sub> בהחלפת אינדקסים, ול־M<sub>X</sub> = U עם תוחלת ושונות מתאימות.) בקפדנות — תיקון רציפות (\(\pm 0.5\)) על \(R_{X}^{S}\) לפני התקנון.</p>
   </div>
 </div>
 
 <div class="box theory">
   <div class="box-head"><span class="icon">📘</span>סטטיסטי U של Mann−Whitney (שקול)</div>
   <div class="box-body">
-    <p>סטטיסטי שקול: לכל תצפית ב־X, סופרים כמה תצפיות בקבוצת Y קטנות־שווה לה. נסכם ← <span class="term">M<sub>X</sub></span>. הקשר:</p>
+    <p>סטטיסטי שקול: לכל תצפית ב־X, סופרים כמה תצפיות בקבוצת Y קטנות־שווה לה. נסכם ← \(M_{X}\). הקשר:</p>
     <p>$$M_X = R_X - \frac{n_X(n_X + 1)}{2}$$</p>
     <p>תחת H<sub>0</sub>:</p>
     <p>$$M_X \sim_{H_0} N\!\left(\frac{n_X n_Y}{2},\ \frac{n_X n_Y (n+1)}{12}\right)$$</p>
-    <p>scipy.stats.mannwhitneyu מחזיר את <span class="term">U</span> = <span class="term">M</span>.</p>
+    <p>scipy.stats.mannwhitneyu מחזיר את \(U\) = \(M\).</p>
   </div>
 </div>
 
@@ -408,10 +408,10 @@
     <p>בדקו ברמת 0.3 שציוני סטטיסטיקה גבוהים יותר.</p>
     <button class="reveal-btn" onclick="this.parentElement.parentElement.classList.toggle('open')">הצג פתרון</button>
     <div class="solution">
-      <p><span class="term">D = Y − X = (10, −2, 7)</span>. <span class="term">|D| = (10, 2, 7)</span> ממוין מהקטן לגדול: <span class="term">2, 7, 10</span> — וכך הדרגות הן <span class="term">דני=1, דנידין=2, דן=3</span>.</p>
+      <p>\(D = Y - X = (10, -2, 7)\). \(|D| = (10, 2, 7)\) ממוין מהקטן לגדול: \(2, 7, 10\) — וכך הדרגות הן <span class="term">דני=1, דנידין=2, דן=3</span>.</p>
       <p>סימני ההפרשים המקוריים: דן +, דני −, דנידין +.</p>
-      <p>דרגות עם סימן +: דנידין (דרגה 3), דן (דרגה 2). <span class="term">R<sub>+</sub><sup>S</sup> = 3 + 2 = 5</span>.</p>
-      <p>n* = 3 קטן מדי לקירוב נורמלי ← חישוב מדויק. סך הצירופים: 2<sup>3</sup> = 8. נציב את <span class="term">R<sub>+</sub></span> לכל אפשרות:</p>
+      <p>דרגות עם סימן +: דנידין (דרגה 3), דן (דרגה 2). \(R_{+}^{S} = 3 + 2 = 5\).</p>
+      <p>n* = 3 קטן מדי לקירוב נורמלי ← חישוב מדויק. סך הצירופים: 2<sup>3</sup> = 8. נציב את \(R_{+}\) לכל אפשרות:</p>
       <table>
         <thead><tr><th>1</th><th>2</th><th>3</th><th>R<sub>+</sub></th></tr></thead>
         <tbody>
@@ -425,8 +425,8 @@
           <tr><td>+</td><td>+</td><td>+</td><td class="num">6</td></tr>
         </tbody>
       </table>
-      <p>H<sub>1</sub>: Y &gt; X ← חד־צדדי ימני ← <span class="term">p.v = P(R<sub>+</sub> ≥ 5) = 2/8 = 0.25</span>.</p>
-      <p><span class="term">0.25 ≤ 0.3</span> ← <strong>דוחים</strong> את H<sub>0</sub> ברמת 0.3. הציונים בסטטיסטיקה גבוהים יותר.</p>
+      <p>H<sub>1</sub>: Y &gt; X ← חד־צדדי ימני ← \(\text{p.v} = P(R_{+} \ge 5) = 2/8 = 0.25\).</p>
+      <p>\(0.25 \le 0.3\) ← <strong>דוחים</strong> את H<sub>0</sub> ברמת 0.3. הציונים בסטטיסטיקה גבוהים יותר.</p>
     </div>
   </div>
 </div>
@@ -438,13 +438,13 @@
     <p>(א) בדקו דו־צדדי ברמת 5% שיש הבדל. (ב) אם השאלה הייתה שהיום גבוה יותר — מה המסקנה ברמת 5%?</p>
     <button class="reveal-btn" onclick="this.parentElement.parentElement.classList.toggle('open')">הצג פתרון</button>
     <div class="solution">
-      <p><span class="term">n* = 27 + 13 = 40</span> (5 השוויונות מתעלמים). <span class="term">S<sub>+</sub><sup>S</sup> = 27</span>.</p>
-      <p>תחת H<sub>0</sub>: <span class="term">S<sub>+</sub> ~ B(40, 0.5) ≈ N(20, 10)</span>. <span class="term">σ = √10 ≈ 3.162</span>.</p>
-      <p><strong>תיקון רציפות:</strong> <span class="term">S<sub>+</sub></span> בדיד, ולכן לחישוב <span class="term">P(S<sub>+</sub> ≥ 27)</span> מקרבים ב־<span class="term">P(Y ≥ 26.5)</span>.</p>
-      <p><span class="term">Z<sub>s</sub> = (26.5 − 20)/3.162 = 6.5/3.162 ≈ 2.056</span></p>
-      <p><strong>(א) דו־צדדי.</strong> p.v ≈ <span class="term">2 · (1 − Φ(2.056)) ≈ 2 · 0.0199 ≈ 0.0398</span>. <span class="term">0.0398 &lt; 0.05</span> ← <strong>דוחים</strong>. יש הבדל.</p>
-      <p><strong>(ב) חד־צדדי ימני</strong> (H<sub>1</sub>: יום גבוה יותר ← S<sub>+</sub> גדול). p.v ≈ <span class="term">1 − Φ(2.056) ≈ 0.0199 &lt; 0.05</span> ← <strong>דוחים</strong>. רמת הסוכרים ביום גבוהה יותר.</p>
-      <p><em>(בלי תיקון רציפות היינו מקבלים <span class="term">Z<sub>s</sub> ≈ 2.214</span> ו־p.v ≈ 0.0268 — קצת נמוך מדי, וזה ההבדל שמצדיק את התיקון.)</em></p>
+      <p>\(n^* = 27 + 13 = 40\) (5 השוויונות מתעלמים). \(S_{+}^{S} = 27\).</p>
+      <p>תחת H<sub>0</sub>: \(S_{+} \sim B(40, 0.5) \approx N(20, 10)\). \(\sigma = \sqrt{10} \approx 3.162\).</p>
+      <p><strong>תיקון רציפות:</strong> \(S_{+}\) בדיד, ולכן לחישוב \(P(S_{+} \ge 27)\) מקרבים ב־\(P(Y \ge 26.5)\).</p>
+      <p>\(Z_{s} = (26.5 - 20)/3.162 = 6.5/3.162 \approx 2.056\)</p>
+      <p><strong>(א) דו־צדדי.</strong> p.v ≈ \(2 \cdot (1 - \Phi (2.056)) \approx 2 \cdot 0.0199 \approx 0.0398\). \(0.0398 &lt; 0.05\) ← <strong>דוחים</strong>. יש הבדל.</p>
+      <p><strong>(ב) חד־צדדי ימני</strong> (H<sub>1</sub>: יום גבוה יותר ← S<sub>+</sub> גדול). p.v ≈ \(1 - \Phi (2.056) \approx 0.0199 &lt; 0.05\) ← <strong>דוחים</strong>. רמת הסוכרים ביום גבוהה יותר.</p>
+      <p><em>(בלי תיקון רציפות היינו מקבלים \(Z_{s} \approx 2.214\) ו־p.v ≈ 0.0268 — קצת נמוך מדי, וזה ההבדל שמצדיק את התיקון.)</em></p>
     </div>
   </div>
 </div>
@@ -452,8 +452,8 @@
 <div class="box exercise">
   <div class="box-head"><span class="icon">📝</span>תרגיל 3 — Mann−Whitney (דוגמה 5)</div>
   <div class="box-body">
-    <p>קבוצה א' (10 משתתפים) ענו על שאלון <strong>עם שם</strong>: <span class="term">5, 5, 7, 6, 6, 7, 7, 8, 9, 8</span>.</p>
-    <p>קבוצה ב' (7 משתתפים) ענו <strong>אנונימית</strong>: <span class="term">4, 6, 4, 6, 8, 5, 6</span>.</p>
+    <p>קבוצה א' (10 משתתפים) ענו על שאלון <strong>עם שם</strong>: \(5, 5, 7, 6, 6, 7, 7, 8, 9, 8\).</p>
+    <p>קבוצה ב' (7 משתתפים) ענו <strong>אנונימית</strong>: \(4, 6, 4, 6, 8, 5, 6\).</p>
     <p>בדקו ברמת 0.01 שבאנונימי הציונים נמוכים יותר.</p>
     <button class="reveal-btn" onclick="this.parentElement.parentElement.classList.toggle('open')">הצג פתרון</button>
     <div class="solution">
@@ -461,14 +461,14 @@
       <p>נסדר את כל 17 הערכים יחד מהקטן לגדול ונדרג. בגלל הקשרים — דרגות ממוצעות.</p>
       <p>סידור (תוקן עם תיוג A/B): 4(B), 4(B), 5(A), 5(A), 5(B), 6(A), 6(A), 6(B), 6(B), 6(B), 7(A), 7(A), 7(A), 8(A), 8(A), 8(B), 9(A).</p>
       <p>דרגות: 4 ← ממוצע (1,2) = 1.5; 5 ← ממוצע (3,4,5) = 4; 6 ← ממוצע (6,7,8,9,10) = 8; 7 ← ממוצע (11,12,13) = 12; 8 ← ממוצע (14,15,16) = 15; 9 ← 17.</p>
-      <p>סכום דרגות קבוצה A (אלה עם השם): <span class="term">5,5,7,6,6,7,7,8,9,8</span> ← 4+4+12+8+8+12+12+15+17+15 = <strong>107</strong>.</p>
-      <p>נמיר ל־<span class="term">R<sub>B</sub><sup>S</sup></span> (האנונימיים — H<sub>1</sub>: נמוכים יותר): <span class="term">R<sub>A</sub> + R<sub>B</sub> = 17·18/2 = 153</span>. <span class="term">R<sub>B</sub><sup>S</sup> = 153 − 107 = 46</span>.</p>
-      <p>תחת H<sub>0</sub>: <span class="term">R<sub>B</sub> ~ N(7·18/2, 10·7·18/12) = N(63, 105)</span>. <span class="term">σ = √105 ≈ 10.25</span>.</p>
+      <p>סכום דרגות קבוצה A (אלה עם השם): \(5,5,7,6,6,7,7,8,9,8\) ← 4+4+12+8+8+12+12+15+17+15 = <strong>107</strong>.</p>
+      <p>נמיר ל־\(R_{B}^{S}\) (האנונימיים — H<sub>1</sub>: נמוכים יותר): \(R_{A} + R_{B} = 17\cdot 18/2 = 153\). \(R_{B}^{S} = 153 - 107 = 46\).</p>
+      <p>תחת H<sub>0</sub>: \(R_{B} \sim N(7\cdot 18/2, 10\cdot 7\cdot 18/12) = N(63, 105)\). \(\sigma = \sqrt{105} \approx 10.25\).</p>
       <p>H<sub>1</sub>: אנונימיים נמוכים יותר ← R<sub>B</sub> קטן ← חד־צדדי שמאלי.</p>
-      <p><strong>תיקון רציפות:</strong> <span class="term">R<sub>B</sub></span> בדיד (סכום דרגות), ולכן לחישוב <span class="term">P(R<sub>B</sub> ≤ 46)</span> מקרבים ב־<span class="term">P(Y ≤ 46.5)</span>.</p>
-      <p><span class="term">Z<sub>s</sub> = (46.5 − 63)/10.25 ≈ −1.610</span>. <span class="term">p.v = Φ(−1.610) ≈ 0.0537</span>.</p>
-      <p><span class="term">0.0537 &gt; 0.01</span> ← <strong>לא דוחים</strong> ברמת 0.01.</p>
-      <p>שימו לב שגם ברמת 0.05 לא היינו דוחים (<span class="term">0.0537 &gt; 0.05</span>). זה מתיישב יפה עם scipy שמחזיר <span class="term">p.v ≈ 0.050</span> (בגבול).</p>
+      <p><strong>תיקון רציפות:</strong> \(R_{B}\) בדיד (סכום דרגות), ולכן לחישוב \(P(R_{B} \le 46)\) מקרבים ב־\(P(Y \le 46.5)\).</p>
+      <p>\(Z_{s} = (46.5 - 63)/10.25 \approx -1.610\). \(\text{p.v} = \Phi (-1.610) \approx 0.0537\).</p>
+      <p>\(0.0537 &gt; 0.01\) ← <strong>לא דוחים</strong> ברמת 0.01.</p>
+      <p>שימו לב שגם ברמת 0.05 לא היינו דוחים (\(0.0537 &gt; 0.05\)). זה מתיישב יפה עם scipy שמחזיר \(\text{p.v} \approx 0.050\) (בגבול).</p>
     </div>
   </div>
 </div>
