@@ -192,267 +192,237 @@
 </aside>
 
 <main>
-
 <span class="page-eyebrow">פרק 5 · סטטיסטיקה תיאורית</span>
-<h1 class="page-title">סטטיסטיקה תיאורית —<br>איך מתארים נתונים</h1>
-<p class="page-subtitle">סולמות מדידה, מדדי מרכז ופיזור, צורת התפלגות.</p>
-
-<p class="lead">
-  עד כה עסקנו בהסתברות — נתונה אוכלוסייה, מה אפשר להגיד עליה. כאן הכיוון הפוך: יש לנו נתונים גולמיים, ואנחנו רוצים <strong>לתאר</strong> אותם בצורה תמציתית. הפרק קצר אבל קריטי — כל מבחני ההסקה שאחריו (פרקים 6–10) מנוסחים על המדדים שמוגדרים כאן. הבחנה נקייה בין סוג המשתנה (שמי / סדר / כמותי) קובעת אילו מדדים בכלל לגיטימיים.
-</p>
+<h1 class="page-title">סטטיסטיקה תיאורית: סולמות, מרכז ופיזור</h1>
+<p class="hook">לפני שמסיקים מסקנות, מתארים את הנתונים בכמה מספרים.</p><p class="klead"><strong>סולם המדידה</strong> של משתנה (שמי, סדר או כמותי) קובע אילו מדדים מותר לחשב. <strong>מדדי מרכז</strong> הם ממוצע, חציון ושכיח, ו<strong>מדדי פיזור</strong> הם למשל שונות וסטיית תקן. היחס בין מדדי המרכז מגלה אם ההתפלגות <strong>מוטה</strong>.</p>
 
 <h2>1 · סולמות מדידה — שלושה סוגי משתנים</h2>
-
-<div class="box theory">
-  <div class="box-head"><span class="icon">📘</span>שלוש קטגוריות</div>
-  <div class="box-body">
-    <table>
-      <thead>
-        <tr><th>סוג</th><th>דוגמאות</th><th>מה אפשר לעשות</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>שמי (nominal)</strong></td>
-          <td>צבע, מין, מצב משפחתי, סוג חיה</td>
-          <td>שכיחויות, שכיח. <strong>אין</strong> סדר, אין חציון, אין ממוצע.</td>
-        </tr>
-        <tr>
-          <td><strong>סדר (ordinal)</strong></td>
-          <td>רמת השכלה, ציון 1–5 בסקר, דרגה צבאית</td>
-          <td>שכיחויות + שכיחות מצטברת + שכיח + <strong>אחוזונים</strong> + חציון. <strong>אין</strong> ממוצע, שונות, סטיית תקן.</td>
-        </tr>
-        <tr>
-          <td><strong>כמותי (quantitative)</strong> — בדיד או רציף</td>
-          <td>גיל, גובה, מספר ילדים, טמפרטורה</td>
-          <td>הכל: שכיחויות, ממוצע, חציון, שכיח, אחוזונים, שונות, סטיית תקן, טווח, IQR.</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
+<div class="kbox theory">
+<div class="kbox-h"><span>שלוש קטגוריות</span></div>
+<div class="kbox-b">
+<table>
+<thead>
+<tr><th>סוג</th><th>דוגמאות</th><th>מה אפשר לעשות</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>שמי (nominal)</strong></td>
+<td>צבע, מין, מצב משפחתי, סוג חיה</td>
+<td>שכיחויות, שכיח. <strong>אין</strong> סדר, אין חציון, אין ממוצע.</td>
+</tr>
+<tr>
+<td><strong>סדר (ordinal)</strong></td>
+<td>רמת השכלה, ציון 1–5 בסקר, דרגה צבאית</td>
+<td>שכיחויות + שכיחות מצטברת + שכיח + <strong>אחוזונים</strong> + חציון. <strong>אין</strong> ממוצע, שונות, סטיית תקן.</td>
+</tr>
+<tr>
+<td><strong>כמותי (quantitative)</strong> — בדיד או רציף</td>
+<td>גיל, גובה, מספר ילדים, טמפרטורה</td>
+<td>הכל: שכיחויות, ממוצע, חציון, שכיח, אחוזונים, שונות, סטיית תקן, טווח, IQR.</td>
+</tr>
+</tbody>
+</table>
 </div>
-
-<div class="box warn">
-  <div class="box-head"><span class="icon">⚠️</span>תקלה נפוצה</div>
-  <div class="box-body">
-    <p>"ממוצע מצב משפחתי" — חסר משמעות. גם אם תקצה מספרים (1=רווק, 2=נשוי, 3=גרוש) הממוצע 2.4 לא מייצג כלום. <strong>קודם זיהוי סוג המשתנה, אחר כך בחירת מדד</strong>.</p>
-  </div>
 </div>
-
+<div class="kbox warn">
+<div class="kbox-h"><span>תקלה נפוצה</span></div>
+<div class="kbox-b">
+<p>"ממוצע מצב משפחתי" — חסר משמעות. גם אם תקצה מספרים (1=רווק, 2=נשוי, 3=גרוש) הממוצע 2.4 לא מייצג כלום. <strong>קודם זיהוי סוג המשתנה, אחר כך בחירת מדד</strong>.</p>
+</div>
+</div>
 <h2>2 · מדדי מרכז</h2>
-
-<div class="box formula">
-  <div class="box-head"><span class="icon">📐</span>שכיח, חציון, ממוצע</div>
-  <div class="box-body">
-    <p><strong>שכיח (Mode, \(\text{Mo}\))</strong> — הערך עם השכיחות הגבוהה ביותר. יכול להיות יותר מאחד. עובד לכל סוג משתנה.</p>
-    <p><strong>חציון (Median, \(\text{Me}\) או \(X_{0.5}\))</strong> — הערך האמצעי כאשר ממיינים. עובד מסולם סדר ומעלה.</p>
-    <p><strong>ממוצע (Mean, \(\bar{X}\))</strong> — לכמותיים בלבד:</p>
-    <p>$$\bar X = \frac{1}{n} \sum_{i=1}^n X_i$$</p>
-  </div>
+<div class="kbox formula">
+<div class="kbox-h"><span>שכיח, חציון, ממוצע</span></div>
+<div class="kbox-b">
+<p><strong>שכיח (Mode, \(\text{Mo}\))</strong> — הערך עם השכיחות הגבוהה ביותר. יכול להיות יותר מאחד. עובד לכל סוג משתנה.</p>
+<p><strong>חציון (Median, \(\text{Me}\) או \(X_{0.5}\))</strong> — הערך האמצעי כאשר ממיינים. עובד מסולם סדר ומעלה.</p>
+<p><strong>ממוצע (Mean, \(\bar{X}\))</strong> — לכמותיים בלבד:</p>
+<p>$$\bar X = \frac{1}{n} \sum_{i=1}^n X_i$$</p>
 </div>
-
-<div class="box theory">
-  <div class="box-head"><span class="icon">📘</span>אחוזון \(p\)</div>
-  <div class="box-body">
-    <p>אחוזון \(p\) הוא הערך \(X_{p}\) שעבורו לפחות \(100p\%\) מהערכים \(\le X_{p}\), ולפחות \(100(1-p)\%\) מהערכים \(\ge X_{p}\). מקרים מיוחדים:</p>
-    <ul>
-      <li>\(X_{0.5} =\)חציון (Median).</li>
-      <li>\(X_{0.25} = Q_{1}\) — רבעון תחתון.</li>
-      <li>\(X_{0.75} = Q_{3}\) — רבעון עליון.</li>
-      <li>\(X_{0.1}, X_{0.9}\) — עשירונים.</li>
-      <li>\(X_{0.99}\) — מאיון.</li>
-    </ul>
-  </div>
 </div>
-
+<div class="kbox theory">
+<div class="kbox-h"><span>אחוזון \(p\)</span></div>
+<div class="kbox-b">
+<p>אחוזון \(p\) הוא הערך \(X_{p}\) שעבורו לפחות \(100p\%\) מהערכים \(\le X_{p}\), ולפחות \(100(1-p)\%\) מהערכים \(\ge X_{p}\). מקרים מיוחדים:</p>
+<ul>
+<li>\(X_{0.5} =\)חציון (Median).</li>
+<li>\(X_{0.25} = Q_{1}\) — רבעון תחתון.</li>
+<li>\(X_{0.75} = Q_{3}\) — רבעון עליון.</li>
+<li>\(X_{0.1}, X_{0.9}\) — עשירונים.</li>
+<li>\(X_{0.99}\) — מאיון.</li>
+</ul>
+</div>
+</div>
 <h2>3 · מדדי פיזור</h2>
-
-<div class="box formula">
-  <div class="box-head"><span class="icon">📐</span>טווח, IQR, שונות, סטיית תקן</div>
-  <div class="box-body">
-    <p><strong>טווח (Range):</strong> הפרש בין הערך המקסימלי למינימלי.</p>
-    <p><strong>טווח בין־רבעוני (IQR):</strong></p>
-    <p>$$\text{IQR} = Q_3 - Q_1$$</p>
-    <p>לא רגיש לערכים קיצוניים. שימושי כשיש outliers.</p>
-    <p><strong>שונות (Variance, \(\sigma ^{2}\)):</strong></p>
-    <p>$$\sigma_X^2 = \frac{1}{n} \sum_{i=1}^n (X_i - \bar X)^2$$</p>
-    <p><strong>סטיית תקן (Standard Deviation, \(\sigma\)):</strong></p>
-    <p>$$\sigma_X = \sqrt{\sigma_X^2}$$</p>
-  </div>
+<div class="kbox formula">
+<div class="kbox-h"><span>טווח, IQR, שונות, סטיית תקן</span></div>
+<div class="kbox-b">
+<p><strong>טווח (Range):</strong> הפרש בין הערך המקסימלי למינימלי.</p>
+<p><strong>טווח בין־רבעוני (IQR):</strong></p>
+<p>$$\text{IQR} = Q_3 - Q_1$$</p>
+<p>לא רגיש לערכים קיצוניים. שימושי כשיש outliers.</p>
+<p><strong>שונות (Variance, \(\sigma ^{2}\)):</strong></p>
+<p>$$\sigma_X^2 = \frac{1}{n} \sum_{i=1}^n (X_i - \bar X)^2$$</p>
+<p><strong>סטיית תקן (Standard Deviation, \(\sigma\)):</strong></p>
+<p>$$\sigma_X = \sqrt{\sigma_X^2}$$</p>
 </div>
-
-<div class="box warn">
-  <div class="box-head"><span class="icon">⚠️</span>אזהרת n לעומת n−1</div>
-  <div class="box-body">
-    <p>בפרק זה (סטטיסטיקה תיאורית טהורה) \(\sigma ^{2}\) מחושב עם חלוקה ב־<strong>n</strong> — זה השונות של הנתונים עצמם.</p>
-    <p>בפרק 8 ואילך (הסקה) נשתמש ב־\(S^{2}\) עם חלוקה ב־<strong>n−1</strong> — זה אומד <strong>חסר־הטיה</strong> של שונות האוכלוסייה. שני המושגים שונים, אל תבלבלו ביניהם.</p>
-  </div>
 </div>
-
-<div class="box formula">
-  <div class="box-head"><span class="icon">📐</span>נוסחה שקולה לחישוב שונות</div>
-  <div class="box-body">
-    <p>$$\sigma_X^2 = \frac{1}{n} \sum_{i=1}^n X_i^2 - \bar X^2 = \frac{\sum X_i^2 - n\bar X^2}{n}$$</p>
-    <p>נוחה לחישוב ידני: לא צריך לחשב \(\bar{X}\) מראש לכל הפרש.</p>
-  </div>
+<div class="kbox warn">
+<div class="kbox-h"><span>אזהרת n לעומת n−1</span></div>
+<div class="kbox-b">
+<p>בפרק זה (סטטיסטיקה תיאורית טהורה) \(\sigma ^{2}\) מחושב עם חלוקה ב־<strong>n</strong> — זה השונות של הנתונים עצמם.</p>
+<p>בפרק 8 ואילך (הסקה) נשתמש ב־\(S^{2}\) עם חלוקה ב־<strong>n−1</strong> — זה אומד <strong>חסר־הטיה</strong> של שונות האוכלוסייה. שני המושגים שונים, אל תבלבלו ביניהם.</p>
 </div>
-
+</div>
+<div class="kbox formula">
+<div class="kbox-h"><span>נוסחה שקולה לחישוב שונות</span></div>
+<div class="kbox-b">
+<p>$$\sigma_X^2 = \frac{1}{n} \sum_{i=1}^n X_i^2 - \bar X^2 = \frac{\sum X_i^2 - n\bar X^2}{n}$$</p>
+<p>נוחה לחישוב ידני: לא צריך לחשב \(\bar{X}\) מראש לכל הפרש.</p>
+</div>
+</div>
 <h2>4 · התמרות לינאריות — Y = aX + b</h2>
-
-<div class="box theory">
-  <div class="box-head"><span class="icon">📘</span>איך מתנהגים המדדים תחת \(Y = aX + b\)</div>
-  <div class="box-body">
-    <table>
-      <thead><tr><th>מדד</th><th>של Y</th></tr></thead>
-      <tbody>
-        <tr><td>ממוצע</td><td>\(\bar{Y} = a\cdot \bar{X} + b\)</td></tr>
-        <tr><td>חציון</td><td>\(\text{Me}_{Y} = a\cdot \text{Me}_{X} + b\) (אם a&gt;0)</td></tr>
-        <tr><td>שכיח</td><td>\(\text{Mo}_{Y} = a\cdot \text{Mo}_{X} + b\)</td></tr>
-        <tr><td>שונות</td><td>\(\sigma _{Y}^{2} = a^{2}\cdot \sigma _{X}^{2}\)</td></tr>
-        <tr><td>סטיית תקן</td><td>\(\sigma _{Y} = |a|\cdot \sigma _{X}\)</td></tr>
-        <tr><td>טווח, IQR</td><td>מוכפלים ב־\(|a|\)</td></tr>
-      </tbody>
-    </table>
-    <p>הזזה (\(+b\)) משפיעה על המרכז, לא על הפיזור. שינוי קנה (\(\cdot a\)) משפיע על שניהם.</p>
-  </div>
+<div class="kbox theory">
+<div class="kbox-h"><span>איך מתנהגים המדדים תחת \(Y = aX + b\)</span></div>
+<div class="kbox-b">
+<table>
+<thead><tr><th>מדד</th><th>של Y</th></tr></thead>
+<tbody>
+<tr><td>ממוצע</td><td>\(\bar{Y} = a\cdot \bar{X} + b\)</td></tr>
+<tr><td>חציון</td><td>\(\text{Me}_{Y} = a\cdot \text{Me}_{X} + b\) (אם a&gt;0)</td></tr>
+<tr><td>שכיח</td><td>\(\text{Mo}_{Y} = a\cdot \text{Mo}_{X} + b\)</td></tr>
+<tr><td>שונות</td><td>\(\sigma _{Y}^{2} = a^{2}\cdot \sigma _{X}^{2}\)</td></tr>
+<tr><td>סטיית תקן</td><td>\(\sigma _{Y} = |a|\cdot \sigma _{X}\)</td></tr>
+<tr><td>טווח, IQR</td><td>מוכפלים ב־\(|a|\)</td></tr>
+</tbody>
+</table>
+<p>הזזה (\(+b\)) משפיעה על המרכז, לא על הפיזור. שינוי קנה (\(\cdot a\)) משפיע על שניהם.</p>
 </div>
-
+</div>
 <h2>5 · צורת ההתפלגות</h2>
-
-<div class="box theory">
-  <div class="box-head"><span class="icon">📘</span>סימטריה והטיה</div>
-  <div class="box-body">
-    <p><strong>סימטרית:</strong> כל מדדי המרכז שווים — \(\bar{X} = \text{Me} = \text{Mo}\). הצורה הקלאסית: פעמון נורמלי.</p>
-    <p><strong>א־סימטרית ימנית (זנב ימני, right−skewed):</strong> ערכים גבוהים רחוקים מהמרכז משמעותית יותר מהנמוכים. סדר המדדים:</p>
-    <p>$$Mo < Me < \bar X$$</p>
-    <p>דוגמאות: שכר באוכלוסייה, אורך משבר־ההמתנה בתור.</p>
-    <p><strong>א־סימטרית שמאלית (זנב שמאלי, left−skewed):</strong> ערכים נמוכים רחוקים מהמרכז משמעותית יותר. סדר המדדים:</p>
-    <p>$$\bar X < Me < Mo$$</p>
-    <p>דוגמאות: ציוני מבחן קל, גיל מוות.</p>
-  </div>
+<div class="kbox theory">
+<div class="kbox-h"><span>סימטריה והטיה</span></div>
+<div class="kbox-b">
+<p><strong>סימטרית:</strong> כל מדדי המרכז שווים — \(\bar{X} = \text{Me} = \text{Mo}\). הצורה הקלאסית: פעמון נורמלי.</p>
+<p><strong>א־סימטרית ימנית (זנב ימני, right−skewed):</strong> ערכים גבוהים רחוקים מהמרכז משמעותית יותר מהנמוכים. סדר המדדים:</p>
+<p>$$Mo &lt; Me &lt; \bar X$$</p>
+<p>דוגמאות: שכר באוכלוסייה, אורך משבר־ההמתנה בתור.</p>
+<p><strong>א־סימטרית שמאלית (זנב שמאלי, left−skewed):</strong> ערכים נמוכים רחוקים מהמרכז משמעותית יותר. סדר המדדים:</p>
+<p>$$\bar X &lt; Me &lt; Mo$$</p>
+<p>דוגמאות: ציוני מבחן קל, גיל מוות.</p>
 </div>
-
+</div>
 <div class="figure">
-  <svg viewBox="0 0 720 240" xmlns="http://www.w3.org/2000/svg" dir="ltr">
-    <defs>
-      <linearGradient id="skg1" x1="0" x2="0" y1="0" y2="1">
-        <stop offset="0" stop-color="#10b981" stop-opacity="0.55"/>
-        <stop offset="1" stop-color="#10b981" stop-opacity="0.05"/>
-      </linearGradient>
-      <linearGradient id="skg2" x1="0" x2="0" y1="0" y2="1">
-        <stop offset="0" stop-color="#f59e0b" stop-opacity="0.55"/>
-        <stop offset="1" stop-color="#f59e0b" stop-opacity="0.05"/>
-      </linearGradient>
-      <linearGradient id="skg3" x1="0" x2="0" y1="0" y2="1">
-        <stop offset="0" stop-color="#ef4444" stop-opacity="0.55"/>
-        <stop offset="1" stop-color="#ef4444" stop-opacity="0.05"/>
-      </linearGradient>
-    </defs>
-
-    <!-- Left panel: symmetric -->
-    <g transform="translate(0,0)">
-      <path d="M 20 180 C 60 180 80 170 110 100 C 140 170 160 180 200 180 L 200 180 Z" fill="url(#skg1)"/>
-      <path d="M 20 180 C 60 180 80 170 110 100 C 140 170 160 180 200 180" stroke="#059669" stroke-width="2" fill="none"/>
-      <line x1="110" y1="180" x2="110" y2="95" stroke="#1e1b4b" stroke-width="1.5" stroke-dasharray="3 3"/>
-      <text x="110" y="200" font-family="JetBrains Mono, monospace" font-size="11" fill="#1c1917" text-anchor="middle">Mo = Me = X̄</text>
-      <text x="110" y="225" font-family="Frank Ruhl Libre, serif" font-size="14" fill="#047857" text-anchor="middle" font-weight="700">סימטרית</text>
-    </g>
-
-    <!-- Middle panel: right-skewed -->
-    <g transform="translate(240,0)">
-      <path d="M 20 180 C 35 180 45 130 65 95 C 90 110 120 150 160 170 C 180 175 195 180 200 180 Z" fill="url(#skg2)"/>
-      <path d="M 20 180 C 35 180 45 130 65 95 C 90 110 120 150 160 170 C 180 175 195 180 200 180" stroke="#d97706" stroke-width="2" fill="none"/>
-      <!-- Mo at peak (~65), Me, Mean -->
-      <line x1="65" y1="180" x2="65" y2="92" stroke="#1e1b4b" stroke-width="1.2" stroke-dasharray="3 3"/>
-      <line x1="85" y1="180" x2="85" y2="105" stroke="#1e1b4b" stroke-width="1.2" stroke-dasharray="3 3"/>
-      <line x1="105" y1="180" x2="105" y2="123" stroke="#1e1b4b" stroke-width="1.2" stroke-dasharray="3 3"/>
-      <text x="65" y="200" font-family="JetBrains Mono, monospace" font-size="10" fill="#1c1917" text-anchor="middle">Mo</text>
-      <text x="85" y="200" font-family="JetBrains Mono, monospace" font-size="10" fill="#1c1917" text-anchor="middle">Me</text>
-      <text x="105" y="200" font-family="JetBrains Mono, monospace" font-size="10" fill="#1c1917" text-anchor="middle">X̄</text>
-      <text x="110" y="225" font-family="Frank Ruhl Libre, serif" font-size="14" fill="#b45309" text-anchor="middle" font-weight="700">זנב ימני (right-skewed)</text>
-    </g>
-
-    <!-- Right panel: left-skewed -->
-    <g transform="translate(490,0)">
-      <path d="M 20 180 C 25 180 40 175 60 170 C 90 150 120 110 145 95 C 165 130 175 180 200 180 Z" fill="url(#skg3)"/>
-      <path d="M 20 180 C 25 180 40 175 60 170 C 90 150 120 110 145 95 C 165 130 175 180 200 180" stroke="#dc2626" stroke-width="2" fill="none"/>
-      <!-- Mean, Me, Mo from left to right -->
-      <line x1="105" y1="180" x2="105" y2="123" stroke="#1e1b4b" stroke-width="1.2" stroke-dasharray="3 3"/>
-      <line x1="125" y1="180" x2="125" y2="105" stroke="#1e1b4b" stroke-width="1.2" stroke-dasharray="3 3"/>
-      <line x1="145" y1="180" x2="145" y2="92" stroke="#1e1b4b" stroke-width="1.2" stroke-dasharray="3 3"/>
-      <text x="105" y="200" font-family="JetBrains Mono, monospace" font-size="10" fill="#1c1917" text-anchor="middle">X̄</text>
-      <text x="125" y="200" font-family="JetBrains Mono, monospace" font-size="10" fill="#1c1917" text-anchor="middle">Me</text>
-      <text x="145" y="200" font-family="JetBrains Mono, monospace" font-size="10" fill="#1c1917" text-anchor="middle">Mo</text>
-      <text x="110" y="225" font-family="Frank Ruhl Libre, serif" font-size="14" fill="#b91c1c" text-anchor="middle" font-weight="700">זנב שמאלי (left-skewed)</text>
-    </g>
-  </svg>
-  <div class="cap">סדר המדדים לפי צורת ההתפלגות. הממוצע נמשך לכיוון הזנב; החציון נשאר באמצע ה־"מסה".</div>
+<svg dir="ltr" viewbox="0 0 720 240" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<lineargradient id="skg1" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0" stop-color="#10b981" stop-opacity="0.55"></stop>
+<stop offset="1" stop-color="#10b981" stop-opacity="0.05"></stop>
+</lineargradient>
+<lineargradient id="skg2" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0" stop-color="#f59e0b" stop-opacity="0.55"></stop>
+<stop offset="1" stop-color="#f59e0b" stop-opacity="0.05"></stop>
+</lineargradient>
+<lineargradient id="skg3" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0" stop-color="#ef4444" stop-opacity="0.55"></stop>
+<stop offset="1" stop-color="#ef4444" stop-opacity="0.05"></stop>
+</lineargradient>
+</defs>
+<!-- Left panel: symmetric -->
+<g transform="translate(0,0)">
+<path d="M 20 180 C 60 180 80 170 110 100 C 140 170 160 180 200 180 L 200 180 Z" fill="url(#skg1)"></path>
+<path d="M 20 180 C 60 180 80 170 110 100 C 140 170 160 180 200 180" fill="none" stroke="#059669" stroke-width="2"></path>
+<line stroke="#1e1b4b" stroke-dasharray="3 3" stroke-width="1.5" x1="110" x2="110" y1="180" y2="95"></line>
+<text fill="#1c1917" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle" x="110" y="200">Mo = Me = X̄</text>
+<text fill="#047857" font-family="Frank Ruhl Libre, serif" font-size="14" font-weight="700" text-anchor="middle" x="110" y="225">סימטרית</text>
+</g>
+<!-- Middle panel: right-skewed -->
+<g transform="translate(240,0)">
+<path d="M 20 180 C 35 180 45 130 65 95 C 90 110 120 150 160 170 C 180 175 195 180 200 180 Z" fill="url(#skg2)"></path>
+<path d="M 20 180 C 35 180 45 130 65 95 C 90 110 120 150 160 170 C 180 175 195 180 200 180" fill="none" stroke="#d97706" stroke-width="2"></path>
+<!-- Mo at peak (~65), Me, Mean -->
+<line stroke="#1e1b4b" stroke-dasharray="3 3" stroke-width="1.2" x1="65" x2="65" y1="180" y2="92"></line>
+<line stroke="#1e1b4b" stroke-dasharray="3 3" stroke-width="1.2" x1="85" x2="85" y1="180" y2="105"></line>
+<line stroke="#1e1b4b" stroke-dasharray="3 3" stroke-width="1.2" x1="105" x2="105" y1="180" y2="123"></line>
+<text fill="#1c1917" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle" x="65" y="200">Mo</text>
+<text fill="#1c1917" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle" x="85" y="200">Me</text>
+<text fill="#1c1917" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle" x="105" y="200">X̄</text>
+<text fill="#b45309" font-family="Frank Ruhl Libre, serif" font-size="14" font-weight="700" text-anchor="middle" x="110" y="225">זנב ימני (right-skewed)</text>
+</g>
+<!-- Right panel: left-skewed -->
+<g transform="translate(490,0)">
+<path d="M 20 180 C 25 180 40 175 60 170 C 90 150 120 110 145 95 C 165 130 175 180 200 180 Z" fill="url(#skg3)"></path>
+<path d="M 20 180 C 25 180 40 175 60 170 C 90 150 120 110 145 95 C 165 130 175 180 200 180" fill="none" stroke="#dc2626" stroke-width="2"></path>
+<!-- Mean, Me, Mo from left to right -->
+<line stroke="#1e1b4b" stroke-dasharray="3 3" stroke-width="1.2" x1="105" x2="105" y1="180" y2="123"></line>
+<line stroke="#1e1b4b" stroke-dasharray="3 3" stroke-width="1.2" x1="125" x2="125" y1="180" y2="105"></line>
+<line stroke="#1e1b4b" stroke-dasharray="3 3" stroke-width="1.2" x1="145" x2="145" y1="180" y2="92"></line>
+<text fill="#1c1917" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle" x="105" y="200">X̄</text>
+<text fill="#1c1917" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle" x="125" y="200">Me</text>
+<text fill="#1c1917" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle" x="145" y="200">Mo</text>
+<text fill="#b91c1c" font-family="Frank Ruhl Libre, serif" font-size="14" font-weight="700" text-anchor="middle" x="110" y="225">זנב שמאלי (left-skewed)</text>
+</g>
+</svg>
+<div class="cap">סדר המדדים לפי צורת ההתפלגות. הממוצע נמשך לכיוון הזנב; החציון נשאר באמצע ה־"מסה".</div>
 </div>
-
-<div class="box summary">
-  <div class="box-head"><span class="icon">📋</span>איך לזהות הטיה במבחן</div>
-  <div class="box-body">
-    <p>אם נתון לכם \(\bar{X} &gt; \text{Me}\) ← זנב <strong>ימני</strong>. הממוצע נמשך לכיוון הזנב.</p>
-    <p>אם \(\bar{X} &lt; \text{Me}\) ← זנב <strong>שמאלי</strong>.</p>
-    <p>הסיבה: outliers בזנב מושכים את הממוצע אבל לא משפיעים על החציון (שעמיד לקיצוניים).</p>
-  </div>
+<div class="kbox summary">
+<div class="kbox-h"><span>איך לזהות הטיה</span></div>
+<div class="kbox-b">
+<p>אם נתון לכם \(\bar{X} &gt; \text{Me}\) ← זנב <strong>ימני</strong>. הממוצע נמשך לכיוון הזנב.</p>
+<p>אם \(\bar{X} &lt; \text{Me}\) ← זנב <strong>שמאלי</strong>.</p>
+<p>הסיבה: outliers בזנב מושכים את הממוצע אבל לא משפיעים על החציון (שעמיד לקיצוניים).</p>
 </div>
-
-<h2>6 · תרגילי מבחן</h2>
-
-<div class="box exercise">
-  <div class="box-head"><span class="icon">📝</span>תרגיל 1 — מדדים על מדגם קטן</div>
-  <div class="box-body">
-    <p>נתון מדגם: \(3, 7, 7, 9, 4, 5, 8\). חשבו (א) ממוצע (ב) חציון (ג) שכיח (ד) טווח (ה) שונות באמצעות הנוסחה השקולה (ו) סטיית תקן (ז) \(Q_{1}\) ו־\(Q_{3}\) (ח) IQR.</p>
-    <button class="reveal-btn" onclick="this.parentElement.parentElement.classList.toggle('open')">הצג פתרון</button>
-    <div class="solution">
-      <p>מסודר: \(3, 4, 5, 7, 7, 8, 9\). \(n = 7\).</p>
-      <p>(א) \(\bar{X} = (3+4+5+7+7+8+9)/7 = 43/7 \approx 6.14\)</p>
-      <p>(ב) \(\text{Me} = X_{4} = 7\) (האמצעי בסידור).</p>
-      <p>(ג) \(\text{Mo} = 7\) (חוזר פעמיים).</p>
-      <p>(ד) טווח = \(9 - 3 = 6\).</p>
-      <p>(ה) \(\sum X_{i}^{2} = 9+16+25+49+49+64+81 = 293\). \(\sigma ^{2} = 293/7 - (43/7)^{2} = 41.857 - 37.735 \approx 4.12\).</p>
-      <p>(ו) \(\sigma = \sqrt{4.12} \approx 2.03\).</p>
-      <p>(ז) רבעון תחתון \(Q_{1} = X_{0.25}\). במדגם של 7 ערכים: \(0.25 \cdot 7 = 1.75\) ← הערך השני, \(Q_{1} = 4\). \(Q_{3} = X_{0.75}\): \(0.75 \cdot 7 = 5.25\) ← הערך השישי, \(Q_{3} = 8\).</p>
-      <p>(ח) IQR = \(8 - 4 = 4\).</p>
-    </div>
-  </div>
 </div>
+<h2>6 · תרגילים</h2>
+<div class="kbox exercise">
+<div class="kbox-h"><span>תרגיל 1 — מדדים על מדגם קטן</span></div>
+<div class="kbox-b">
+<p>נתון מדגם: \(3, 7, 7, 9, 4, 5, 8\). חשבו (א) ממוצע (ב) חציון (ג) שכיח (ד) טווח (ה) שונות באמצעות הנוסחה השקולה (ו) סטיית תקן (ז) \(Q_{1}\) ו־\(Q_{3}\) (ח) IQR.</p>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<p>מסודר: \(3, 4, 5, 7, 7, 8, 9\). \(n = 7\).</p>
+<p>(א) \(\bar{X} = (3+4+5+7+7+8+9)/7 = 43/7 \approx 6.14\)</p>
+<p>(ב) \(\text{Me} = X_{4} = 7\) (האמצעי בסידור).</p>
+<p>(ג) \(\text{Mo} = 7\) (חוזר פעמיים).</p>
+<p>(ד) טווח = \(9 - 3 = 6\).</p>
+<p>(ה) \(\sum X_{i}^{2} = 9+16+25+49+49+64+81 = 293\). \(\sigma ^{2} = 293/7 - (43/7)^{2} = 41.857 - 37.735 \approx 4.12\).</p>
+<p>(ו) \(\sigma = \sqrt{4.12} \approx 2.03\).</p>
+<p>(ז) רבעון תחתון \(Q_{1} = X_{0.25}\). במדגם של 7 ערכים: \(0.25 \cdot 7 = 1.75\) ← הערך השני, \(Q_{1} = 4\). \(Q_{3} = X_{0.75}\): \(0.75 \cdot 7 = 5.25\) ← הערך השישי, \(Q_{3} = 8\).</p>
+<p>(ח) IQR = \(8 - 4 = 4\).</p>
+</div></details>
 
-<div class="box exercise">
-  <div class="box-head"><span class="icon">📝</span>תרגיל 2 — זיהוי הטיה</div>
-  <div class="box-body">
-    <p>בשני סקרים נמדדו הכנסות חודשיות:</p>
-    <p>סקר A: <span class="term">X̄ = 12,500 ₪</span>, <span class="term">Me = 8,000 ₪</span>.</p>
-    <p>סקר B: \(\bar{X} = 65\), \(\text{Me} = 78\).</p>
-    <p>(א) זהו את צורת ההתפלגות בכל סקר. (ב) מה כנראה מודד סקר B?</p>
-    <button class="reveal-btn" onclick="this.parentElement.parentElement.classList.toggle('open')">הצג פתרון</button>
-    <div class="solution">
-      <p>(א) סקר A: \(\bar{X} \gg \text{Me}\) ← זנב <strong>ימני</strong>. אופייני להכנסות — מרבית האוכלוסייה ברמה דומה, מעטים מרוויחים הרבה.</p>
-      <p>סקר B: \(\bar{X} &lt; \text{Me}\) ← זנב <strong>שמאלי</strong>. סקר על משהו שרוב המשתתפים מצליחים בו ומיעוט נכשלים — למשל ציוני מבחן קל, אחוז ביצוע משימה בעבודה.</p>
-    </div>
-  </div>
 </div>
-
-<div class="box exercise">
-  <div class="box-head"><span class="icon">📝</span>תרגיל 3 — התמרה לינארית</div>
-  <div class="box-body">
-    <p>טמפרטורה בצלזיוס: \(\bar{X} = 25, \sigma _{X} = 4\). מומרת לפרנהייט: \(Y = 1.8X + 32\). חשבו \(\bar{Y}\) ו־\(\sigma _{Y}\).</p>
-    <button class="reveal-btn" onclick="this.parentElement.parentElement.classList.toggle('open')">הצג פתרון</button>
-    <div class="solution">
-      <p>\(\bar{Y} = 1.8 \cdot 25 + 32 = 45 + 32 = 77\) פרנהייט.</p>
-      <p>\(\sigma _{Y} = |1.8| \cdot 4 = 7.2\) פרנהייט.</p>
-      <p>שונות: \(\sigma _{Y}^{2} = 1.8^{2} \cdot 16 = 3.24 \cdot 16 = 51.84\).</p>
-    </div>
-  </div>
 </div>
+<div class="kbox exercise">
+<div class="kbox-h"><span>תרגיל 2 — זיהוי הטיה</span></div>
+<div class="kbox-b">
+<p>בשני סקרים נמדדו הכנסות חודשיות:</p>
+<p>סקר A: <span class="term">X̄ = 12,500 ₪</span>, <span class="term">Me = 8,000 ₪</span>.</p>
+<p>סקר B: \(\bar{X} = 65\), \(\text{Me} = 78\).</p>
+<p>(א) זהו את צורת ההתפלגות בכל סקר. (ב) מה כנראה מודד סקר B?</p>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<p>(א) סקר A: \(\bar{X} \gg \text{Me}\) ← זנב <strong>ימני</strong>. אופייני להכנסות — מרבית האוכלוסייה ברמה דומה, מעטים מרוויחים הרבה.</p>
+<p>סקר B: \(\bar{X} &lt; \text{Me}\) ← זנב <strong>שמאלי</strong>. סקר על משהו שרוב המשתתפים מצליחים בו ומיעוט נכשלים — למשל ציוני מבחן קל, אחוז ביצוע משימה בעבודה.</p>
+</div></details>
 
+</div>
+</div>
+<div class="kbox exercise">
+<div class="kbox-h"><span>תרגיל 3 — התמרה לינארית</span></div>
+<div class="kbox-b">
+<p>טמפרטורה בצלזיוס: \(\bar{X} = 25, \sigma _{X} = 4\). מומרת לפרנהייט: \(Y = 1.8X + 32\). חשבו \(\bar{Y}\) ו־\(\sigma _{Y}\).</p>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<p>\(\bar{Y} = 1.8 \cdot 25 + 32 = 45 + 32 = 77\) פרנהייט.</p>
+<p>\(\sigma _{Y} = |1.8| \cdot 4 = 7.2\) פרנהייט.</p>
+<p>שונות: \(\sigma _{Y}^{2} = 1.8^{2} \cdot 16 = 3.24 \cdot 16 = 51.84\).</p>
+</div></details>
+
+</div>
+</div>
 <div class="chap-nav">
-  <a class="prev" href="04-hmm.html">→ פרק 4: HMM</a>
-  <a class="next" href="06-hypothesis-intro.html">פרק 6: יסודות בדיקת השערות ←</a>
+<a class="prev" href="04-hmm.html">→ פרק 4: HMM</a>
+<a class="next" href="06-hypothesis-intro.html">פרק 6: יסודות בדיקת השערות ←</a>
 </div>
-
-  <!-- chapter content ends above this line -->
-
+<!-- chapter content ends above this line -->
 </main>
 
 </div>

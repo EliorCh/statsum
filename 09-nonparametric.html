@@ -192,312 +192,281 @@
 </aside>
 
 <main>
-
 <span class="page-eyebrow">פרק 9 · בדיקת השערות</span>
-<h1 class="page-title">מבחנים א־פרמטריים<br>Wilcoxon · Sign · Mann−Whitney</h1>
-<p class="page-subtitle">מה עושים כשאי אפשר להניח התפלגות נורמלית.</p>
-
-<p class="lead">
-  עד עכשיו הנחנו שהאוכלוסייה מתפלגת נורמלית — אבל מתי באמת אפשר להניח את זה? כשהמשתנה רציף, ניתן למדידה מדויקת, מספיק תצפיות. במציאות הרבה פעמים יש <strong>משתני סדר</strong> (ציון 1–5 בסקר), <strong>מדגמים קטנים</strong> שעוד לא ראינו אם נורמליים, או <strong>התפלגויות שבדקנו ולא נורמליות</strong>. אז עוברים למבחנים א־פרמטריים: לא דורשים נורמליות, ברוב המקרים רק <strong>דירוגים</strong> במקום ערכים. החיסרון: עוצמה נמוכה יותר משל מבחן פרמטרי באותם נתונים. שלושה מבחנים נכסה: Wilcoxon (מזווג), Sign (מזווג חלש יותר אבל מספיק לסדר), Mann−Whitney (בלתי־תלויים).
-</p>
+<h1 class="page-title">מבחנים א-פרמטריים</h1>
+<p class="hook">איך משווים קבוצות כשהנתונים לא מתפלגים נורמלית.</p><p class="klead">מבחנים <strong>א-פרמטריים</strong> לא דורשים התפלגות נורמלית. רובם מחליפים את הערכים ב<strong>דרגות</strong>, כלומר במקום שלהם בסדר. <strong><bdi dir="ltr">Wilcoxon</bdi></strong> ו<strong>מבחן הסימן</strong> מתאימים לזוגות, ו-<strong><bdi dir="ltr">Mann–Whitney</bdi></strong> לשתי קבוצות נפרדות.</p>
 
 <h2>1 · המוטיבציה</h2>
-
-<div class="box theory">
-  <div class="box-head"><span class="icon">📘</span>מתי עוברים לא־פרמטרי</div>
-  <div class="box-body">
-    <p>שלוש סיבות נפוצות:</p>
-    <ol>
-      <li><strong>משתנה סדר</strong> (אורדינלי). ציון "מהמם / טוב / סביר / גרוע" אי אפשר להפעיל עליו ממוצע ושונות.</li>
-      <li><strong>משתנה כמותי שלא נורמלי</strong>. בדקנו (היסטוגרמה / boxplot / מבחן נורמליות) — לא נורמלי. מבחני t לא תקפים.</li>
-      <li><strong>מדגם קטן עם חשד לחריגות חזקות</strong>. גם אם האוכלוסייה אולי נורמלית, אין מספיק תצפיות לבטוח.</li>
-    </ol>
-    <p><strong>הרעיון העיקרי</strong>: לוותר על הערכים הגולמיים, להסתפק ב<strong>דירוגים</strong>. ההתפלגות של סכום הדירוגים תחת H<sub>0</sub> ניתנת לחישוב מדויק (לקטנים) או לקירוב נורמלי (לגדולים).</p>
-  </div>
+<div class="kbox theory">
+<div class="kbox-h"><span>מתי עוברים לא־פרמטרי</span></div>
+<div class="kbox-b">
+<p>שלוש סיבות נפוצות:</p>
+<ol>
+<li><strong>משתנה סדר</strong> (אורדינלי). ציון "מהמם / טוב / סביר / גרוע" אי אפשר להפעיל עליו ממוצע ושונות.</li>
+<li><strong>משתנה כמותי שלא נורמלי</strong>. בדקנו (היסטוגרמה / boxplot / מבחן נורמליות) — לא נורמלי. מבחני t לא תקפים.</li>
+<li><strong>מדגם קטן עם חשד לחריגות חזקות</strong>. גם אם האוכלוסייה אולי נורמלית, אין מספיק תצפיות לבטוח.</li>
+</ol>
+<p><strong>הרעיון העיקרי</strong>: לוותר על הערכים הגולמיים, להסתפק ב<strong>דירוגים</strong>. ההתפלגות של סכום הדירוגים תחת H<sub>0</sub> ניתנת לחישוב מדויק (לקטנים) או לקירוב נורמלי (לגדולים).</p>
 </div>
-
+</div>
 <h2>2 · מבחן Wilcoxon למדגמים מזווגים</h2>
-
-<div class="box theory">
-  <div class="box-head"><span class="icon">📘</span>מה זה ולמה</div>
-  <div class="box-body">
-    <p>הגרסה הא־פרמטרית של t מזווג. דורש <strong>ערכים מספריים</strong> (כי מחשבים הפרשים) אבל לא דורש נורמליות. הנחה היחידה: התפלגות ההפרשים <strong>סימטרית</strong>. תחת H<sub>0</sub> סימטרית מסביב ל־0.</p>
-    <p>\(H_{0}:\) אין הבדל בין שני הגדלים המושווים. \(H_{1}:\) יש הבדל (חד־צדדי או דו־צדדי).</p>
-  </div>
+<div class="kbox theory">
+<div class="kbox-h"><span>מה זה ולמה</span></div>
+<div class="kbox-b">
+<p>הגרסה הא־פרמטרית של t מזווג. דורש <strong>ערכים מספריים</strong> (כי מחשבים הפרשים) אבל לא דורש נורמליות. הנחה היחידה: התפלגות ההפרשים <strong>סימטרית</strong>. תחת H<sub>0</sub> סימטרית מסביב ל־0.</p>
+<p>\(H_{0}:\) אין הבדל בין שני הגדלים המושווים. \(H_{1}:\) יש הבדל (חד־צדדי או דו־צדדי).</p>
 </div>
-
-<div class="box formula">
-  <div class="box-head"><span class="icon">📐</span>שלבי המבחן</div>
-  <div class="box-body">
-    <ol>
-      <li>בכל זוג, חשב הפרש \(D_{i} = X_{i} - Y_{i}\).</li>
-      <li>"זרוק" את ההפרשים השווים ל־0. נסמן \(n^*\) = מספר ההפרשים האפקטיביים (לא־אפסיים).</li>
-      <li>דרג את ה<strong>ערכים המוחלטים</strong> של ההפרשים מהקטן לגדול. הפרשים זהים ← דרגה ממוצעת.</li>
-      <li>חשב \(R_{+}^{S}\) = סכום הדרגות של ההפרשים <strong>החיוביים</strong> במדגם.</li>
-      <li>חשב את מובהקות התוצאה.</li>
-    </ol>
-  </div>
 </div>
-
-<div class="box formula">
-  <div class="box-head"><span class="icon">📐</span>התפלגות הסטטיסטי תחת H<sub>0</sub></div>
-  <div class="box-body">
-    <p>כאשר \(n^* \ge 12\) (לעיתים מסתפקים ב־n* ≥ 8) — קירוב נורמלי:</p>
-    <p>$$R_+ \sim_{H_0} N\!\left(\frac{n^*(n^*+1)}{4},\ \frac{n^*(n^*+1)(2n^*+1)}{24}\right)$$</p>
-    <p>(ו־R<sub>−</sub> מתפלג זהה.) זה מסתמך על: \(R_{+} + R_{-} = n^*(n^*+1)/2\) (סכום כל הדרגות 1..n*).</p>
-    <p>p-value:</p>
-    <ul>
-      <li>חד־צדדי ימני (H<sub>1</sub>: X &gt; Y): \(\text{p.v} = P(R_{+} \ge R_{+}^{S})\)</li>
-      <li>חד־צדדי שמאלי: \(\text{p.v} = P(R_{+} \le R_{+}^{S})\)</li>
-      <li>דו־צדדי: פי 2 מהקטן מבין השניים (תלוי בכיוון שבו \(R_{+}^{S}\) רחוק מהתוחלת).</li>
-    </ul>
-    <p><strong>תיקון רציפות:</strong> \(R_{+}\) בדיד — מקרבים \(P(R_{+} \ge k)\) ב־\(P(Y \ge k - 0.5)\) ו־\(P(R_{+} \le k)\) ב־\(P(Y \le k + 0.5)\). למדגמים קטנים (n* בערך 12–20) זה הבדל משמעותי.</p>
-    <p><strong>מדגם קטן מאוד</strong> (n* &lt; 8): חישוב מדויק על־ידי ספירת כל הצירופים האפשריים של סימני ההפרשים, כפי שמדגימה דוגמה 1.</p>
-  </div>
+<div class="kbox formula">
+<div class="kbox-h"><span>שלבי המבחן</span></div>
+<div class="kbox-b">
+<ol>
+<li>בכל זוג, חשב הפרש \(D_{i} = X_{i} - Y_{i}\).</li>
+<li>"זרוק" את ההפרשים השווים ל־0. נסמן \(n^*\) = מספר ההפרשים האפקטיביים (לא־אפסיים).</li>
+<li>דרג את ה<strong>ערכים המוחלטים</strong> של ההפרשים מהקטן לגדול. הפרשים זהים ← דרגה ממוצעת.</li>
+<li>חשב \(R_{+}^{S}\) = סכום הדרגות של ההפרשים <strong>החיוביים</strong> במדגם.</li>
+<li>חשב את מובהקות התוצאה.</li>
+</ol>
 </div>
-
-<div class="box formula">
-  <div class="box-head"><span class="icon">📐</span>אזורי דחייה (קירוב נורמלי)</div>
-  <div class="box-body">
-    <p>נסמן \(\mu _{R} = n^*(n^*+1)/4\), \(\sigma _{R} = \sqrt{n^*(n^*+1)(2n^*+1)/24}\). אז תחת H<sub>0</sub>: \(Z_{s} = (R_{+}^{S} - \mu _{R}) / \sigma _{R} \sim N(0,1)\).</p>
-    <p><strong>חד־צדדי ימני</strong> (H<sub>1</sub>: X &gt; Y, ערכי X נוטים לגדולים, R<sub>+</sub> גדול):</p>
+</div>
+<div class="kbox formula">
+<div class="kbox-h"><span>התפלגות הסטטיסטי תחת H<sub>0</sub></span></div>
+<div class="kbox-b">
+<p>כאשר \(n^* \ge 12\) (לעיתים מסתפקים ב־n* ≥ 8) — קירוב נורמלי:</p>
+<p>$$R_+ \sim_{H_0} N\!\left(\frac{n^*(n^*+1)}{4},\ \frac{n^*(n^*+1)(2n^*+1)}{24}\right)$$</p>
+<p>(ו־R<sub>−</sub> מתפלג זהה.) זה מסתמך על: \(R_{+} + R_{-} = n^*(n^*+1)/2\) (סכום כל הדרגות 1..n*).</p>
+<p>p-value:</p>
+<ul>
+<li>חד־צדדי ימני (H<sub>1</sub>: X &gt; Y): \(\text{p.v} = P(R_{+} \ge R_{+}^{S})\)</li>
+<li>חד־צדדי שמאלי: \(\text{p.v} = P(R_{+} \le R_{+}^{S})\)</li>
+<li>דו־צדדי: פי 2 מהקטן מבין השניים (תלוי בכיוון שבו \(R_{+}^{S}\) רחוק מהתוחלת).</li>
+</ul>
+<p><strong>תיקון רציפות:</strong> \(R_{+}\) בדיד — מקרבים \(P(R_{+} \ge k)\) ב־\(P(Y \ge k - 0.5)\) ו־\(P(R_{+} \le k)\) ב־\(P(Y \le k + 0.5)\). למדגמים קטנים (n* בערך 12–20) זה הבדל משמעותי.</p>
+<p><strong>מדגם קטן מאוד</strong> (n* &lt; 8): חישוב מדויק על־ידי ספירת כל הצירופים האפשריים של סימני ההפרשים, כפי שמדגימה דוגמה 1.</p>
+</div>
+</div>
+<div class="kbox formula">
+<div class="kbox-h"><span>אזורי דחייה (קירוב נורמלי)</span></div>
+<div class="kbox-b">
+<p>נסמן \(\mu _{R} = n^*(n^*+1)/4\), \(\sigma _{R} = \sqrt{n^*(n^*+1)(2n^*+1)/24}\). אז תחת H<sub>0</sub>: \(Z_{s} = (R_{+}^{S} - \mu _{R}) / \sigma _{R} \sim N(0,1)\).</p>
+<p><strong>חד־צדדי ימני</strong> (H<sub>1</sub>: X &gt; Y, ערכי X נוטים לגדולים, R<sub>+</sub> גדול):</p>
     $$C = \bigl\{ R_+ \ge \mu_R + Z_{1-\alpha}\, \sigma_R \bigr\} \;=\; \bigl\{ Z_s \ge Z_{1-\alpha} \bigr\}$$
     <p><strong>חד־צדדי שמאלי</strong> (H<sub>1</sub>: X &lt; Y, R<sub>+</sub> קטן):</p>
     $$C = \bigl\{ R_+ \le \mu_R - Z_{1-\alpha}\, \sigma_R \bigr\} \;=\; \bigl\{ Z_s \le -Z_{1-\alpha} \bigr\}$$
     <p><strong>דו־צדדי</strong>:</p>
     $$C = \bigl\{ |R_+ - \mu_R| \ge Z_{1-\alpha/2}\, \sigma_R \bigr\} \;=\; \bigl\{ |Z_s| \ge Z_{1-\alpha/2} \bigr\}$$
     <p>הערה: לקפדנות יש להחיל גם פה תיקון רציפות (\(\pm 0.5\)) על \(R_{+}^{S}\) לפני התקנון.</p>
-  </div>
 </div>
-
+</div>
 <h2>3 · מבחן הסימן (Sign Test)</h2>
-
-<div class="box theory">
-  <div class="box-head"><span class="icon">📘</span>מבחן מזווג חלש יותר אבל הכי גנרי</div>
-  <div class="box-body">
-    <p>דורש רק <strong>כיוון</strong> ההבדל בזוג (חיובי או שלילי), לא את הערך הגולמי. מתאים למשתני סדר. מאבד מידע יחסית ל־Wilcoxon, ולכן חלש יותר — אבל יחיד שתקף כאשר המשתנה רק אורדינלי.</p>
-    <p>תחת H<sub>0</sub>: הסת׳ להפרש חיובי = הסת׳ להפרש שלילי = 0.5.</p>
-    <p>$$H_0: p^+ = 0.5 \quad,\quad H_1: p^+ \ne 0.5 \text{ (או } &gt;/&lt;\text{)}$$</p>
-  </div>
+<div class="kbox theory">
+<div class="kbox-h"><span>מבחן מזווג חלש יותר אבל הכי גנרי</span></div>
+<div class="kbox-b">
+<p>דורש רק <strong>כיוון</strong> ההבדל בזוג (חיובי או שלילי), לא את הערך הגולמי. מתאים למשתני סדר. מאבד מידע יחסית ל־Wilcoxon, ולכן חלש יותר — אבל יחיד שתקף כאשר המשתנה רק אורדינלי.</p>
+<p>תחת H<sub>0</sub>: הסת׳ להפרש חיובי = הסת׳ להפרש שלילי = 0.5.</p>
+<p>$$H_0: p^+ = 0.5 \quad,\quad H_1: p^+ \ne 0.5 \text{ (או } &gt;/&lt;\text{)}$$</p>
 </div>
-
-<div class="box formula">
-  <div class="box-head"><span class="icon">📐</span>שלבי המבחן + התפלגות</div>
-  <div class="box-body">
-    <ol>
-      <li>סופרים בכמה זוגות ההפרש שונה מ־0 ← \(n^*\).</li>
-      <li>סופרים בכמה ההפרש חיובי ← \(S_{+}^{S}\).</li>
-      <li>תחת H<sub>0</sub>, \(S_{+} \sim B(n^*, 0.5)\) בינומית.</li>
-      <li>לקירוב נורמלי (n* גדול):</li>
-    </ol>
-    <p>$$S_+ \sim_{H_0} N(0.5 n^*,\ 0.25 n^*)$$</p>
-    <p>p-value מחושב כרגיל לפי הכיוון.</p>
-    <p><strong>תיקון רציפות:</strong> \(S_{+}\) בדיד (סופר אירועים), והקירוב הוא רציף. כשמחשבים \(P(S_{+} \ge k)\) מקרבים ב־\(P(Y \ge k - 0.5)\), וכן \(P(S_{+} \le k)\) ב־\(P(Y \le k + 0.5)\) (בדומה לפרק 2).</p>
-  </div>
 </div>
-
-<div class="box formula">
-  <div class="box-head"><span class="icon">📐</span>אזורי דחייה (קירוב נורמלי)</div>
-  <div class="box-body">
-    <p>נסמן \(\mu _{S} = 0.5 n^*\), \(\sigma _{S} = \sqrt{0.25 n^*} = 0.5\sqrt{n^*}\). אז תחת H<sub>0</sub>: \(Z_{s} = (S_{+}^{S} - \mu _{S}) / \sigma _{S} \sim N(0,1)\).</p>
-    <p><strong>חד־צדדי ימני</strong> (H<sub>1</sub>: \(p^{+} &gt; 0.5\), נטייה לחיוביים, S<sub>+</sub> גדול):</p>
+<div class="kbox formula">
+<div class="kbox-h"><span>שלבי המבחן + התפלגות</span></div>
+<div class="kbox-b">
+<ol>
+<li>סופרים בכמה זוגות ההפרש שונה מ־0 ← \(n^*\).</li>
+<li>סופרים בכמה ההפרש חיובי ← \(S_{+}^{S}\).</li>
+<li>תחת H<sub>0</sub>, \(S_{+} \sim B(n^*, 0.5)\) בינומית.</li>
+<li>לקירוב נורמלי (n* גדול):</li>
+</ol>
+<p>$$S_+ \sim_{H_0} N(0.5 n^*,\ 0.25 n^*)$$</p>
+<p>p-value מחושב כרגיל לפי הכיוון.</p>
+<p><strong>תיקון רציפות:</strong> \(S_{+}\) בדיד (סופר אירועים), והקירוב הוא רציף. כשמחשבים \(P(S_{+} \ge k)\) מקרבים ב־\(P(Y \ge k - 0.5)\), וכן \(P(S_{+} \le k)\) ב־\(P(Y \le k + 0.5)\) (בדומה לפרק 2).</p>
+</div>
+</div>
+<div class="kbox formula">
+<div class="kbox-h"><span>אזורי דחייה (קירוב נורמלי)</span></div>
+<div class="kbox-b">
+<p>נסמן \(\mu _{S} = 0.5 n^*\), \(\sigma _{S} = \sqrt{0.25 n^*} = 0.5\sqrt{n^*}\). אז תחת H<sub>0</sub>: \(Z_{s} = (S_{+}^{S} - \mu _{S}) / \sigma _{S} \sim N(0,1)\).</p>
+<p><strong>חד־צדדי ימני</strong> (H<sub>1</sub>: \(p^{+} &gt; 0.5\), נטייה לחיוביים, S<sub>+</sub> גדול):</p>
     $$C = \bigl\{ S_+ \ge \mu_S + Z_{1-\alpha}\, \sigma_S \bigr\} \;=\; \bigl\{ Z_s \ge Z_{1-\alpha} \bigr\}$$
     <p><strong>חד־צדדי שמאלי</strong> (H<sub>1</sub>: \(p^{+} &lt; 0.5\)):</p>
     $$C = \bigl\{ S_+ \le \mu_S - Z_{1-\alpha}\, \sigma_S \bigr\} \;=\; \bigl\{ Z_s \le -Z_{1-\alpha} \bigr\}$$
     <p><strong>דו־צדדי</strong>:</p>
     $$C = \bigl\{ |S_+ - \mu_S| \ge Z_{1-\alpha/2}\, \sigma_S \bigr\} \;=\; \bigl\{ |Z_s| \ge Z_{1-\alpha/2} \bigr\}$$
     <p>כתמיד מומלץ להחיל תיקון רציפות (\(\pm 0.5\)) על \(S_{+}^{S}\) לפני התקנון.</p>
-  </div>
 </div>
-
+</div>
 <h2>4 · מבחן Mann−Whitney (U-test)</h2>
-
-<div class="box theory">
-  <div class="box-head"><span class="icon">📘</span>הגרסה הא־פרמטרית של t לבלתי־תלויים</div>
-  <div class="box-body">
-    <p>שני מדגמים בלתי־תלויים, X ו־Y, ואנחנו בודקים אם הם מאותה התפלגות.</p>
-    <p>הנחות: <strong>שתי האוכלוסיות בעלות צורת התפלגות דומה</strong> (לא בהכרח נורמלית). תחת H<sub>1</sub> חד־צדדי: אחת ההתפלגויות זזה ימינה/שמאלה ביחס לשנייה.</p>
-    <p><strong>H<sub>0</sub>:</strong> ההתפלגויות זהות. <strong>H<sub>1</sub>:</strong> שונות (או הזזה ימינה / שמאלה).</p>
-  </div>
+<div class="kbox theory">
+<div class="kbox-h"><span>הגרסה הא־פרמטרית של t לבלתי־תלויים</span></div>
+<div class="kbox-b">
+<p>שני מדגמים בלתי־תלויים, X ו־Y, ואנחנו בודקים אם הם מאותה התפלגות.</p>
+<p>הנחות: <strong>שתי האוכלוסיות בעלות צורת התפלגות דומה</strong> (לא בהכרח נורמלית). תחת H<sub>1</sub> חד־צדדי: אחת ההתפלגויות זזה ימינה/שמאלה ביחס לשנייה.</p>
+<p><strong>H<sub>0</sub>:</strong> ההתפלגויות זהות. <strong>H<sub>1</sub>:</strong> שונות (או הזזה ימינה / שמאלה).</p>
 </div>
-
-<div class="box formula">
-  <div class="box-head"><span class="icon">📐</span>שלבי המבחן</div>
-  <div class="box-body">
-    <ol>
-      <li>דרג את <strong>כל</strong> התצפיות ביחד (משתי הקבוצות) מהקטן לגדול. ערכים זהים ← דרגה ממוצעת.</li>
-      <li>חשב \(R_{X}^{S}\) = סכום הדרגות של הנתונים במדגם X.</li>
-      <li>חשב p-value לפי הכיוון.</li>
-    </ol>
-    <p><strong>הקשר בין R<sub>X</sub> ל־R<sub>Y</sub>:</strong></p>
-    <p>$$R_X + R_Y = \frac{n(n+1)}{2}, \quad n = n_X + n_Y$$</p>
-    <p>(כי דרגות 1..n).</p>
-  </div>
 </div>
-
-<div class="box formula">
-  <div class="box-head"><span class="icon">📐</span>התפלגות תחת H<sub>0</sub></div>
-  <div class="box-body">
-    <p>כאשר \(\max \{n_{X}, n_{Y}\} \ge 10\):</p>
-    <p>$$R_X \sim_{H_0} N\!\left(\frac{n_X(n+1)}{2},\ \frac{n_X n_Y (n+1)}{12}\right)$$</p>
-    <p>(ו־R<sub>Y</sub> סימטרית.) p-value כרגיל לפי הכיוון.</p>
-    <p><strong>תיקון רציפות:</strong> \(R_{X}\) בדיד (סכום דרגות) — מקרבים \(P(R_{X} \ge k)\) ב־\(P(Y \ge k - 0.5)\) ו־\(P(R_{X} \le k)\) ב־\(P(Y \le k + 0.5)\). במדגמים קטנים זה משמעותי.</p>
-  </div>
+<div class="kbox formula">
+<div class="kbox-h"><span>שלבי המבחן</span></div>
+<div class="kbox-b">
+<ol>
+<li>דרג את <strong>כל</strong> התצפיות ביחד (משתי הקבוצות) מהקטן לגדול. ערכים זהים ← דרגה ממוצעת.</li>
+<li>חשב \(R_{X}^{S}\) = סכום הדרגות של הנתונים במדגם X.</li>
+<li>חשב p-value לפי הכיוון.</li>
+</ol>
+<p><strong>הקשר בין R<sub>X</sub> ל־R<sub>Y</sub>:</strong></p>
+<p>$$R_X + R_Y = \frac{n(n+1)}{2}, \quad n = n_X + n_Y$$</p>
+<p>(כי דרגות 1..n).</p>
 </div>
-
-<div class="box formula">
-  <div class="box-head"><span class="icon">📐</span>אזורי דחייה (קירוב נורמלי)</div>
-  <div class="box-body">
-    <p>נסמן \(\mu _{R} = n_{X}(n+1)/2\), \(\sigma _{R} = \sqrt{n_{X} n_{Y} (n+1)/12}\). אז תחת H<sub>0</sub>: \(Z_{s} = (R_{X}^{S} - \mu _{R}) / \sigma _{R} \sim N(0,1)\).</p>
-    <p><strong>חד־צדדי ימני</strong> (H<sub>1</sub>: X נוטה לערכים גדולים יותר מ־Y, R<sub>X</sub> גדול):</p>
+</div>
+<div class="kbox formula">
+<div class="kbox-h"><span>התפלגות תחת H<sub>0</sub></span></div>
+<div class="kbox-b">
+<p>כאשר \(\max \{n_{X}, n_{Y}\} \ge 10\):</p>
+<p>$$R_X \sim_{H_0} N\!\left(\frac{n_X(n+1)}{2},\ \frac{n_X n_Y (n+1)}{12}\right)$$</p>
+<p>(ו־R<sub>Y</sub> סימטרית.) p-value כרגיל לפי הכיוון.</p>
+<p><strong>תיקון רציפות:</strong> \(R_{X}\) בדיד (סכום דרגות) — מקרבים \(P(R_{X} \ge k)\) ב־\(P(Y \ge k - 0.5)\) ו־\(P(R_{X} \le k)\) ב־\(P(Y \le k + 0.5)\). במדגמים קטנים זה משמעותי.</p>
+</div>
+</div>
+<div class="kbox formula">
+<div class="kbox-h"><span>אזורי דחייה (קירוב נורמלי)</span></div>
+<div class="kbox-b">
+<p>נסמן \(\mu _{R} = n_{X}(n+1)/2\), \(\sigma _{R} = \sqrt{n_{X} n_{Y} (n+1)/12}\). אז תחת H<sub>0</sub>: \(Z_{s} = (R_{X}^{S} - \mu _{R}) / \sigma _{R} \sim N(0,1)\).</p>
+<p><strong>חד־צדדי ימני</strong> (H<sub>1</sub>: X נוטה לערכים גדולים יותר מ־Y, R<sub>X</sub> גדול):</p>
     $$C = \bigl\{ R_X \ge \mu_R + Z_{1-\alpha}\, \sigma_R \bigr\} \;=\; \bigl\{ Z_s \ge Z_{1-\alpha} \bigr\}$$
     <p><strong>חד־צדדי שמאלי</strong> (H<sub>1</sub>: X נוטה לערכים קטנים יותר):</p>
     $$C = \bigl\{ R_X \le \mu_R - Z_{1-\alpha}\, \sigma_R \bigr\} \;=\; \bigl\{ Z_s \le -Z_{1-\alpha} \bigr\}$$
     <p><strong>דו־צדדי</strong>:</p>
     $$C = \bigl\{ |R_X - \mu_R| \ge Z_{1-\alpha/2}\, \sigma_R \bigr\} \;=\; \bigl\{ |Z_s| \ge Z_{1-\alpha/2} \bigr\}$$
     <p>(אותם אזורי דחייה מתאימים ל־R<sub>Y</sub> בהחלפת אינדקסים, ול־M<sub>X</sub> = U עם תוחלת ושונות מתאימות.) בקפדנות — תיקון רציפות (\(\pm 0.5\)) על \(R_{X}^{S}\) לפני התקנון.</p>
-  </div>
 </div>
-
-<div class="box theory">
-  <div class="box-head"><span class="icon">📘</span>סטטיסטי U של Mann−Whitney (שקול)</div>
-  <div class="box-body">
-    <p>סטטיסטי שקול: לכל תצפית ב־X, סופרים כמה תצפיות בקבוצת Y קטנות־שווה לה. נסכם ← \(M_{X}\). הקשר:</p>
-    <p>$$M_X = R_X - \frac{n_X(n_X + 1)}{2}$$</p>
-    <p>תחת H<sub>0</sub>:</p>
-    <p>$$M_X \sim_{H_0} N\!\left(\frac{n_X n_Y}{2},\ \frac{n_X n_Y (n+1)}{12}\right)$$</p>
-    <p>scipy.stats.mannwhitneyu מחזיר את \(U\) = \(M\).</p>
-  </div>
 </div>
-
+<div class="kbox theory">
+<div class="kbox-h"><span>סטטיסטי U של Mann−Whitney (שקול)</span></div>
+<div class="kbox-b">
+<p>סטטיסטי שקול: לכל תצפית ב־X, סופרים כמה תצפיות בקבוצת Y קטנות־שווה לה. נסכם ← \(M_{X}\). הקשר:</p>
+<p>$$M_X = R_X - \frac{n_X(n_X + 1)}{2}$$</p>
+<p>תחת H<sub>0</sub>:</p>
+<p>$$M_X \sim_{H_0} N\!\left(\frac{n_X n_Y}{2},\ \frac{n_X n_Y (n+1)}{12}\right)$$</p>
+<p>scipy.stats.mannwhitneyu מחזיר את \(U\) = \(M\).</p>
+</div>
+</div>
 <h2>5 · השוואה כללית של מבחני הפרק</h2>
-
-<div class="box summary">
-  <div class="box-head"><span class="icon">📋</span>טבלת החלטה</div>
-  <div class="box-body">
-    <table>
-      <thead>
-        <tr><th>סיטואציה</th><th>מבחן פרמטרי</th><th>מבחן א־פרמטרי</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>מדגם בודד, σ ידועה</td><td>z</td><td>—</td></tr>
-        <tr><td>מדגם בודד, σ לא ידועה</td><td>t (פרק 8)</td><td>Sign על median</td></tr>
-        <tr><td>מזווג, נורמלי</td><td>t מזווג</td><td>Wilcoxon / Sign</td></tr>
-        <tr><td>2 ב"ת, נורמלי</td><td>t לב"ת + F</td><td>Mann−Whitney</td></tr>
-        <tr><td>2 ב"ת, סולם סדר</td><td>—</td><td>Mann−Whitney</td></tr>
-      </tbody>
-    </table>
-    <p><strong>כלל אצבע</strong>: אם המבחן הפרמטרי תקף — תמיד מועדף (עוצמה גבוהה יותר). אם לא ניתן (סדר/לא נורמלי/חשש) — עבר לא־פרמטרי.</p>
-  </div>
+<div class="kbox summary">
+<div class="kbox-h"><span>טבלת החלטה</span></div>
+<div class="kbox-b">
+<table>
+<thead>
+<tr><th>סיטואציה</th><th>מבחן פרמטרי</th><th>מבחן א־פרמטרי</th></tr>
+</thead>
+<tbody>
+<tr><td>מדגם בודד, σ ידועה</td><td>z</td><td>—</td></tr>
+<tr><td>מדגם בודד, σ לא ידועה</td><td>t (פרק 8)</td><td>Sign על median</td></tr>
+<tr><td>מזווג, נורמלי</td><td>t מזווג</td><td>Wilcoxon / Sign</td></tr>
+<tr><td>2 ב"ת, נורמלי</td><td>t לב"ת + F</td><td>Mann−Whitney</td></tr>
+<tr><td>2 ב"ת, סולם סדר</td><td>—</td><td>Mann−Whitney</td></tr>
+</tbody>
+</table>
+<p><strong>כלל אצבע</strong>: אם המבחן הפרמטרי תקף — תמיד מועדף (עוצמה גבוהה יותר). אם לא ניתן (סדר/לא נורמלי/חשש) — עבר לא־פרמטרי.</p>
 </div>
-
-<h2>6 · תרגילי מבחן</h2>
-
-<div class="box exercise">
-  <div class="box-head"><span class="icon">📝</span>תרגיל 1 — Wilcoxon על מדגם קטן (דוגמה 1)</div>
-  <div class="box-body">
-    <p>ציוני 3 סטודנטים בשני קורסים:</p>
-    <table>
-      <thead><tr><th>סטודנט</th><th>הסתברות (X)</th><th>סטטיסטיקה (Y)</th></tr></thead>
-      <tbody>
-        <tr><td>דן</td><td class="num">80</td><td class="num">90</td></tr>
-        <tr><td>דני</td><td class="num">85</td><td class="num">83</td></tr>
-        <tr><td>דנידין</td><td class="num">90</td><td class="num">97</td></tr>
-      </tbody>
-    </table>
-    <p>בדקו ברמת 0.3 שציוני סטטיסטיקה גבוהים יותר.</p>
-    <button class="reveal-btn" onclick="this.parentElement.parentElement.classList.toggle('open')">הצג פתרון</button>
-    <div class="solution">
-      <p>\(D = Y - X = (10, -2, 7)\). \(|D| = (10, 2, 7)\) ממוין מהקטן לגדול: \(2, 7, 10\) — וכך הדרגות הן <span class="term">דני=1, דנידין=2, דן=3</span>.</p>
-      <p>סימני ההפרשים המקוריים: דן +, דני −, דנידין +.</p>
-      <p>דרגות עם סימן +: דנידין (דרגה 3), דן (דרגה 2). \(R_{+}^{S} = 3 + 2 = 5\).</p>
-      <p>n* = 3 קטן מדי לקירוב נורמלי ← חישוב מדויק. סך הצירופים: 2<sup>3</sup> = 8. נציב את \(R_{+}\) לכל אפשרות:</p>
-      <table>
-        <thead><tr><th>1</th><th>2</th><th>3</th><th>R<sub>+</sub></th></tr></thead>
-        <tbody>
-          <tr><td>−</td><td>−</td><td>−</td><td class="num">0</td></tr>
-          <tr><td>+</td><td>−</td><td>−</td><td class="num">1</td></tr>
-          <tr><td>−</td><td>+</td><td>−</td><td class="num">2</td></tr>
-          <tr><td>−</td><td>−</td><td>+</td><td class="num">3</td></tr>
-          <tr><td>+</td><td>+</td><td>−</td><td class="num">3</td></tr>
-          <tr><td>+</td><td>−</td><td>+</td><td class="num">4</td></tr>
-          <tr><td>−</td><td>+</td><td>+</td><td class="num">5</td></tr>
-          <tr><td>+</td><td>+</td><td>+</td><td class="num">6</td></tr>
-        </tbody>
-      </table>
-      <p>H<sub>1</sub>: Y &gt; X ← חד־צדדי ימני ← \(\text{p.v} = P(R_{+} \ge 5) = 2/8 = 0.25\).</p>
-      <p>\(0.25 \le 0.3\) ← <strong>דוחים</strong> את H<sub>0</sub> ברמת 0.3. הציונים בסטטיסטיקה גבוהים יותר.</p>
-    </div>
-  </div>
 </div>
+<h2>6 · תרגילים</h2>
+<div class="kbox exercise">
+<div class="kbox-h"><span>תרגיל 1 — Wilcoxon על מדגם קטן (דוגמה 1)</span></div>
+<div class="kbox-b">
+<p>ציוני 3 סטודנטים בשני קורסים:</p>
+<table>
+<thead><tr><th>סטודנט</th><th>הסתברות (X)</th><th>סטטיסטיקה (Y)</th></tr></thead>
+<tbody>
+<tr><td>דן</td><td class="num">80</td><td class="num">90</td></tr>
+<tr><td>דני</td><td class="num">85</td><td class="num">83</td></tr>
+<tr><td>דנידין</td><td class="num">90</td><td class="num">97</td></tr>
+</tbody>
+</table>
+<p>בדקו ברמת 0.3 שציוני סטטיסטיקה גבוהים יותר.</p>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<p>\(D = Y - X = (10, -2, 7)\). \(|D| = (10, 2, 7)\) ממוין מהקטן לגדול: \(2, 7, 10\) — וכך הדרגות הן <span class="term">דני=1, דנידין=2, דן=3</span>.</p>
+<p>סימני ההפרשים המקוריים: דן +, דני −, דנידין +.</p>
+<p>דרגות עם סימן +: דנידין (דרגה 3), דן (דרגה 2). \(R_{+}^{S} = 3 + 2 = 5\).</p>
+<p>n* = 3 קטן מדי לקירוב נורמלי ← חישוב מדויק. סך הצירופים: 2<sup>3</sup> = 8. נציב את \(R_{+}\) לכל אפשרות:</p>
+<table>
+<thead><tr><th>1</th><th>2</th><th>3</th><th>R<sub>+</sub></th></tr></thead>
+<tbody>
+<tr><td>−</td><td>−</td><td>−</td><td class="num">0</td></tr>
+<tr><td>+</td><td>−</td><td>−</td><td class="num">1</td></tr>
+<tr><td>−</td><td>+</td><td>−</td><td class="num">2</td></tr>
+<tr><td>−</td><td>−</td><td>+</td><td class="num">3</td></tr>
+<tr><td>+</td><td>+</td><td>−</td><td class="num">3</td></tr>
+<tr><td>+</td><td>−</td><td>+</td><td class="num">4</td></tr>
+<tr><td>−</td><td>+</td><td>+</td><td class="num">5</td></tr>
+<tr><td>+</td><td>+</td><td>+</td><td class="num">6</td></tr>
+</tbody>
+</table>
+<p>H<sub>1</sub>: Y &gt; X ← חד־צדדי ימני ← \(\text{p.v} = P(R_{+} \ge 5) = 2/8 = 0.25\).</p>
+<p>\(0.25 \le 0.3\) ← <strong>דוחים</strong> את H<sub>0</sub> ברמת 0.3. הציונים בסטטיסטיקה גבוהים יותר.</p>
+</div></details>
 
-<div class="box exercise">
-  <div class="box-head"><span class="icon">📝</span>תרגיל 2 — מבחן הסימן (דוגמה 3)</div>
-  <div class="box-body">
-    <p>חוקר בדק רמת סוכרים ב־45 אנשים ביום ובלילה. ב־5 אנשים אין הבדל, ב־27 ביום גבוה יותר, ב־13 בלילה גבוה יותר. ידוע שההתפלגויות לא נורמליות.</p>
-    <p>(א) בדקו דו־צדדי ברמת 5% שיש הבדל. (ב) אם השאלה הייתה שהיום גבוה יותר — מה המסקנה ברמת 5%?</p>
-    <button class="reveal-btn" onclick="this.parentElement.parentElement.classList.toggle('open')">הצג פתרון</button>
-    <div class="solution">
-      <p>\(n^* = 27 + 13 = 40\) (5 השוויונות מתעלמים). \(S_{+}^{S} = 27\).</p>
-      <p>תחת H<sub>0</sub>: \(S_{+} \sim B(40, 0.5) \approx N(20, 10)\). \(\sigma = \sqrt{10} \approx 3.162\).</p>
-      <p><strong>תיקון רציפות:</strong> \(S_{+}\) בדיד, ולכן לחישוב \(P(S_{+} \ge 27)\) מקרבים ב־\(P(Y \ge 26.5)\).</p>
-      <p>\(Z_{s} = (26.5 - 20)/3.162 = 6.5/3.162 \approx 2.056\)</p>
-      <p><strong>(א) דו־צדדי.</strong> p.v ≈ \(2 \cdot (1 - \Phi (2.056)) \approx 2 \cdot 0.0199 \approx 0.0398\). \(0.0398 &lt; 0.05\) ← <strong>דוחים</strong>. יש הבדל.</p>
-      <p><strong>(ב) חד־צדדי ימני</strong> (H<sub>1</sub>: יום גבוה יותר ← S<sub>+</sub> גדול). p.v ≈ \(1 - \Phi (2.056) \approx 0.0199 &lt; 0.05\) ← <strong>דוחים</strong>. רמת הסוכרים ביום גבוהה יותר.</p>
-      <p><em>(בלי תיקון רציפות היינו מקבלים \(Z_{s} \approx 2.214\) ו־p.v ≈ 0.0268 — קצת נמוך מדי, וזה ההבדל שמצדיק את התיקון.)</em></p>
-    </div>
-  </div>
 </div>
-
-<div class="box exercise">
-  <div class="box-head"><span class="icon">📝</span>תרגיל 3 — Mann−Whitney (דוגמה 5)</div>
-  <div class="box-body">
-    <p>קבוצה א' (10 משתתפים) ענו על שאלון <strong>עם שם</strong>: \(5, 5, 7, 6, 6, 7, 7, 8, 9, 8\).</p>
-    <p>קבוצה ב' (7 משתתפים) ענו <strong>אנונימית</strong>: \(4, 6, 4, 6, 8, 5, 6\).</p>
-    <p>בדקו ברמת 0.01 שבאנונימי הציונים נמוכים יותר.</p>
-    <button class="reveal-btn" onclick="this.parentElement.parentElement.classList.toggle('open')">הצג פתרון</button>
-    <div class="solution">
-      <p>(מערך סולם סדר — חובה Mann−Whitney.)</p>
-      <p>נסדר את כל 17 הערכים יחד מהקטן לגדול ונדרג. בגלל הקשרים — דרגות ממוצעות.</p>
-      <p>סידור (תוקן עם תיוג A/B): 4(B), 4(B), 5(A), 5(A), 5(B), 6(A), 6(A), 6(B), 6(B), 6(B), 7(A), 7(A), 7(A), 8(A), 8(A), 8(B), 9(A).</p>
-      <p>דרגות: 4 ← ממוצע (1,2) = 1.5; 5 ← ממוצע (3,4,5) = 4; 6 ← ממוצע (6,7,8,9,10) = 8; 7 ← ממוצע (11,12,13) = 12; 8 ← ממוצע (14,15,16) = 15; 9 ← 17.</p>
-      <p>סכום דרגות קבוצה A (אלה עם השם): \(5,5,7,6,6,7,7,8,9,8\) ← 4+4+12+8+8+12+12+15+17+15 = <strong>107</strong>.</p>
-      <p>נמיר ל־\(R_{B}^{S}\) (האנונימיים — H<sub>1</sub>: נמוכים יותר): \(R_{A} + R_{B} = 17\cdot 18/2 = 153\). \(R_{B}^{S} = 153 - 107 = 46\).</p>
-      <p>תחת H<sub>0</sub>: \(R_{B} \sim N(7\cdot 18/2, 10\cdot 7\cdot 18/12) = N(63, 105)\). \(\sigma = \sqrt{105} \approx 10.25\).</p>
-      <p>H<sub>1</sub>: אנונימיים נמוכים יותר ← R<sub>B</sub> קטן ← חד־צדדי שמאלי.</p>
-      <p><strong>תיקון רציפות:</strong> \(R_{B}\) בדיד (סכום דרגות), ולכן לחישוב \(P(R_{B} \le 46)\) מקרבים ב־\(P(Y \le 46.5)\).</p>
-      <p>\(Z_{s} = (46.5 - 63)/10.25 \approx -1.610\). \(\text{p.v} = \Phi (-1.610) \approx 0.0537\).</p>
-      <p>\(0.0537 &gt; 0.01\) ← <strong>לא דוחים</strong> ברמת 0.01.</p>
-      <p>שימו לב שגם ברמת 0.05 לא היינו דוחים (\(0.0537 &gt; 0.05\)). זה מתיישב יפה עם scipy שמחזיר \(\text{p.v} \approx 0.050\) (בגבול).</p>
-    </div>
-  </div>
 </div>
+<div class="kbox exercise">
+<div class="kbox-h"><span>תרגיל 2 — מבחן הסימן (דוגמה 3)</span></div>
+<div class="kbox-b">
+<p>חוקר בדק רמת סוכרים ב־45 אנשים ביום ובלילה. ב־5 אנשים אין הבדל, ב־27 ביום גבוה יותר, ב־13 בלילה גבוה יותר. ידוע שההתפלגויות לא נורמליות.</p>
+<p>(א) בדקו דו־צדדי ברמת 5% שיש הבדל. (ב) אם השאלה הייתה שהיום גבוה יותר — מה המסקנה ברמת 5%?</p>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<p>\(n^* = 27 + 13 = 40\) (5 השוויונות מתעלמים). \(S_{+}^{S} = 27\).</p>
+<p>תחת H<sub>0</sub>: \(S_{+} \sim B(40, 0.5) \approx N(20, 10)\). \(\sigma = \sqrt{10} \approx 3.162\).</p>
+<p><strong>תיקון רציפות:</strong> \(S_{+}\) בדיד, ולכן לחישוב \(P(S_{+} \ge 27)\) מקרבים ב־\(P(Y \ge 26.5)\).</p>
+<p>\(Z_{s} = (26.5 - 20)/3.162 = 6.5/3.162 \approx 2.056\)</p>
+<p><strong>(א) דו־צדדי.</strong> p.v ≈ \(2 \cdot (1 - \Phi (2.056)) \approx 2 \cdot 0.0199 \approx 0.0398\). \(0.0398 &lt; 0.05\) ← <strong>דוחים</strong>. יש הבדל.</p>
+<p><strong>(ב) חד־צדדי ימני</strong> (H<sub>1</sub>: יום גבוה יותר ← S<sub>+</sub> גדול). p.v ≈ \(1 - \Phi (2.056) \approx 0.0199 &lt; 0.05\) ← <strong>דוחים</strong>. רמת הסוכרים ביום גבוהה יותר.</p>
+<p><em>(בלי תיקון רציפות היינו מקבלים \(Z_{s} \approx 2.214\) ו־p.v ≈ 0.0268 — קצת נמוך מדי, וזה ההבדל שמצדיק את התיקון.)</em></p>
+</div></details>
 
-<div class="box exercise">
-  <div class="box-head"><span class="icon">📝</span>תרגיל 4 — בחירת המבחן הנכון</div>
-  <div class="box-body">
-    <p>לכל סיטואציה: באיזה מבחן תשתמש?</p>
-    <p>(א) השוואת ציוני סקר שביעות רצון (1–7) של עובדי שני סניפים. n=30 בכל קבוצה.</p>
-    <p>(ב) משקל לפני ואחרי דיאטה אצל אותם 15 אנשים. ידוע שההפרשים מתפלגים סימטרית.</p>
-    <p>(ג) זמני ריצה של 50 רצים בשנים שונות (אותם 50 רצים), נורמליים.</p>
-    <p>(ד) ציון של "טוב/סביר/גרוע" של מוצר חדש לעומת הישן, אותם נבדקים.</p>
-    <button class="reveal-btn" onclick="this.parentElement.parentElement.classList.toggle('open')">הצג פתרון</button>
-    <div class="solution">
-      <p>(א) <strong>Mann−Whitney</strong>: 2 ב"ת, סולם סדר (ציון 1–7). מ.ה.מ. לא חל פה כי הערכים אינם רציפים ולא ניתן להניח שמרחק "1 ל־2" שווה למרחק "3 ל־4". לכן t לב"ת לא חוקי, גם עם n=30. Mann-Whitney הוא הבחירה הנכונה.</p>
-      <p>(ב) <strong>Wilcoxon</strong>: מזווג, ערכים מספריים, סימטריה ידועה. עדיף על Sign כי משתמש בערכים, לא רק בסימן.</p>
-      <p>(ג) <strong>t מזווג</strong>: מזווג, נורמליות ← המבחן הפרמטרי תקף ועוצמתי יותר.</p>
-      <p>(ד) <strong>Sign</strong>: מזווג, סולם סדר בלבד (אין הפרש מספרי) ← Sign היחיד שתקף.</p>
-    </div>
-  </div>
 </div>
+</div>
+<div class="kbox exercise">
+<div class="kbox-h"><span>תרגיל 3 — Mann−Whitney (דוגמה 5)</span></div>
+<div class="kbox-b">
+<p>קבוצה א' (10 משתתפים) ענו על שאלון <strong>עם שם</strong>: \(5, 5, 7, 6, 6, 7, 7, 8, 9, 8\).</p>
+<p>קבוצה ב' (7 משתתפים) ענו <strong>אנונימית</strong>: \(4, 6, 4, 6, 8, 5, 6\).</p>
+<p>בדקו ברמת 0.01 שבאנונימי הציונים נמוכים יותר.</p>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<p>(מערך סולם סדר — חובה Mann−Whitney.)</p>
+<p>נסדר את כל 17 הערכים יחד מהקטן לגדול ונדרג. בגלל הקשרים — דרגות ממוצעות.</p>
+<p>סידור (תוקן עם תיוג A/B): 4(B), 4(B), 5(A), 5(A), 5(B), 6(A), 6(A), 6(B), 6(B), 6(B), 7(A), 7(A), 7(A), 8(A), 8(A), 8(B), 9(A).</p>
+<p>דרגות: 4 ← ממוצע (1,2) = 1.5; 5 ← ממוצע (3,4,5) = 4; 6 ← ממוצע (6,7,8,9,10) = 8; 7 ← ממוצע (11,12,13) = 12; 8 ← ממוצע (14,15,16) = 15; 9 ← 17.</p>
+<p>סכום דרגות קבוצה A (אלה עם השם): \(5,5,7,6,6,7,7,8,9,8\) ← 4+4+12+8+8+12+12+15+17+15 = <strong>107</strong>.</p>
+<p>נמיר ל־\(R_{B}^{S}\) (האנונימיים — H<sub>1</sub>: נמוכים יותר): \(R_{A} + R_{B} = 17\cdot 18/2 = 153\). \(R_{B}^{S} = 153 - 107 = 46\).</p>
+<p>תחת H<sub>0</sub>: \(R_{B} \sim N(7\cdot 18/2, 10\cdot 7\cdot 18/12) = N(63, 105)\). \(\sigma = \sqrt{105} \approx 10.25\).</p>
+<p>H<sub>1</sub>: אנונימיים נמוכים יותר ← R<sub>B</sub> קטן ← חד־צדדי שמאלי.</p>
+<p><strong>תיקון רציפות:</strong> \(R_{B}\) בדיד (סכום דרגות), ולכן לחישוב \(P(R_{B} \le 46)\) מקרבים ב־\(P(Y \le 46.5)\).</p>
+<p>\(Z_{s} = (46.5 - 63)/10.25 \approx -1.610\). \(\text{p.v} = \Phi (-1.610) \approx 0.0537\).</p>
+<p>\(0.0537 &gt; 0.01\) ← <strong>לא דוחים</strong> ברמת 0.01.</p>
+<p>שימו לב שגם ברמת 0.05 לא היינו דוחים (\(0.0537 &gt; 0.05\)). זה מתיישב יפה עם scipy שמחזיר \(\text{p.v} \approx 0.050\) (בגבול).</p>
+</div></details>
 
+</div>
+</div>
+<div class="kbox exercise">
+<div class="kbox-h"><span>תרגיל 4 — בחירת המבחן הנכון</span></div>
+<div class="kbox-b">
+<p>לכל סיטואציה: באיזה מבחן תשתמש?</p>
+<p>(א) השוואת ציוני סקר שביעות רצון (1–7) של עובדי שני סניפים. n=30 בכל קבוצה.</p>
+<p>(ב) משקל לפני ואחרי דיאטה אצל אותם 15 אנשים. ידוע שההפרשים מתפלגים סימטרית.</p>
+<p>(ג) זמני ריצה של 50 רצים בשנים שונות (אותם 50 רצים), נורמליים.</p>
+<p>(ד) ציון של "טוב/סביר/גרוע" של מוצר חדש לעומת הישן, אותם נבדקים.</p>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<p>(א) <strong>Mann−Whitney</strong>: 2 ב"ת, סולם סדר (ציון 1–7). מ.ה.מ. לא חל פה כי הערכים אינם רציפים ולא ניתן להניח שמרחק "1 ל־2" שווה למרחק "3 ל־4". לכן t לב"ת לא חוקי, גם עם n=30. Mann-Whitney הוא הבחירה הנכונה.</p>
+<p>(ב) <strong>Wilcoxon</strong>: מזווג, ערכים מספריים, סימטריה ידועה. עדיף על Sign כי משתמש בערכים, לא רק בסימן.</p>
+<p>(ג) <strong>t מזווג</strong>: מזווג, נורמליות ← המבחן הפרמטרי תקף ועוצמתי יותר.</p>
+<p>(ד) <strong>Sign</strong>: מזווג, סולם סדר בלבד (אין הפרש מספרי) ← Sign היחיד שתקף.</p>
+</div></details>
+
+</div>
+</div>
 <div class="chap-nav">
-  <a class="prev" href="08-t-tests.html">→ פרק 8: מבחני t · F</a>
-  <a class="next" href="10-chi-squared.html">פרק 10: χ² ←</a>
+<a class="prev" href="08-t-tests.html">→ פרק 8: מבחני t · F</a>
+<a class="next" href="10-chi-squared.html">פרק 10: χ² ←</a>
 </div>
-
-  <!-- chapter content ends above this line -->
-
+<!-- chapter content ends above this line -->
 </main>
 
 </div>

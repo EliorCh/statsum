@@ -192,289 +192,248 @@
 </aside>
 
 <main>
-
 <span class="page-eyebrow">פרק 7 · בדיקת השערות</span>
-<h1 class="page-title">מבחן z<br>(σ ידועה)</h1>
-<p class="page-subtitle">בדיקת השערות על תוחלת — חד־צדדי, דו־צדדי, p-value, רווח סמך.</p>
-
-<p class="lead">
-  הפרק הזה הוא ה־<strong>פרק הראשון של "המבחנים האמיתיים"</strong>. מעכשיו ועד סוף הקורס נדבר על "אם הנתונים מתפלגים נורמלית והשונות ידועה / לא ידועה / ב־2 מדגמים / וכו'", ונשאל אותה שאלה: האם תוחלת האוכלוסייה היא \(\mu _{0}\), או משהו אחר? המקרה הפשוט ביותר — שמוכר במקרים אקדמיים יותר מבתעשייה — הוא <strong>σ ידועה</strong>. כאן הפיזור באוכלוסייה נתון בשאלה (לרוב מנתונים היסטוריים), ורק התוחלת לא ידועה. שלוש הצורות בפרק (חד שמאלית, חד ימנית, דו צדדית) חוזרות בדיוק עם אותה לוגיקה בפרק 8 — רק עם \(S\) במקום \(\sigma\) ו־\(t_{n-1}\) במקום Z.
-</p>
+<h1 class="page-title">מבחן <bdi dir="ltr">z</bdi>: כשסטיית התקן ידועה</h1>
+<p class="hook">האם הממוצע באוכלוסייה באמת השתנה, או שזה רק מקרה?</p><p class="klead"><strong>מבחן <bdi dir="ltr">z</bdi></strong> בודק טענה על תוחלת כשסטיית התקן של האוכלוסייה ידועה. מחשבים בכמה סטיות תקן הממוצע שקיבלנו רחוק מהצפוי. <strong><bdi dir="ltr">p-value</bdi></strong> הוא הסיכוי לתוצאה קיצונית לפחות כמו שלנו אם השערת האפס נכונה. <strong>רווח סמך</strong> עונה על אותה שאלה בצורה אחרת.</p>
 
 <h2>1 · המסגרת — שלוש בדיקות אפשריות</h2>
-
-<div class="box theory">
-  <div class="box-head"><span class="icon">📘</span>אותה \(H_{0}\), שלוש \(H_{1}\)</div>
-  <div class="box-body">
-    <p>בכל המקרים: אוכלוסייה נורמלית, \(\sigma ^{2}\) ידוע, \(\mu\) לא ידוע. \(H_{0}: \mu = \mu _{0}\). שלוש האפשרויות ל־\(H_{1}\):</p>
-    <table>
-      <thead><tr><th>סוג מבחן</th><th>H<sub>1</sub></th><th>כיוון הראיה לדחייה</th></tr></thead>
-      <tbody>
-        <tr><td>חד־צדדי שמאלי</td><td>\(\mu &lt; \mu _{0}\)</td><td>X̄ <strong>נמוך</strong> מ־μ<sub>0</sub></td></tr>
-        <tr><td>חד־צדדי ימני</td><td>\(\mu &gt; \mu _{0}\)</td><td>X̄ <strong>גבוה</strong> מ־μ<sub>0</sub></td></tr>
-        <tr><td>דו־צדדי</td><td>\(\mu \neq \mu _{0}\)</td><td>X̄ <strong>רחוק</strong> מ־μ<sub>0</sub> (שני הכיוונים)</td></tr>
-      </tbody>
-    </table>
-  </div>
+<div class="kbox theory">
+<div class="kbox-h"><span>אותה \(H_{0}\), שלוש \(H_{1}\)</span></div>
+<div class="kbox-b">
+<p>בכל המקרים: אוכלוסייה נורמלית, \(\sigma ^{2}\) ידוע, \(\mu\) לא ידוע. \(H_{0}: \mu = \mu _{0}\). שלוש האפשרויות ל־\(H_{1}\):</p>
+<table>
+<thead><tr><th>סוג מבחן</th><th>H<sub>1</sub></th><th>כיוון הראיה לדחייה</th></tr></thead>
+<tbody>
+<tr><td>חד־צדדי שמאלי</td><td>\(\mu &lt; \mu _{0}\)</td><td>X̄ <strong>נמוך</strong> מ־μ<sub>0</sub></td></tr>
+<tr><td>חד־צדדי ימני</td><td>\(\mu &gt; \mu _{0}\)</td><td>X̄ <strong>גבוה</strong> מ־μ<sub>0</sub></td></tr>
+<tr><td>דו־צדדי</td><td>\(\mu \neq \mu _{0}\)</td><td>X̄ <strong>רחוק</strong> מ־μ<sub>0</sub> (שני הכיוונים)</td></tr>
+</tbody>
+</table>
 </div>
-
+</div>
 <h2>2 · המבחן עצמו — חישוב אזור הדחייה</h2>
-
-<div class="box theory">
-  <div class="box-head"><span class="icon">📘</span>התפלגות הממוצע</div>
-  <div class="box-body">
-    <p>תחת \(H_{0}\) (וכאשר האוכלוסייה נורמלית, או n גדול לפי מ.ה.מ):</p>
-    <p>$$\bar X_n \sim N\!\left(\mu_0,\ \frac{\sigma^2}{n}\right)$$</p>
-    <p>כלומר הסטטיסטי המתוקנן:</p>
-    <p>$$Z = \frac{\bar X_n - \mu_0}{\sigma/\sqrt n} \sim N(0,1)$$</p>
-    <p>זה מאפשר לחשב כל הסת׳ דרך טבלת Φ.</p>
-  </div>
+<div class="kbox theory">
+<div class="kbox-h"><span>התפלגות הממוצע</span></div>
+<div class="kbox-b">
+<p>תחת \(H_{0}\) (וכאשר האוכלוסייה נורמלית, או n גדול לפי מ.ה.מ):</p>
+<p>$$\bar X_n \sim N\!\left(\mu_0,\ \frac{\sigma^2}{n}\right)$$</p>
+<p>כלומר הסטטיסטי המתוקנן:</p>
+<p>$$Z = \frac{\bar X_n - \mu_0}{\sigma/\sqrt n} \sim N(0,1)$$</p>
+<p>זה מאפשר לחשב כל הסת׳ דרך טבלת Φ.</p>
 </div>
-
-<div class="box formula">
-  <div class="box-head"><span class="icon">📐</span>אזורי דחייה — סיכום מלא</div>
-  <div class="box-body">
-    <p><strong>חד־צדדי שמאלי</strong> (\(H_{1}: \mu &lt; \mu _{0}\)):</p>
-    <p>$$C = \left\{ \bar X_n \le \mu_0 - Z_{1-\alpha} \cdot \frac{\sigma}{\sqrt n} \right\}$$</p>
-    <p><strong>חד־צדדי ימני</strong> (\(H_{1}: \mu &gt; \mu _{0}\)):</p>
-    <p>$$C = \left\{ \bar X_n \ge \mu_0 + Z_{1-\alpha} \cdot \frac{\sigma}{\sqrt n} \right\}$$</p>
-    <p><strong>דו־צדדי</strong> (\(H_{1}: \mu \neq \mu _{0}\)):</p>
-    <p>$$C = \left\{ \bar X_n \le \mu_0 - Z_{1-\alpha/2} \cdot \frac{\sigma}{\sqrt n} \ \text{or}\ \bar X_n \ge \mu_0 + Z_{1-\alpha/2} \cdot \frac{\sigma}{\sqrt n} \right\}$$</p>
-    <p>שימו לב: בדו־צדדי משתמשים ב־\(Z_{1-\alpha /2}\) במקום \(Z_{1-\alpha}\), כי ה־α מתחלק בין שני הזנבות.</p>
-  </div>
 </div>
-
+<div class="kbox formula">
+<div class="kbox-h"><span>אזורי דחייה — סיכום מלא</span></div>
+<div class="kbox-b">
+<p><strong>חד־צדדי שמאלי</strong> (\(H_{1}: \mu &lt; \mu _{0}\)):</p>
+<p>$$C = \left\{ \bar X_n \le \mu_0 - Z_{1-\alpha} \cdot \frac{\sigma}{\sqrt n} \right\}$$</p>
+<p><strong>חד־צדדי ימני</strong> (\(H_{1}: \mu &gt; \mu _{0}\)):</p>
+<p>$$C = \left\{ \bar X_n \ge \mu_0 + Z_{1-\alpha} \cdot \frac{\sigma}{\sqrt n} \right\}$$</p>
+<p><strong>דו־צדדי</strong> (\(H_{1}: \mu \neq \mu _{0}\)):</p>
+<p>$$C = \left\{ \bar X_n \le \mu_0 - Z_{1-\alpha/2} \cdot \frac{\sigma}{\sqrt n} \ \text{or}\ \bar X_n \ge \mu_0 + Z_{1-\alpha/2} \cdot \frac{\sigma}{\sqrt n} \right\}$$</p>
+<p>שימו לב: בדו־צדדי משתמשים ב־\(Z_{1-\alpha /2}\) במקום \(Z_{1-\alpha}\), כי ה־α מתחלק בין שני הזנבות.</p>
+</div>
+</div>
 <div class="figure">
-  <svg viewBox="0 0 720 260" xmlns="http://www.w3.org/2000/svg" dir="ltr">
-    <defs>
-      <linearGradient id="zg" x1="0" x2="0" y1="0" y2="1">
-        <stop offset="0" stop-color="#4f46e5" stop-opacity="0.5"/>
-        <stop offset="1" stop-color="#4f46e5" stop-opacity="0.05"/>
-      </linearGradient>
-    </defs>
-
-    <!-- LEFT: left-tailed -->
-    <g transform="translate(0,0)">
-      <line x1="20" y1="180" x2="220" y2="180" stroke="#78716c" stroke-width="1"/>
-      <path d="M 20 180 C 40 180 60 175 75 165 C 90 150 105 115 120 75 C 135 115 150 150 165 165 C 180 175 200 180 220 180 Z" fill="url(#zg)"/>
-      <path d="M 20 180 C 40 180 60 175 75 165 C 90 150 105 115 120 75 C 135 115 150 150 165 165 C 180 175 200 180 220 180" stroke="#4f46e5" stroke-width="2" fill="none"/>
-      <!-- left tail shaded -->
-      <path d="M 20 180 C 40 180 60 175 75 165 L 75 180 Z" fill="#ef4444" opacity="0.6"/>
-      <line x1="75" y1="60" x2="75" y2="180" stroke="#1c1917" stroke-width="1.2" stroke-dasharray="4 3"/>
-      <text x="75" y="200" font-family="JetBrains Mono, monospace" font-size="10" fill="#1c1917" text-anchor="middle">−Z₁₋α</text>
-      <text x="120" y="200" font-family="JetBrains Mono, monospace" font-size="10" fill="#78716c" text-anchor="middle">μ₀</text>
-      <text x="50" y="222" font-family="Frank Ruhl Libre, serif" font-size="16" fill="#b91c1c" font-weight="700" font-style="italic">α</text>
-      <text x="120" y="245" font-family="Frank Ruhl Libre, serif" font-size="14" fill="#1c1917" text-anchor="middle" font-weight="700">חד־צדדי שמאלי</text>
-      <text x="120" y="20" font-family="JetBrains Mono, monospace" font-size="11" fill="#1c1917" text-anchor="middle">H₁: μ &lt; μ₀</text>
-    </g>
-
-    <!-- MIDDLE: right-tailed -->
-    <g transform="translate(250,0)">
-      <line x1="20" y1="180" x2="220" y2="180" stroke="#78716c" stroke-width="1"/>
-      <path d="M 20 180 C 40 180 60 175 75 165 C 90 150 105 115 120 75 C 135 115 150 150 165 165 C 180 175 200 180 220 180 Z" fill="url(#zg)"/>
-      <path d="M 20 180 C 40 180 60 175 75 165 C 90 150 105 115 120 75 C 135 115 150 150 165 165 C 180 175 200 180 220 180" stroke="#4f46e5" stroke-width="2" fill="none"/>
-      <!-- right tail shaded -->
-      <path d="M 165 165 C 180 175 200 180 220 180 L 165 180 Z" fill="#ef4444" opacity="0.6"/>
-      <line x1="165" y1="60" x2="165" y2="180" stroke="#1c1917" stroke-width="1.2" stroke-dasharray="4 3"/>
-      <text x="165" y="200" font-family="JetBrains Mono, monospace" font-size="10" fill="#1c1917" text-anchor="middle">+Z₁₋α</text>
-      <text x="120" y="200" font-family="JetBrains Mono, monospace" font-size="10" fill="#78716c" text-anchor="middle">μ₀</text>
-      <text x="195" y="222" font-family="Frank Ruhl Libre, serif" font-size="16" fill="#b91c1c" font-weight="700" font-style="italic">α</text>
-      <text x="120" y="245" font-family="Frank Ruhl Libre, serif" font-size="14" fill="#1c1917" text-anchor="middle" font-weight="700">חד־צדדי ימני</text>
-      <text x="120" y="20" font-family="JetBrains Mono, monospace" font-size="11" fill="#1c1917" text-anchor="middle">H₁: μ &gt; μ₀</text>
-    </g>
-
-    <!-- RIGHT: two-tailed -->
-    <g transform="translate(500,0)">
-      <line x1="20" y1="180" x2="220" y2="180" stroke="#78716c" stroke-width="1"/>
-      <path d="M 20 180 C 40 180 60 175 75 165 C 90 150 105 115 120 75 C 135 115 150 150 165 165 C 180 175 200 180 220 180 Z" fill="url(#zg)"/>
-      <path d="M 20 180 C 40 180 60 175 75 165 C 90 150 105 115 120 75 C 135 115 150 150 165 165 C 180 175 200 180 220 180" stroke="#4f46e5" stroke-width="2" fill="none"/>
-      <!-- both tails shaded -->
-      <path d="M 20 180 C 40 180 60 177 65 172 L 65 180 Z" fill="#ef4444" opacity="0.6"/>
-      <path d="M 175 172 C 185 177 200 180 220 180 L 175 180 Z" fill="#ef4444" opacity="0.6"/>
-      <line x1="65" y1="80" x2="65" y2="180" stroke="#1c1917" stroke-width="1.2" stroke-dasharray="4 3"/>
-      <line x1="175" y1="80" x2="175" y2="180" stroke="#1c1917" stroke-width="1.2" stroke-dasharray="4 3"/>
-      <text x="65" y="200" font-family="JetBrains Mono, monospace" font-size="9" fill="#1c1917" text-anchor="middle">−Z₁₋α/₂</text>
-      <text x="175" y="200" font-family="JetBrains Mono, monospace" font-size="9" fill="#1c1917" text-anchor="middle">+Z₁₋α/₂</text>
-      <text x="120" y="200" font-family="JetBrains Mono, monospace" font-size="10" fill="#78716c" text-anchor="middle">μ₀</text>
-      <text x="42" y="222" font-family="Frank Ruhl Libre, serif" font-size="14" fill="#b91c1c" font-weight="700" font-style="italic">α/2</text>
-      <text x="200" y="222" font-family="Frank Ruhl Libre, serif" font-size="14" fill="#b91c1c" font-weight="700" font-style="italic">α/2</text>
-      <text x="120" y="245" font-family="Frank Ruhl Libre, serif" font-size="14" fill="#1c1917" text-anchor="middle" font-weight="700">דו־צדדי</text>
-      <text x="120" y="20" font-family="JetBrains Mono, monospace" font-size="11" fill="#1c1917" text-anchor="middle">H₁: μ ≠ μ₀</text>
-    </g>
-  </svg>
-  <div class="cap">שלושת אזורי הדחייה. בדו־צדדי <span dir="ltr">α</span> מתחלק לשני זנבות, ולכן צריך <span dir="ltr">Z<sub>1−α/2</sub></span> במקום <span dir="ltr">Z<sub>1−α</sub></span>.</div>
+<svg dir="ltr" viewbox="0 0 720 260" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<lineargradient id="zg" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0" stop-color="#4f46e5" stop-opacity="0.5"></stop>
+<stop offset="1" stop-color="#4f46e5" stop-opacity="0.05"></stop>
+</lineargradient>
+</defs>
+<!-- LEFT: left-tailed -->
+<g transform="translate(0,0)">
+<line stroke="#78716c" stroke-width="1" x1="20" x2="220" y1="180" y2="180"></line>
+<path d="M 20 180 C 40 180 60 175 75 165 C 90 150 105 115 120 75 C 135 115 150 150 165 165 C 180 175 200 180 220 180 Z" fill="url(#zg)"></path>
+<path d="M 20 180 C 40 180 60 175 75 165 C 90 150 105 115 120 75 C 135 115 150 150 165 165 C 180 175 200 180 220 180" fill="none" stroke="#4f46e5" stroke-width="2"></path>
+<!-- left tail shaded -->
+<path d="M 20 180 C 40 180 60 175 75 165 L 75 180 Z" fill="#ef4444" opacity="0.6"></path>
+<line stroke="#1c1917" stroke-dasharray="4 3" stroke-width="1.2" x1="75" x2="75" y1="60" y2="180"></line>
+<text fill="#1c1917" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle" x="75" y="200">−Z₁₋α</text>
+<text fill="#78716c" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle" x="120" y="200">μ₀</text>
+<text fill="#b91c1c" font-family="Frank Ruhl Libre, serif" font-size="16" font-style="italic" font-weight="700" x="50" y="222">α</text>
+<text fill="#1c1917" font-family="Frank Ruhl Libre, serif" font-size="14" font-weight="700" text-anchor="middle" x="120" y="245">חד־צדדי שמאלי</text>
+<text fill="#1c1917" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle" x="120" y="20">H₁: μ &lt; μ₀</text>
+</g>
+<!-- MIDDLE: right-tailed -->
+<g transform="translate(250,0)">
+<line stroke="#78716c" stroke-width="1" x1="20" x2="220" y1="180" y2="180"></line>
+<path d="M 20 180 C 40 180 60 175 75 165 C 90 150 105 115 120 75 C 135 115 150 150 165 165 C 180 175 200 180 220 180 Z" fill="url(#zg)"></path>
+<path d="M 20 180 C 40 180 60 175 75 165 C 90 150 105 115 120 75 C 135 115 150 150 165 165 C 180 175 200 180 220 180" fill="none" stroke="#4f46e5" stroke-width="2"></path>
+<!-- right tail shaded -->
+<path d="M 165 165 C 180 175 200 180 220 180 L 165 180 Z" fill="#ef4444" opacity="0.6"></path>
+<line stroke="#1c1917" stroke-dasharray="4 3" stroke-width="1.2" x1="165" x2="165" y1="60" y2="180"></line>
+<text fill="#1c1917" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle" x="165" y="200">+Z₁₋α</text>
+<text fill="#78716c" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle" x="120" y="200">μ₀</text>
+<text fill="#b91c1c" font-family="Frank Ruhl Libre, serif" font-size="16" font-style="italic" font-weight="700" x="195" y="222">α</text>
+<text fill="#1c1917" font-family="Frank Ruhl Libre, serif" font-size="14" font-weight="700" text-anchor="middle" x="120" y="245">חד־צדדי ימני</text>
+<text fill="#1c1917" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle" x="120" y="20">H₁: μ &gt; μ₀</text>
+</g>
+<!-- RIGHT: two-tailed -->
+<g transform="translate(500,0)">
+<line stroke="#78716c" stroke-width="1" x1="20" x2="220" y1="180" y2="180"></line>
+<path d="M 20 180 C 40 180 60 175 75 165 C 90 150 105 115 120 75 C 135 115 150 150 165 165 C 180 175 200 180 220 180 Z" fill="url(#zg)"></path>
+<path d="M 20 180 C 40 180 60 175 75 165 C 90 150 105 115 120 75 C 135 115 150 150 165 165 C 180 175 200 180 220 180" fill="none" stroke="#4f46e5" stroke-width="2"></path>
+<!-- both tails shaded -->
+<path d="M 20 180 C 40 180 60 177 65 172 L 65 180 Z" fill="#ef4444" opacity="0.6"></path>
+<path d="M 175 172 C 185 177 200 180 220 180 L 175 180 Z" fill="#ef4444" opacity="0.6"></path>
+<line stroke="#1c1917" stroke-dasharray="4 3" stroke-width="1.2" x1="65" x2="65" y1="80" y2="180"></line>
+<line stroke="#1c1917" stroke-dasharray="4 3" stroke-width="1.2" x1="175" x2="175" y1="80" y2="180"></line>
+<text fill="#1c1917" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle" x="65" y="200">−Z₁₋α/₂</text>
+<text fill="#1c1917" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle" x="175" y="200">+Z₁₋α/₂</text>
+<text fill="#78716c" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle" x="120" y="200">μ₀</text>
+<text fill="#b91c1c" font-family="Frank Ruhl Libre, serif" font-size="14" font-style="italic" font-weight="700" x="42" y="222">α/2</text>
+<text fill="#b91c1c" font-family="Frank Ruhl Libre, serif" font-size="14" font-style="italic" font-weight="700" x="200" y="222">α/2</text>
+<text fill="#1c1917" font-family="Frank Ruhl Libre, serif" font-size="14" font-weight="700" text-anchor="middle" x="120" y="245">דו־צדדי</text>
+<text fill="#1c1917" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle" x="120" y="20">H₁: μ ≠ μ₀</text>
+</g>
+</svg>
+<div class="cap">שלושת אזורי הדחייה. בדו־צדדי <span dir="ltr">α</span> מתחלק לשני זנבות, ולכן צריך <span dir="ltr">Z<sub>1−α/2</sub></span> במקום <span dir="ltr">Z<sub>1−α</sub></span>.</div>
 </div>
-
-<div class="box summary">
-  <div class="box-head"><span class="icon">📋</span>ערכי Z חשובים</div>
-  <div class="box-body">
-    <table>
-      <thead><tr><th>α</th><th>חד־צדדי \(Z_{1-\alpha}\)</th><th>דו־צדדי \(Z_{1-\alpha /2}\)</th></tr></thead>
-      <tbody>
-        <tr><td class="num">0.10</td><td class="num">1.282</td><td class="num">1.645</td></tr>
-        <tr><td class="num">0.05</td><td class="num">1.645</td><td class="num">1.960</td></tr>
-        <tr><td class="num">0.025</td><td class="num">1.960</td><td class="num">2.241</td></tr>
-        <tr><td class="num">0.01</td><td class="num">2.326</td><td class="num">2.576</td></tr>
-        <tr><td class="num">0.005</td><td class="num">2.576</td><td class="num">2.807</td></tr>
-      </tbody>
-    </table>
-  </div>
+<div class="kbox summary">
+<div class="kbox-h"><span>ערכי Z חשובים</span></div>
+<div class="kbox-b">
+<table>
+<thead><tr><th>α</th><th>חד־צדדי \(Z_{1-\alpha}\)</th><th>דו־צדדי \(Z_{1-\alpha /2}\)</th></tr></thead>
+<tbody>
+<tr><td class="num">0.10</td><td class="num">1.282</td><td class="num">1.645</td></tr>
+<tr><td class="num">0.05</td><td class="num">1.645</td><td class="num">1.960</td></tr>
+<tr><td class="num">0.025</td><td class="num">1.960</td><td class="num">2.241</td></tr>
+<tr><td class="num">0.01</td><td class="num">2.326</td><td class="num">2.576</td></tr>
+<tr><td class="num">0.005</td><td class="num">2.576</td><td class="num">2.807</td></tr>
+</tbody>
+</table>
 </div>
-
+</div>
 <h2>3 · מובהקות התוצאה (p-value)</h2>
-
-<div class="box formula">
-  <div class="box-head"><span class="icon">📐</span>חישוב p-value</div>
-  <div class="box-body">
-    <p>נסמן ב־\(x_{s}\) את ממוצע המדגם שהתקבל.</p>
-    <p><strong>חד־צדדי שמאלי:</strong></p>
-    <p>$$p.v(x_s) = P_{H_0}(\bar X_n \le x_s) = \Phi\!\left(\frac{x_s - \mu_0}{\sigma/\sqrt n}\right)$$</p>
-    <p><strong>חד־צדדי ימני:</strong></p>
-    <p>$$p.v(x_s) = P_{H_0}(\bar X_n \ge x_s) = 1 - \Phi\!\left(\frac{x_s - \mu_0}{\sigma/\sqrt n}\right)$$</p>
-    <p><strong>דו־צדדי</strong> (פי 2 כי "קיצוני בשני הצדדים"):</p>
-    <p>$$p.v(x_s) = 2 \cdot \min\bigl\{ \Phi(z_s),\ 1 - \Phi(z_s) \bigr\}$$</p>
-    <p>כאשר \(z_{s} = (x_{s} - \mu _{0})/(\sigma /\sqrt{n})\). כלל ההחלטה: \(\text{p.v} \le \alpha\) ← דחה.</p>
-  </div>
+<div class="kbox formula">
+<div class="kbox-h"><span>חישוב p-value</span></div>
+<div class="kbox-b">
+<p>נסמן ב־\(x_{s}\) את ממוצע המדגם שהתקבל.</p>
+<p><strong>חד־צדדי שמאלי:</strong></p>
+<p>$$p.v(x_s) = P_{H_0}(\bar X_n \le x_s) = \Phi\!\left(\frac{x_s - \mu_0}{\sigma/\sqrt n}\right)$$</p>
+<p><strong>חד־צדדי ימני:</strong></p>
+<p>$$p.v(x_s) = P_{H_0}(\bar X_n \ge x_s) = 1 - \Phi\!\left(\frac{x_s - \mu_0}{\sigma/\sqrt n}\right)$$</p>
+<p><strong>דו־צדדי</strong> (פי 2 כי "קיצוני בשני הצדדים"):</p>
+<p>$$p.v(x_s) = 2 \cdot \min\bigl\{ \Phi(z_s),\ 1 - \Phi(z_s) \bigr\}$$</p>
+<p>כאשר \(z_{s} = (x_{s} - \mu _{0})/(\sigma /\sqrt{n})\). כלל ההחלטה: \(\text{p.v} \le \alpha\) ← דחה.</p>
 </div>
-
+</div>
 <h2>4 · עוצמת המבחן</h2>
-
-<div class="box theory">
-  <div class="box-head"><span class="icon">📘</span>חישוב עוצמה</div>
-  <div class="box-body">
-    <p>נדרשים שני דברים: (1) אזור דחייה <strong>מפורש</strong>, (2) השערת מחקר <strong>פשוטה</strong> (כלומר ערך ספציפי של μ, לא רק "μ &lt; μ<sub>0</sub>").</p>
-    <p>למשל, חד־צדדי שמאלי. אזור הדחייה הוא \(\{\bar{X}_{n} \le c\}\) כאשר \(c = \mu _{0} - Z_{1-\alpha}\cdot \sigma /\sqrt{n}\). נניח האמת היא \(\mu = \mu _{1} &lt; \mu _{0}\). אז:</p>
-    <p>$$\pi = P_{\mu_1}(\bar X_n \le c) = \Phi\!\left(\frac{c - \mu_1}{\sigma/\sqrt n}\right) = \Phi\!\left(\frac{\mu_0 - \mu_1}{\sigma/\sqrt n} - Z_{1-\alpha}\right)$$</p>
-    <p>ככל ש־\(\mu _{1}\) רחוקה יותר מ־\(\mu _{0}\) ← π עולה (קל יותר להבחין). ככל ש־n גדל ← π עולה. ככל ש־σ קטנה ← π עולה.</p>
-  </div>
+<div class="kbox theory">
+<div class="kbox-h"><span>חישוב עוצמה</span></div>
+<div class="kbox-b">
+<p>נדרשים שני דברים: (1) אזור דחייה <strong>מפורש</strong>, (2) השערת מחקר <strong>פשוטה</strong> (כלומר ערך ספציפי של μ, לא רק "μ &lt; μ<sub>0</sub>").</p>
+<p>למשל, חד־צדדי שמאלי. אזור הדחייה הוא \(\{\bar{X}_{n} \le c\}\) כאשר \(c = \mu _{0} - Z_{1-\alpha}\cdot \sigma /\sqrt{n}\). נניח האמת היא \(\mu = \mu _{1} &lt; \mu _{0}\). אז:</p>
+<p>$$\pi = P_{\mu_1}(\bar X_n \le c) = \Phi\!\left(\frac{c - \mu_1}{\sigma/\sqrt n}\right) = \Phi\!\left(\frac{\mu_0 - \mu_1}{\sigma/\sqrt n} - Z_{1-\alpha}\right)$$</p>
+<p>ככל ש־\(\mu _{1}\) רחוקה יותר מ־\(\mu _{0}\) ← π עולה (קל יותר להבחין). ככל ש־n גדל ← π עולה. ככל ש־σ קטנה ← π עולה.</p>
 </div>
-
+</div>
 <h2>5 · רווח סמך (Confidence Interval)</h2>
-
-<div class="box formula">
-  <div class="box-head"><span class="icon">📐</span>רווח בר־סמך לתוחלת ברמת סמך \(1 - \alpha\)</div>
-  <div class="box-body">
-    <p>תנאים: אוכלוסייה נורמלית (או n גדול), σ ידועה.</p>
-    <p>$$\left[\ \bar X_n - Z_{1-\alpha/2} \cdot \frac{\sigma}{\sqrt n},\ \ \bar X_n + Z_{1-\alpha/2} \cdot \frac{\sigma}{\sqrt n}\ \right]$$</p>
-    <p>הפירוש: אם נחזור על הניסוי הרבה פעמים, ב־\((1 - \alpha ) \cdot 100\%\) מהפעמים הרווח שיתקבל יכיל את \(\mu\) האמיתית.</p>
-  </div>
+<div class="kbox formula">
+<div class="kbox-h"><span>רווח בר־סמך לתוחלת ברמת סמך \(1 - \alpha\)</span></div>
+<div class="kbox-b">
+<p>תנאים: אוכלוסייה נורמלית (או n גדול), σ ידועה.</p>
+<p>$$\left[\ \bar X_n - Z_{1-\alpha/2} \cdot \frac{\sigma}{\sqrt n},\ \ \bar X_n + Z_{1-\alpha/2} \cdot \frac{\sigma}{\sqrt n}\ \right]$$</p>
+<p>הפירוש: אם נחזור על הניסוי הרבה פעמים, ב־\((1 - \alpha ) \cdot 100\%\) מהפעמים הרווח שיתקבל יכיל את \(\mu\) האמיתית.</p>
 </div>
-
-<div class="box warn">
-  <div class="box-head"><span class="icon">⚠️</span>פירוש שגוי נפוץ</div>
-  <div class="box-body">
-    <p>"ההסת׳ ש־μ נמצא ברווח 0.95" — שגוי. μ הוא ערך קבוע ולא מקרי. הרווח עצמו הוא שמקרי (משתנה ממדגם למדגם). הניסוח הנכון: "0.95 מהרווחים שתקבל יכילו את μ".</p>
-  </div>
 </div>
-
-<div class="box formula">
-  <div class="box-head"><span class="icon">📐</span>אורך הרווח</div>
-  <div class="box-body">
-    <p>$$\text{אורך} = 2 \cdot Z_{1-\alpha/2} \cdot \frac{\sigma}{\sqrt n}$$</p>
-    <p>תלוי ב־3 דברים: <strong>רמת הסמך</strong> (גבוהה ← רחב יותר), <strong>שונות האוכלוסייה</strong> (גדולה ← רחב), <strong>גודל המדגם</strong> (גדול ← צר). כדי לחתוך את אורך הרווח לחצי — צריך מדגם פי 4 בגודל.</p>
-  </div>
+<div class="kbox warn">
+<div class="kbox-h"><span>פירוש שגוי נפוץ</span></div>
+<div class="kbox-b">
+<p>"ההסת׳ ש־μ נמצא ברווח 0.95" — שגוי. μ הוא ערך קבוע ולא מקרי. הרווח עצמו הוא שמקרי (משתנה ממדגם למדגם). הניסוח הנכון: "0.95 מהרווחים שתקבל יכילו את μ".</p>
 </div>
-
+</div>
+<div class="kbox formula">
+<div class="kbox-h"><span>אורך הרווח</span></div>
+<div class="kbox-b">
+<p>$$\text{אורך} = 2 \cdot Z_{1-\alpha/2} \cdot \frac{\sigma}{\sqrt n}$$</p>
+<p>תלוי ב־3 דברים: <strong>רמת הסמך</strong> (גבוהה ← רחב יותר), <strong>שונות האוכלוסייה</strong> (גדולה ← רחב), <strong>גודל המדגם</strong> (גדול ← צר). כדי לחתוך את אורך הרווח לחצי — צריך מדגם פי 4 בגודל.</p>
+</div>
+</div>
 <h2>6 · הקשר בין רווח סמך לבדיקת השערות דו־צדדית</h2>
-
-<div class="box theory">
-  <div class="box-head"><span class="icon">📘</span>שתי דרכים, מסקנה אחת</div>
-  <div class="box-body">
-    <p>בדיקת השערות דו־צדדית \(H_{0}: \mu = \mu _{0}\) נגד \(H_{1}: \mu \neq \mu _{0}\) ברמת מובהקות α, שקולה לחישוב רווח סמך ברמת סמך \(1 - \alpha\):</p>
-    <ul>
-      <li>אם \(\mu _{0}\) <strong>נמצא בתוך</strong> הרווח ← לא דוחים את H<sub>0</sub>.</li>
-      <li>אם \(\mu _{0}\) <strong>מחוץ</strong> לרווח ← דוחים את H<sub>0</sub>.</li>
-    </ul>
-    <p>זה גשר נוח מאוד: ברגע שחישבת רווח סמך, יש לך את כל בדיקות ההשערות הדו־צדדיות באותה רמת מובהקות.</p>
-  </div>
+<div class="kbox theory">
+<div class="kbox-h"><span>שתי דרכים, מסקנה אחת</span></div>
+<div class="kbox-b">
+<p>בדיקת השערות דו־צדדית \(H_{0}: \mu = \mu _{0}\) נגד \(H_{1}: \mu \neq \mu _{0}\) ברמת מובהקות α, שקולה לחישוב רווח סמך ברמת סמך \(1 - \alpha\):</p>
+<ul>
+<li>אם \(\mu _{0}\) <strong>נמצא בתוך</strong> הרווח ← לא דוחים את H<sub>0</sub>.</li>
+<li>אם \(\mu _{0}\) <strong>מחוץ</strong> לרווח ← דוחים את H<sub>0</sub>.</li>
+</ul>
+<p>זה גשר נוח מאוד: ברגע שחישבת רווח סמך, יש לך את כל בדיקות ההשערות הדו־צדדיות באותה רמת מובהקות.</p>
 </div>
-
-<h2>7 · תרגילי מבחן</h2>
-
-<div class="box exercise">
-  <div class="box-head"><span class="icon">📝</span>תרגיל 1 — מבחן חד־צדדי ימני (תרגיל בית 7, שאלה 1)</div>
-  <div class="box-body">
-    <p>ציוני המבחנים בהיסטוריה בכלל בתי הספר: \(N(70, 15^{2})\). במדגם של 16 תלמידים מבית הספר "היסטו" התקבל ממוצע 73. סטיית התקן זהה לכלל בתי הספר.</p>
-    <p>(א) בדקו ברמת מובהקות 5% את ההשערה שבית הספר היסטו טוב יותר מהממוצע. (ב) עבור אילו רמות מובהקות נסיק שהיסטו טוב יותר? (ג) אם תוחלת היסטו האמיתית היא 74, מהו הסיכוי שמבחן ברמת 5% עם n=16 יגלה זאת?</p>
-    <button class="reveal-btn" onclick="this.parentElement.parentElement.classList.toggle('open')">הצג פתרון</button>
-    <div class="solution">
-      <p><strong>(א)</strong> \(H_{0}: \mu = 70, H_{1}: \mu &gt; 70\) (היסטו טוב יותר). α = 0.05. נתון: \(n = 16, \sigma = 15, x_{s} = 73, \mu _{0} = 70\).</p>
-
-      <p><strong>שיטה 1 — סטטיסטי Z מול ערך קריטי</strong></p>
-      <p>\(Z_{s} = (x_{s} - \mu _{0}) / (\sigma /\sqrt{n}) = (73 - 70) / (15/4) = 3 / 3.75 = 0.8\)</p>
-      <p>ערך קריטי לחד־צדדי ימני: \(Z_{1-\alpha} = Z_{0.95} = 1.645\). כיוון ש־\(Z_{s} = 0.8 &lt; 1.645\) ← <strong>לא דוחים</strong> את H<sub>0</sub>.</p>
-
-      <p><strong>שיטה 2 — אזור דחייה C על ממוצע המדגם</strong></p>
-      <p>\(C = \{\bar{X} \ge \mu _{0} + Z_{1-\alpha} \cdot \sigma /\sqrt{n}\} = \{\bar{X} \ge 70 + 1.645 \cdot 3.75\} = \{\bar{X} \ge 76.17\}\)</p>
-      <p>הממוצע שהתקבל \(x_{s} = 73 &lt; 76.17\) ← לא באזור הדחייה ← <strong>לא דוחים</strong>.</p>
-
-      <p><strong>שיטה 3 — p-value</strong></p>
-      <p>\(\text{p.v} = 1 - \Phi (Z_{s}) = 1 - \Phi (0.8) \approx 1 - 0.7881 = 0.2119\). כיוון ש־\(0.2119 &gt; 0.05\) ← <strong>לא דוחים</strong>.</p>
-      <p>שלוש השיטות מסכימות (כצפוי). אין מספיק ראיות שהיסטו טוב יותר.</p>
-
-      <p><strong>(ב)</strong> מתוך p-value שחישבנו, נדחה את H<sub>0</sub> כאשר \(\alpha \ge \text{p.v} \approx 0.2119\) — רק רמות מובהקות גבוהות מאוד (מעל 21%). אף אחת מהרמות המקובלות (1%, 5%, 10%) לא תוביל לדחייה.</p>
-
-      <p><strong>(ג)</strong> עוצמה כאשר \(\mu _{1} = 74\):</p>
-      <p>נשתמש באזור הדחייה משיטה 2: \(C = \{\bar{X} \ge 76.17\}\).</p>
-      <p>תחת \(\mu _{1} = 74\): \(\bar{X} \sim N(74, (15/4)^{2})\).</p>
-      <p>$$\pi = P_{\mu_1}(\bar X \ge 76.17) = P\!\left(Z \ge \frac{76.17 - 74}{3.75}\right) = P(Z \ge 0.579) \approx 1 - \Phi(0.58) ≈ 0.281$$</p>
-      <p>עוצמה ≈ 28%. נמוכה — המדגם קטן יחסית להפרש בין 70 ל־74 (בסטיות תקן).</p>
-    </div>
-  </div>
 </div>
+<h2>7 · תרגילים</h2>
+<div class="kbox exercise">
+<div class="kbox-h"><span>תרגיל 1 — מבחן חד־צדדי ימני</span></div>
+<div class="kbox-b">
+<p>ציוני המבחנים בהיסטוריה בכלל בתי הספר: \(N(70, 15^{2})\). במדגם של 16 תלמידים מבית הספר "היסטו" התקבל ממוצע 73. סטיית התקן זהה לכלל בתי הספר.</p>
+<p>(א) בדקו ברמת מובהקות 5% את ההשערה שבית הספר היסטו טוב יותר מהממוצע. (ב) עבור אילו רמות מובהקות נסיק שהיסטו טוב יותר? (ג) אם תוחלת היסטו האמיתית היא 74, מהו הסיכוי שמבחן ברמת 5% עם n=16 יגלה זאת?</p>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<p><strong>(א)</strong> \(H_{0}: \mu = 70, H_{1}: \mu &gt; 70\) (היסטו טוב יותר). α = 0.05. נתון: \(n = 16, \sigma = 15, x_{s} = 73, \mu _{0} = 70\).</p>
+<p><strong>שיטה 1 — סטטיסטי Z מול ערך קריטי</strong></p>
+<p>\(Z_{s} = (x_{s} - \mu _{0}) / (\sigma /\sqrt{n}) = (73 - 70) / (15/4) = 3 / 3.75 = 0.8\)</p>
+<p>ערך קריטי לחד־צדדי ימני: \(Z_{1-\alpha} = Z_{0.95} = 1.645\). כיוון ש־\(Z_{s} = 0.8 &lt; 1.645\) ← <strong>לא דוחים</strong> את H<sub>0</sub>.</p>
+<p><strong>שיטה 2 — אזור דחייה C על ממוצע המדגם</strong></p>
+<p>\(C = \{\bar{X} \ge \mu _{0} + Z_{1-\alpha} \cdot \sigma /\sqrt{n}\} = \{\bar{X} \ge 70 + 1.645 \cdot 3.75\} = \{\bar{X} \ge 76.17\}\)</p>
+<p>הממוצע שהתקבל \(x_{s} = 73 &lt; 76.17\) ← לא באזור הדחייה ← <strong>לא דוחים</strong>.</p>
+<p><strong>שיטה 3 — p-value</strong></p>
+<p>\(\text{p.v} = 1 - \Phi (Z_{s}) = 1 - \Phi (0.8) \approx 1 - 0.7881 = 0.2119\). כיוון ש־\(0.2119 &gt; 0.05\) ← <strong>לא דוחים</strong>.</p>
+<p>שלוש השיטות מסכימות (כצפוי). אין מספיק ראיות שהיסטו טוב יותר.</p>
+<p><strong>(ב)</strong> מתוך p-value שחישבנו, נדחה את H<sub>0</sub> כאשר \(\alpha \ge \text{p.v} \approx 0.2119\) — רק רמות מובהקות גבוהות מאוד (מעל 21%). אף אחת מהרמות המקובלות (1%, 5%, 10%) לא תוביל לדחייה.</p>
+<p><strong>(ג)</strong> עוצמה כאשר \(\mu _{1} = 74\):</p>
+<p>נשתמש באזור הדחייה משיטה 2: \(C = \{\bar{X} \ge 76.17\}\).</p>
+<p>תחת \(\mu _{1} = 74\): \(\bar{X} \sim N(74, (15/4)^{2})\).</p>
+<p>$$\pi = P_{\mu_1}(\bar X \ge 76.17) = P\!\left(Z \ge \frac{76.17 - 74}{3.75}\right) = P(Z \ge 0.579) \approx 1 - \Phi(0.58) ≈ 0.281$$</p>
+<p>עוצמה ≈ 28%. נמוכה — המדגם קטן יחסית להפרש בין 70 ל־74 (בסטיות תקן).</p>
+</div></details>
 
-<div class="box exercise">
-  <div class="box-head"><span class="icon">📝</span>תרגיל 2 — מבחן דו־צדדי + רווח סמך (תרגיל בית 7, שאלה 2 + רפונזל)</div>
-  <div class="box-body">
-    <p>זמן הסירוק של רפונזל: \(N(2, 0.25^{2})\) שעות. פלין קנה לה מברשת ובוחן אם תוחלת הזמן השתנתה. במדגם של 10 ימים התקבל ממוצע 1.8 שעות.</p>
-    <p>(א) בדקו אם הזמן <strong>השתנה</strong> (דו־צדדי) ברמת 5%. (ב) חשבו רווח סמך 95% לתוחלת.</p>
-    <button class="reveal-btn" onclick="this.parentElement.parentElement.classList.toggle('open')">הצג פתרון</button>
-    <div class="solution">
-      <p><strong>(א)</strong> \(H_{0}: \mu = 2, H_{1}: \mu \neq 2\). נתון: \(n = 10, \sigma = 0.25, x_{s} = 1.8, \mu _{0} = 2\). סטיית התקן של הממוצע: \(\sigma /\sqrt{n} = 0.25/\sqrt{10} \approx 0.0791\).</p>
-
-      <p><strong>שיטה 1 — סטטיסטי Z מול ערך קריטי</strong></p>
-      <p>\(Z_{s} = (1.8 - 2) / 0.0791 \approx -2.53\)</p>
-      <p>ערך קריטי דו־צדדי: \(Z_{1-\alpha /2} = Z_{0.975} = 1.96\). כיוון ש־\(|-2.53| = 2.53 &gt; 1.96\) ← <strong>דוחים</strong> את H<sub>0</sub>.</p>
-
-      <p><strong>שיטה 2 — אזור דחייה C</strong></p>
-      <p>\(C = \{\bar{X} \le 2 - 1.96\cdot 0.0791\} \cup \{\bar{X} \ge 2 + 1.96\cdot 0.0791\} = \{\bar{X} \le 1.845\} \cup \{\bar{X} \ge 2.155\}\)</p>
-      <p>הממוצע \(x_{s} = 1.8 \le 1.845\) ← בתוך אזור הדחייה השמאלי ← <strong>דוחים</strong>.</p>
-
-      <p><strong>שיטה 3 — p-value</strong></p>
-      <p>\(\text{p.v} = 2 \cdot \Phi (-2.53) \approx 2 \cdot 0.0057 \approx 0.0114\). כיוון ש־\(0.0114 &lt; 0.05\) ← <strong>דוחים</strong>.</p>
-
-      <p><strong>שיטה 4 — דרך רווח הסמך (תוצאת סעיף ב')</strong></p>
-      <p>כפי שנראה בסעיף ב', רווח הסמך 95% הוא \([1.645, 1.955]\). \(\mu _{0} = 2\) <strong>מחוץ</strong> לרווח ← <strong>דוחים</strong> H<sub>0</sub> ברמה 5%.</p>
-      <p>ארבע השיטות שקולות לחלוטין ומסכימות.</p>
-
-      <p><strong>(ב)</strong> רווח סמך 95%:</p>
-      <p>\([x_{s} - Z_{0.975}\cdot \sigma /\sqrt{n}, x_{s} + Z_{0.975}\cdot \sigma /\sqrt{n}] = [1.8 - 1.96\cdot 0.0791, 1.8 + 1.96\cdot 0.0791] = [1.645, 1.955]\)</p>
-      <p>הקשר עם סעיף א': כאמור, 2 לא נמצא ברווח, מה שעקבי עם הדחייה ברמת 5%.</p>
-    </div>
-  </div>
 </div>
-
-<div class="box exercise">
-  <div class="box-head"><span class="icon">📝</span>תרגיל 3 — חישוב גודל מדגם מינימלי (דוגמה 7 מההרצאה)</div>
-  <div class="box-body">
-    <p>טמפרטורה ביום חורף תל־אביבי: σ = 1 מעלה. נלקח מדגם של 25 ימים, התקבל ממוצע 12. מצאו רווח סמך 95%. מהו גודל המדגם המינימלי כדי שאורך הרווח ≤ 0.15 מעלות?</p>
-    <button class="reveal-btn" onclick="this.parentElement.parentElement.classList.toggle('open')">הצג פתרון</button>
-    <div class="solution">
-      <p><strong>רווח עם n=25:</strong> \([12 - 1.96\cdot (1/5), 12 + 1.96\cdot (1/5)] = [12 - 0.392, 12 + 0.392] = [11.608, 12.392]\). אורך = 0.784.</p>
-      <p><strong>גודל מדגם מינימלי:</strong> אורך הרווח = \(2 \cdot Z_{0.975} \cdot \sigma /\sqrt{n} = 2 \cdot 1.96 \cdot 1/\sqrt{n}\). דורש:</p>
-      <p>$$\frac{3.92}{\sqrt n} \le 0.15 \;\Leftrightarrow\; \sqrt n \ge \frac{3.92}{0.15} = 26.13 \;\Leftrightarrow\; n \ge 683$$</p>
-      <p>צריך לפחות <strong>683 ימים</strong>. גודל המדגם גדל ברבועי כאשר רוצים לחתוך אורך פי 5.</p>
-    </div>
-  </div>
 </div>
+<div class="kbox exercise">
+<div class="kbox-h"><span>תרגיל 2 — מבחן דו־צדדי + רווח סמך</span></div>
+<div class="kbox-b">
+<p>זמן הסירוק של רפונזל: \(N(2, 0.25^{2})\) שעות. פלין קנה לה מברשת ובוחן אם תוחלת הזמן השתנתה. במדגם של 10 ימים התקבל ממוצע 1.8 שעות.</p>
+<p>(א) בדקו אם הזמן <strong>השתנה</strong> (דו־צדדי) ברמת 5%. (ב) חשבו רווח סמך 95% לתוחלת.</p>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<p><strong>(א)</strong> \(H_{0}: \mu = 2, H_{1}: \mu \neq 2\). נתון: \(n = 10, \sigma = 0.25, x_{s} = 1.8, \mu _{0} = 2\). סטיית התקן של הממוצע: \(\sigma /\sqrt{n} = 0.25/\sqrt{10} \approx 0.0791\).</p>
+<p><strong>שיטה 1 — סטטיסטי Z מול ערך קריטי</strong></p>
+<p>\(Z_{s} = (1.8 - 2) / 0.0791 \approx -2.53\)</p>
+<p>ערך קריטי דו־צדדי: \(Z_{1-\alpha /2} = Z_{0.975} = 1.96\). כיוון ש־\(|-2.53| = 2.53 &gt; 1.96\) ← <strong>דוחים</strong> את H<sub>0</sub>.</p>
+<p><strong>שיטה 2 — אזור דחייה C</strong></p>
+<p>\(C = \{\bar{X} \le 2 - 1.96\cdot 0.0791\} \cup \{\bar{X} \ge 2 + 1.96\cdot 0.0791\} = \{\bar{X} \le 1.845\} \cup \{\bar{X} \ge 2.155\}\)</p>
+<p>הממוצע \(x_{s} = 1.8 \le 1.845\) ← בתוך אזור הדחייה השמאלי ← <strong>דוחים</strong>.</p>
+<p><strong>שיטה 3 — p-value</strong></p>
+<p>\(\text{p.v} = 2 \cdot \Phi (-2.53) \approx 2 \cdot 0.0057 \approx 0.0114\). כיוון ש־\(0.0114 &lt; 0.05\) ← <strong>דוחים</strong>.</p>
+<p><strong>שיטה 4 — דרך רווח הסמך (תוצאת סעיף ב')</strong></p>
+<p>כפי שנראה בסעיף ב', רווח הסמך 95% הוא \([1.645, 1.955]\). \(\mu _{0} = 2\) <strong>מחוץ</strong> לרווח ← <strong>דוחים</strong> H<sub>0</sub> ברמה 5%.</p>
+<p>ארבע השיטות שקולות לחלוטין ומסכימות.</p>
+<p><strong>(ב)</strong> רווח סמך 95%:</p>
+<p>\([x_{s} - Z_{0.975}\cdot \sigma /\sqrt{n}, x_{s} + Z_{0.975}\cdot \sigma /\sqrt{n}] = [1.8 - 1.96\cdot 0.0791, 1.8 + 1.96\cdot 0.0791] = [1.645, 1.955]\)</p>
+<p>הקשר עם סעיף א': כאמור, 2 לא נמצא ברווח, מה שעקבי עם הדחייה ברמת 5%.</p>
+</div></details>
 
+</div>
+</div>
+<div class="kbox exercise">
+<div class="kbox-h"><span>תרגיל 3 — חישוב גודל מדגם מינימלי</span></div>
+<div class="kbox-b">
+<p>טמפרטורה ביום חורף תל־אביבי: σ = 1 מעלה. נלקח מדגם של 25 ימים, התקבל ממוצע 12. מצאו רווח סמך 95%. מהו גודל המדגם המינימלי כדי שאורך הרווח ≤ 0.15 מעלות?</p>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<p><strong>רווח עם n=25:</strong> \([12 - 1.96\cdot (1/5), 12 + 1.96\cdot (1/5)] = [12 - 0.392, 12 + 0.392] = [11.608, 12.392]\). אורך = 0.784.</p>
+<p><strong>גודל מדגם מינימלי:</strong> אורך הרווח = \(2 \cdot Z_{0.975} \cdot \sigma /\sqrt{n} = 2 \cdot 1.96 \cdot 1/\sqrt{n}\). דורש:</p>
+<p>$$\frac{3.92}{\sqrt n} \le 0.15 \;\Leftrightarrow\; \sqrt n \ge \frac{3.92}{0.15} = 26.13 \;\Leftrightarrow\; n \ge 683$$</p>
+<p>צריך לפחות <strong>683 ימים</strong>. גודל המדגם גדל ברבועי כאשר רוצים לחתוך אורך פי 5.</p>
+</div></details>
+
+</div>
+</div>
 <div class="chap-nav">
-  <a class="prev" href="06-hypothesis-intro.html">→ פרק 6: יסודות בדיקת השערות</a>
-  <a class="next" href="08-t-tests.html">פרק 8: מבחני t · F ←</a>
+<a class="prev" href="06-hypothesis-intro.html">→ פרק 6: יסודות בדיקת השערות</a>
+<a class="next" href="08-t-tests.html">פרק 8: מבחני t · F ←</a>
 </div>
-
-  <!-- chapter content ends above this line -->
-
+<!-- chapter content ends above this line -->
 </main>
 
 </div>

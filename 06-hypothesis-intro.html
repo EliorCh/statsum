@@ -192,282 +192,240 @@
 </aside>
 
 <main>
-
 <span class="page-eyebrow">פרק 6 · בדיקת השערות</span>
-<h1 class="page-title">יסודות בדיקת השערות —<br>H₀, H₁, α, β, ועוצמה</h1>
-<p class="page-subtitle">המסגרת הקונספטואלית של כל פרקים 7–10.</p>
-
-<p class="lead">
-  כל מבחני ההסקה שתפגוש בקורס — z, t מזווג, t לא־תלוי, F לשונויות, Wilcoxon, Mann−Whitney, χ² — הם <strong>וריאציות על אותה מסגרת</strong>. הפרק הזה מציג את המסגרת הזו: שתי השערות, אזור דחייה, שני סוגי טעויות, הסת׳ לכל אחד, ועוצמה. תפיסה נכונה של החומר כאן מקצרת את לימוד שאר הפרקים פי שניים. הדוגמה הקלאסית של פישר — Lady Tasting Tea — מציגה את הכל בארבע משפטים: מישהי טוענת משהו (H₁), שאר העולם חושב שלא (H₀), נערוך ניסוי לראות מי צודק.
-</p>
+<h1 class="page-title">יסודות בדיקת השערות</h1>
+<p class="hook">איך מחליטים לפי נתונים, ואיך שולטים בסיכוי לטעות.</p><p class="klead">ב<strong>בדיקת השערות</strong> יש <strong>השערת אפס</strong> ו<strong>השערה חלופית</strong>. דוחים את השערת האפס אם התוצאה נופלת ב<strong>אזור הדחייה</strong>. אפשר לטעות בשתי דרכים: לדחות השערה נכונה (<strong>α</strong>), או לא לדחות השערה שגויה (<strong>β</strong>). <strong>העוצמה</strong> היא הסיכוי לגלות הבדל שבאמת קיים.</p>
 
 <h2>1 · השפה הבסיסית</h2>
-
-<div class="box theory">
-  <div class="box-head"><span class="icon">📘</span>הגדרות חובה</div>
-  <div class="box-body">
-    <ul>
-      <li><strong>אוכלוסייה</strong> — כל הפרטים בעלי התכונה הנחקרת.</li>
-      <li><strong>פרמטר</strong> — גודל המאפיין את האוכלוסייה ואינו ידוע. אותיות יווניות: \(\mu , \sigma , p\).</li>
-      <li><strong>מדגם</strong> — תת־קבוצה אקראית מהאוכלוסייה.</li>
-      <li><strong>סטטיסטי</strong> — כל חישוב שנעשה על המדגם. אותיות לטיניות: \(\bar{X}, S, \hat{P}\).</li>
-      <li><strong>אומד</strong> — סטטיסטי שמשמש לאמידת פרמטר באוכלוסייה. למשל \(\bar{X}\) אומד את \(\mu\).</li>
-    </ul>
-    <p>הסקה סטטיסטית כוללת שני ענפים: <strong>אמידה</strong> (להעריך את ערך הפרמטר) ו<strong>בדיקת השערות</strong> (להחליט אם הנחה מסוימת על הפרמטר נכונה).</p>
-  </div>
+<div class="kbox theory">
+<div class="kbox-h"><span>הגדרות חובה</span></div>
+<div class="kbox-b">
+<ul>
+<li><strong>אוכלוסייה</strong> — כל הפרטים בעלי התכונה הנחקרת.</li>
+<li><strong>פרמטר</strong> — גודל המאפיין את האוכלוסייה ואינו ידוע. אותיות יווניות: \(\mu , \sigma , p\).</li>
+<li><strong>מדגם</strong> — תת־קבוצה אקראית מהאוכלוסייה.</li>
+<li><strong>סטטיסטי</strong> — כל חישוב שנעשה על המדגם. אותיות לטיניות: \(\bar{X}, S, \hat{P}\).</li>
+<li><strong>אומד</strong> — סטטיסטי שמשמש לאמידת פרמטר באוכלוסייה. למשל \(\bar{X}\) אומד את \(\mu\).</li>
+</ul>
+<p>הסקה סטטיסטית כוללת שני ענפים: <strong>אמידה</strong> (להעריך את ערך הפרמטר) ו<strong>בדיקת השערות</strong> (להחליט אם הנחה מסוימת על הפרמטר נכונה).</p>
 </div>
-
+</div>
 <h2>2 · שתי ההשערות</h2>
-
-<div class="box theory">
-  <div class="box-head"><span class="icon">📘</span>H₀ נגד H₁</div>
-  <div class="box-body">
-    <p><strong>השערת האפס \(H_{0}\)</strong> — "שום דבר מעניין לא קורה". המצב הקיים, המצב הסטנדרטי, מה שמתחרים מנסים להפריך. נטל ההוכחה <strong>תמיד</strong> על מי שטוען נגדה.</p>
-    <p><strong>השערת המחקר \(H_{1}\)</strong> — מה שמישהו טוען שמתרחש (משהו חדש, שונה, יוצא דופן).</p>
-    <p>שתי החלטות אפשריות בלבד:</p>
-    <ol>
-      <li><strong>דחיית \(H_{0}\)</strong> — מסיקים ש־\(H_{1}\) נכונה.</li>
-      <li><strong>אי־דחיית \(H_{0}\)</strong> — לא מספיק ראיות; נשארים עם \(H_{0}\). <em>זה לא בהכרח אומר ש־\(H_{0}\) נכונה!</em> רק שאין מספיק ראיות נגדה.</li>
-    </ol>
-  </div>
+<div class="kbox theory">
+<div class="kbox-h"><span>H₀ נגד H₁</span></div>
+<div class="kbox-b">
+<p><strong>השערת האפס \(H_{0}\)</strong> — "שום דבר מעניין לא קורה". המצב הקיים, המצב הסטנדרטי, מה שמתחרים מנסים להפריך. נטל ההוכחה <strong>תמיד</strong> על מי שטוען נגדה.</p>
+<p><strong>השערת המחקר \(H_{1}\)</strong> — מה שמישהו טוען שמתרחש (משהו חדש, שונה, יוצא דופן).</p>
+<p>שתי החלטות אפשריות בלבד:</p>
+<ol>
+<li><strong>דחיית \(H_{0}\)</strong> — מסיקים ש־\(H_{1}\) נכונה.</li>
+<li><strong>אי־דחיית \(H_{0}\)</strong> — לא מספיק ראיות; נשארים עם \(H_{0}\). <em>זה לא בהכרח אומר ש־\(H_{0}\) נכונה!</em> רק שאין מספיק ראיות נגדה.</li>
+</ol>
 </div>
-
-<div class="box warn">
-  <div class="box-head"><span class="icon">⚠️</span>תקלה רעיונית נפוצה</div>
-  <div class="box-body">
-    <p>"לא דחינו את H₀" ≠ "H₀ נכונה". המקבילה המשפטית: "לא הוכחה אשמה" ≠ "הוכחה חפות". המבחן יכול היה להיות חלש, המדגם קטן, האפקט אמיתי אבל קטן. הדרך הנכונה: "אין מספיק ראיות לדחות את H₀".</p>
-  </div>
 </div>
-
+<div class="kbox warn">
+<div class="kbox-h"><span>תקלה רעיונית נפוצה</span></div>
+<div class="kbox-b">
+<p>"לא דחינו את H₀" ≠ "H₀ נכונה". המקבילה המשפטית: "לא הוכחה אשמה" ≠ "הוכחה חפות". המבחן יכול היה להיות חלש, המדגם קטן, האפקט אמיתי אבל קטן. הדרך הנכונה: "אין מספיק ראיות לדחות את H₀".</p>
+</div>
+</div>
 <h2>3 · אזור דחייה ושתי טעויות</h2>
-
-<div class="box theory">
-  <div class="box-head"><span class="icon">📘</span>החלוקה הקריטית</div>
-  <div class="box-body">
-    <p><strong>אזור דחייה \(C\)</strong> — אוסף תוצאות המדגם שעבורן <strong>נדחה</strong> את \(H_{0}\).</p>
-    <p><strong>אזור קבלה \(\bar{C}\)</strong> — אוסף תוצאות המדגם שעבורן <strong>לא נדחה</strong> את \(H_{0}\).</p>
-    <p>כל מדגם אפשרי נופל באחד מהשניים. <strong>החלטה על אזור הדחייה היא בעצם החלטה על המבחן עצמו</strong>.</p>
-  </div>
+<div class="kbox theory">
+<div class="kbox-h"><span>החלוקה הקריטית</span></div>
+<div class="kbox-b">
+<p><strong>אזור דחייה \(C\)</strong> — אוסף תוצאות המדגם שעבורן <strong>נדחה</strong> את \(H_{0}\).</p>
+<p><strong>אזור קבלה \(\bar{C}\)</strong> — אוסף תוצאות המדגם שעבורן <strong>לא נדחה</strong> את \(H_{0}\).</p>
+<p>כל מדגם אפשרי נופל באחד מהשניים. <strong>החלטה על אזור הדחייה היא בעצם החלטה על המבחן עצמו</strong>.</p>
 </div>
-
-<div class="box formula">
-  <div class="box-head"><span class="icon">📐</span>שתי טעויות אפשריות</div>
-  <div class="box-body">
-    <table>
-      <thead>
-        <tr><th></th><th>המציאות: H<sub>0</sub> נכונה</th><th>המציאות: H<sub>1</sub> נכונה</th></tr>
-      </thead>
-      <tbody>
-        <tr><td><strong>לא דחינו H<sub>0</sub></strong></td><td>☺ צדקנו</td><td>טעות מסוג שני (β)</td></tr>
-        <tr><td><strong>דחינו H<sub>0</sub></strong></td><td>טעות מסוג ראשון (α)</td><td>☺ צדקנו (עוצמה π)</td></tr>
-      </tbody>
-    </table>
-    <p><strong>טעות מסוג ראשון</strong> — דחינו H₀ למרות שהיא נכונה (false alarm).</p>
-    <p>$$\alpha = P_{H_0}(\text{דחייה}) = P_{H_0}(C)$$</p>
-    <p><strong>טעות מסוג שני</strong> — לא דחינו H₀ למרות שהיא לא נכונה (פספסנו).</p>
-    <p>$$\beta = P_{H_1}(\text{אי־דחייה}) = P_{H_1}(\bar C)$$</p>
-    <p><strong>עוצמת המבחן</strong> — ההסת׳ לדחות נכון כש־H₁ נכונה.</p>
-    <p>$$\pi = P_{H_1}(\text{דחייה}) = P_{H_1}(C) = 1 - \beta$$</p>
-  </div>
 </div>
-
-<div class="box theory">
-  <div class="box-head"><span class="icon">📘</span>היחס בין α ו־β</div>
-  <div class="box-body">
-    <p>הם <strong>סותרים</strong>. אזור דחייה גדול יותר ← α עולה אבל β יורד. אזור קטן יותר ← α יורד אבל β עולה.</p>
-    <p>שיטת העבודה הסטנדרטית: <strong>קובעים מראש את α</strong> (בדרך כלל 0.05, 0.01, או 0.1) ואז מחפשים את האזור הטוב ביותר עם α הזה — כלומר את האזור שמביא את β למינימום (או את π למקסימום).</p>
-    <p>זה הרעיון של <strong>הלמה של ניימן־פירסון</strong> (סעיף 5).</p>
-  </div>
+<div class="kbox formula">
+<div class="kbox-h"><span>שתי טעויות אפשריות</span></div>
+<div class="kbox-b">
+<table>
+<thead>
+<tr><th></th><th>המציאות: H<sub>0</sub> נכונה</th><th>המציאות: H<sub>1</sub> נכונה</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>לא דחינו H<sub>0</sub></strong></td><td>☺ צדקנו</td><td>טעות מסוג שני (β)</td></tr>
+<tr><td><strong>דחינו H<sub>0</sub></strong></td><td>טעות מסוג ראשון (α)</td><td>☺ צדקנו (עוצמה π)</td></tr>
+</tbody>
+</table>
+<p><strong>טעות מסוג ראשון</strong> — דחינו H₀ למרות שהיא נכונה (false alarm).</p>
+<p>$$\alpha = P_{H_0}(\text{דחייה}) = P_{H_0}(C)$$</p>
+<p><strong>טעות מסוג שני</strong> — לא דחינו H₀ למרות שהיא לא נכונה (פספסנו).</p>
+<p>$$\beta = P_{H_1}(\text{אי־דחייה}) = P_{H_1}(\bar C)$$</p>
+<p><strong>עוצמת המבחן</strong> — ההסת׳ לדחות נכון כש־H₁ נכונה.</p>
+<p>$$\pi = P_{H_1}(\text{דחייה}) = P_{H_1}(C) = 1 - \beta$$</p>
 </div>
-
+</div>
+<div class="kbox theory">
+<div class="kbox-h"><span>היחס בין α ו־β</span></div>
+<div class="kbox-b">
+<p>הם <strong>סותרים</strong>. אזור דחייה גדול יותר ← α עולה אבל β יורד. אזור קטן יותר ← α יורד אבל β עולה.</p>
+<p>שיטת העבודה הסטנדרטית: <strong>קובעים מראש את α</strong> (בדרך כלל 0.05, 0.01, או 0.1) ואז מחפשים את האזור הטוב ביותר עם α הזה — כלומר את האזור שמביא את β למינימום (או את π למקסימום).</p>
+<p>זה הרעיון של <strong>הלמה של ניימן־פירסון</strong> (סעיף 5).</p>
+</div>
+</div>
 <div class="figure">
-  <svg viewBox="0 0 620 280" xmlns="http://www.w3.org/2000/svg" dir="ltr">
-    <defs>
-      <linearGradient id="h0grad" x1="0" x2="0" y1="0" y2="1">
-        <stop offset="0" stop-color="#4f46e5" stop-opacity="0.5"/>
-        <stop offset="1" stop-color="#4f46e5" stop-opacity="0.04"/>
-      </linearGradient>
-      <linearGradient id="h1grad" x1="0" x2="0" y1="0" y2="1">
-        <stop offset="0" stop-color="#10b981" stop-opacity="0.5"/>
-        <stop offset="1" stop-color="#10b981" stop-opacity="0.04"/>
-      </linearGradient>
-      <pattern id="alphaPat" patternUnits="userSpaceOnUse" width="6" height="6">
-        <path d="M-1,1 l2,-2 M0,6 l6,-6 M5,7 l2,-2" stroke="#ef4444" stroke-width="1"/>
-      </pattern>
-      <pattern id="betaPat" patternUnits="userSpaceOnUse" width="6" height="6">
-        <path d="M-1,1 l2,-2 M0,6 l6,-6 M5,7 l2,-2" stroke="#f59e0b" stroke-width="1"/>
-      </pattern>
-    </defs>
-
-    <!-- baseline axis -->
-    <line x1="40" y1="200" x2="580" y2="200" stroke="#78716c" stroke-width="1"/>
-
-    <!-- H0 distribution: centered at 200 (x=200) -->
-    <path d="M 40 200 C 100 200 140 190 175 165 C 195 145 205 110 220 80 C 235 110 245 145 265 165 C 300 190 340 200 380 200 Z"
-          fill="url(#h0grad)" opacity="0.7"/>
-    <path d="M 40 200 C 100 200 140 190 175 165 C 195 145 205 110 220 80 C 235 110 245 145 265 165 C 300 190 340 200 380 200"
-          stroke="#4f46e5" stroke-width="2" fill="none"/>
-
-    <!-- H1 distribution: centered at x=400 -->
-    <path d="M 220 200 C 280 200 320 190 355 165 C 375 145 385 110 400 80 C 415 110 425 145 445 165 C 480 190 520 200 580 200 Z"
-          fill="url(#h1grad)" opacity="0.7"/>
-    <path d="M 220 200 C 280 200 320 190 355 165 C 375 145 385 110 400 80 C 415 110 425 145 445 165 C 480 190 520 200 580 200"
-          stroke="#059669" stroke-width="2" fill="none"/>
-
-    <!-- critical value line at x=310 -->
-    <line x1="310" y1="60" x2="310" y2="200" stroke="#1c1917" stroke-width="1.5" stroke-dasharray="5 4"/>
-    <text x="310" y="52" font-family="JetBrains Mono, monospace" font-size="11" fill="#1c1917" text-anchor="middle">cutoff</text>
-
-    <!-- alpha region: right tail of H0 -->
-    <path d="M 310 200 C 325 200 350 195 380 200 L 380 200 L 310 200 Z" fill="url(#alphaPat)" opacity="0.7"/>
-    <path d="M 310 200 L 310 195 C 320 195 350 198 380 200 Z" fill="#ef4444" opacity="0.4"/>
-    <!-- compact alpha shaded area: redo as the H0 tail right of 310 -->
-    <path d="M 310 200 C 320 200 340 198 360 199 C 370 199.5 380 200 380 200 L 310 200 Z" fill="#ef4444" opacity="0"/>
-    <!-- Better: use the H0 curve region from x=310 to 380 -->
-    <path d="M 310 195 C 320 198 340 199 360 200 L 380 200 L 310 200 Z" fill="#ef4444" opacity="0.55"/>
-
-    <!-- beta region: left tail of H1 (between 220 and 310) -->
-    <path d="M 220 200 L 220 200 C 250 200 275 195 290 188 C 300 184 305 180 310 178 L 310 200 Z" fill="#f59e0b" opacity="0.55"/>
-
-    <!-- Labels -->
-    <text x="180" y="65" font-family="Frank Ruhl Libre, serif" font-size="18" fill="#312e81" font-weight="700">H₀</text>
-    <text x="430" y="65" font-family="Frank Ruhl Libre, serif" font-size="18" fill="#047857" font-weight="700">H₁</text>
-
-    <!-- alpha label -->
-    <text x="345" y="218" font-family="Frank Ruhl Libre, serif" font-size="16" fill="#b91c1c" font-weight="700" font-style="italic">α</text>
-    <line x1="345" y1="213" x2="345" y2="200" stroke="#b91c1c" stroke-width="1"/>
-
-    <!-- beta label -->
-    <text x="275" y="218" font-family="Frank Ruhl Libre, serif" font-size="16" fill="#d97706" font-weight="700" font-style="italic">β</text>
-    <line x1="275" y1="213" x2="275" y2="200" stroke="#d97706" stroke-width="1"/>
-
-    <!-- region labels -->
-    <text x="170" y="245" font-family="Assistant, sans-serif" font-size="13" fill="#1c1917" text-anchor="middle">אזור הקבלה (C̄)</text>
-    <text x="450" y="245" font-family="Assistant, sans-serif" font-size="13" fill="#1c1917" text-anchor="middle">אזור הדחייה (C)</text>
-
-    <!-- arrow from labels -->
-    <path d="M 170 232 L 170 220" stroke="#1c1917" stroke-width="1" marker-end="url(#arr)"/>
-    <path d="M 450 232 L 450 220" stroke="#1c1917" stroke-width="1" marker-end="url(#arr)"/>
-    <defs>
-      <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-        <path d="M 0 0 L 10 5 L 0 10 z" fill="#1c1917"/>
-      </marker>
-    </defs>
-
-    <!-- pi note -->
-    <text x="500" y="270" font-family="Assistant, sans-serif" font-size="11" fill="#047857" text-anchor="middle">עוצמה π = 1 − β = שטח H₁ ימינה מ־cutoff</text>
-  </svg>
-  <div class="cap">
+<svg dir="ltr" viewbox="0 0 620 280" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<lineargradient id="h0grad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0" stop-color="#4f46e5" stop-opacity="0.5"></stop>
+<stop offset="1" stop-color="#4f46e5" stop-opacity="0.04"></stop>
+</lineargradient>
+<lineargradient id="h1grad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0" stop-color="#10b981" stop-opacity="0.5"></stop>
+<stop offset="1" stop-color="#10b981" stop-opacity="0.04"></stop>
+</lineargradient>
+<pattern height="6" id="alphaPat" patternunits="userSpaceOnUse" width="6">
+<path d="M-1,1 l2,-2 M0,6 l6,-6 M5,7 l2,-2" stroke="#ef4444" stroke-width="1"></path>
+</pattern>
+<pattern height="6" id="betaPat" patternunits="userSpaceOnUse" width="6">
+<path d="M-1,1 l2,-2 M0,6 l6,-6 M5,7 l2,-2" stroke="#f59e0b" stroke-width="1"></path>
+</pattern>
+</defs>
+<!-- baseline axis -->
+<line stroke="#78716c" stroke-width="1" x1="40" x2="580" y1="200" y2="200"></line>
+<!-- H0 distribution: centered at 200 (x=200) -->
+<path d="M 40 200 C 100 200 140 190 175 165 C 195 145 205 110 220 80 C 235 110 245 145 265 165 C 300 190 340 200 380 200 Z" fill="url(#h0grad)" opacity="0.7"></path>
+<path d="M 40 200 C 100 200 140 190 175 165 C 195 145 205 110 220 80 C 235 110 245 145 265 165 C 300 190 340 200 380 200" fill="none" stroke="#4f46e5" stroke-width="2"></path>
+<!-- H1 distribution: centered at x=400 -->
+<path d="M 220 200 C 280 200 320 190 355 165 C 375 145 385 110 400 80 C 415 110 425 145 445 165 C 480 190 520 200 580 200 Z" fill="url(#h1grad)" opacity="0.7"></path>
+<path d="M 220 200 C 280 200 320 190 355 165 C 375 145 385 110 400 80 C 415 110 425 145 445 165 C 480 190 520 200 580 200" fill="none" stroke="#059669" stroke-width="2"></path>
+<!-- critical value line at x=310 -->
+<line stroke="#1c1917" stroke-dasharray="5 4" stroke-width="1.5" x1="310" x2="310" y1="60" y2="200"></line>
+<text fill="#1c1917" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle" x="310" y="52">cutoff</text>
+<!-- alpha region: right tail of H0 -->
+<path d="M 310 200 C 325 200 350 195 380 200 L 380 200 L 310 200 Z" fill="url(#alphaPat)" opacity="0.7"></path>
+<path d="M 310 200 L 310 195 C 320 195 350 198 380 200 Z" fill="#ef4444" opacity="0.4"></path>
+<!-- compact alpha shaded area: redo as the H0 tail right of 310 -->
+<path d="M 310 200 C 320 200 340 198 360 199 C 370 199.5 380 200 380 200 L 310 200 Z" fill="#ef4444" opacity="0"></path>
+<!-- Better: use the H0 curve region from x=310 to 380 -->
+<path d="M 310 195 C 320 198 340 199 360 200 L 380 200 L 310 200 Z" fill="#ef4444" opacity="0.55"></path>
+<!-- beta region: left tail of H1 (between 220 and 310) -->
+<path d="M 220 200 L 220 200 C 250 200 275 195 290 188 C 300 184 305 180 310 178 L 310 200 Z" fill="#f59e0b" opacity="0.55"></path>
+<!-- Labels -->
+<text fill="#312e81" font-family="Frank Ruhl Libre, serif" font-size="18" font-weight="700" x="180" y="65">H₀</text>
+<text fill="#047857" font-family="Frank Ruhl Libre, serif" font-size="18" font-weight="700" x="430" y="65">H₁</text>
+<!-- alpha label -->
+<text fill="#b91c1c" font-family="Frank Ruhl Libre, serif" font-size="16" font-style="italic" font-weight="700" x="345" y="218">α</text>
+<line stroke="#b91c1c" stroke-width="1" x1="345" x2="345" y1="213" y2="200"></line>
+<!-- beta label -->
+<text fill="#d97706" font-family="Frank Ruhl Libre, serif" font-size="16" font-style="italic" font-weight="700" x="275" y="218">β</text>
+<line stroke="#d97706" stroke-width="1" x1="275" x2="275" y1="213" y2="200"></line>
+<!-- region labels -->
+<text fill="#1c1917" font-family="Assistant, sans-serif" font-size="13" text-anchor="middle" x="170" y="245">אזור הקבלה (C̄)</text>
+<text fill="#1c1917" font-family="Assistant, sans-serif" font-size="13" text-anchor="middle" x="450" y="245">אזור הדחייה (C)</text>
+<!-- arrow from labels -->
+<path d="M 170 232 L 170 220" marker-end="url(#arr)" stroke="#1c1917" stroke-width="1"></path>
+<path d="M 450 232 L 450 220" marker-end="url(#arr)" stroke="#1c1917" stroke-width="1"></path>
+<defs>
+<marker id="arr" markerheight="5" markerwidth="5" orient="auto" refx="8" refy="5" viewbox="0 0 10 10">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#1c1917"></path>
+</marker>
+</defs>
+<!-- pi note -->
+<text fill="#047857" font-family="Assistant, sans-serif" font-size="11" text-anchor="middle" x="500" y="270">עוצמה π = 1 − β = שטח H₁ ימינה מ־cutoff</text>
+</svg>
+<div class="cap">
     α (אדום) = שטח <span dir="ltr">H₀</span> בתוך אזור הדחייה — הסת׳ לטעות מסוג ראשון.
     β (כתום) = שטח <span dir="ltr">H₁</span> בתוך אזור הקבלה — הסת׳ לטעות מסוג שני.
     הזזת ה־cutoff שמאלה מגדילה α ומקטינה β, וההפך.
   </div>
 </div>
-
 <h2>4 · דוגמה מסכמת</h2>
-
-<div class="box example">
-  <div class="box-head"><span class="icon">💡</span>דוגמה — סארק או מייקל</div>
-  <div class="box-body">
-    <p>זמן המדיטציה היומי של מייקל מתפלג \(X \sim N(20, 9)\), ושל סארק \(Y \sim N(30, 1)\) (השונויות, לא סטיות תקן).</p>
-    <p>טילי רשמה זמן ולא יודעת של מי. \(H_{0}:\) סארק. \(H_{1}:\) מייקל. אזור דחייה: <span class="term">C = {זמן ≤ 28}</span>.</p>
-    <p><strong>α</strong> = P<sub>סארק</sub>(זמן ≤ 28) = P(Z ≤ (28−30)/1) = P(Z ≤ −2) = Φ(−2) ≈ <strong>0.0228</strong>.</p>
-    <p><strong>β</strong> = P<sub>מייקל</sub>(זמן &gt; 28) = P(Z &gt; (28−20)/3) = P(Z &gt; 2.67) = 1 − Φ(2.67) ≈ <strong>0.0038</strong>.</p>
-    <p><strong>עוצמה</strong> = 1 − β ≈ 0.9962. מבחן מצוין: שתי הטעויות נמוכות. הסיבה: ההתפלגויות מופרדות היטב (בעיקר בגלל ה־σ של סארק שהיא קטנה — σ=1).</p>
-  </div>
+<div class="kbox example">
+<div class="kbox-h"><span>דוגמה — סארק או מייקל</span></div>
+<div class="kbox-b">
+<p>זמן המדיטציה היומי של מייקל מתפלג \(X \sim N(20, 9)\), ושל סארק \(Y \sim N(30, 1)\) (השונויות, לא סטיות תקן).</p>
+<p>טילי רשמה זמן ולא יודעת של מי. \(H_{0}:\) סארק. \(H_{1}:\) מייקל. אזור דחייה: <span class="term">C = {זמן ≤ 28}</span>.</p>
+<p><strong>α</strong> = P<sub>סארק</sub>(זמן ≤ 28) = P(Z ≤ (28−30)/1) = P(Z ≤ −2) = Φ(−2) ≈ <strong>0.0228</strong>.</p>
+<p><strong>β</strong> = P<sub>מייקל</sub>(זמן &gt; 28) = P(Z &gt; (28−20)/3) = P(Z &gt; 2.67) = 1 − Φ(2.67) ≈ <strong>0.0038</strong>.</p>
+<p><strong>עוצמה</strong> = 1 − β ≈ 0.9962. מבחן מצוין: שתי הטעויות נמוכות. הסיבה: ההתפלגויות מופרדות היטב (בעיקר בגלל ה־σ של סארק שהיא קטנה — σ=1).</p>
 </div>
-
+</div>
 <h2>5 · הלמה של ניימן־פירסון</h2>
-
-<div class="box theory">
-  <div class="box-head"><span class="icon">📘</span>איך למצוא את המבחן בעל העוצמה המקסימלית</div>
-  <div class="box-body">
-    <p>נתון מדגם \(X_{1}, \ldots , X_{n}\), ופונקציית הנראות \(L\). ההשערות:</p>
-    <p>$$H_0: L = L_0 \quad,\quad H_1: L = L_1$$</p>
-    <p><strong>יחס הנראות:</strong></p>
-    <p>$$\lambda(X_1, \ldots, X_n) = \frac{L_{H_1}(X_1, \ldots, X_n)}{L_{H_0}(X_1, \ldots, X_n)}$$</p>
-    <p><strong>הלמה (Neyman−Pearson):</strong> המבחן בעל העוצמה המקסימלית, מבין כל המבחנים עם רמת מובהקות ≤ α, הוא:</p>
-    <p>$$C = \{ \lambda(X_1, \ldots, X_n) > K \}$$</p>
-    <p>כאשר \(K\) נקבע כך ש־\(P_{H_{0}}(\lambda &gt; K) = \alpha\).</p>
-    <p><strong>אינטואיציה:</strong> דחה כאשר ההסת׳ של המדגם תחת H₁ הרבה יותר גדולה מתחת H₀ — אז המדגם "מעיד נגד" H₀.</p>
-  </div>
+<div class="kbox theory">
+<div class="kbox-h"><span>איך למצוא את המבחן בעל העוצמה המקסימלית</span></div>
+<div class="kbox-b">
+<p>נתון מדגם \(X_{1}, \ldots , X_{n}\), ופונקציית הנראות \(L\). ההשערות:</p>
+<p>$$H_0: L = L_0 \quad,\quad H_1: L = L_1$$</p>
+<p><strong>יחס הנראות:</strong></p>
+<p>$$\lambda(X_1, \ldots, X_n) = \frac{L_{H_1}(X_1, \ldots, X_n)}{L_{H_0}(X_1, \ldots, X_n)}$$</p>
+<p><strong>הלמה (Neyman−Pearson):</strong> המבחן בעל העוצמה המקסימלית, מבין כל המבחנים עם רמת מובהקות ≤ α, הוא:</p>
+<p>$$C = \{ \lambda(X_1, \ldots, X_n) &gt; K \}$$</p>
+<p>כאשר \(K\) נקבע כך ש־\(P_{H_{0}}(\lambda &gt; K) = \alpha\).</p>
+<p><strong>אינטואיציה:</strong> דחה כאשר ההסת׳ של המדגם תחת H₁ הרבה יותר גדולה מתחת H₀ — אז המדגם "מעיד נגד" H₀.</p>
 </div>
-
+</div>
 <h2>6 · מובהקות התוצאה (p-value)</h2>
-
-<div class="box theory">
-  <div class="box-head"><span class="icon">📘</span>הגדרה</div>
-  <div class="box-body">
-    <p>במקום לקבוע אזור דחייה מראש, אפשר לחשב את <strong>p-value</strong>: ההסת׳ לקבל תוצאה כפי שהתקבלה במדגם <strong>או קיצונית ממנה</strong>, תחת הנחת H₀.</p>
-    <p>כלל ההחלטה השקול:</p>
-    <ul>
-      <li>\(\text{p.v} \le \alpha\) ← דחה את H₀.</li>
-      <li>\(\text{p.v} &gt; \alpha\) ← אל תדחה את H₀.</li>
-    </ul>
-    <p><strong>היתרון של p-value</strong>: הוא קיצוניות־רציפה. p=0.049 ו־p=0.001 שניהם דוחים ב־α=0.05, אבל השני הרבה יותר חזק.</p>
-  </div>
+<div class="kbox theory">
+<div class="kbox-h"><span>הגדרה</span></div>
+<div class="kbox-b">
+<p>במקום לקבוע אזור דחייה מראש, אפשר לחשב את <strong>p-value</strong>: ההסת׳ לקבל תוצאה כפי שהתקבלה במדגם <strong>או קיצונית ממנה</strong>, תחת הנחת H₀.</p>
+<p>כלל ההחלטה השקול:</p>
+<ul>
+<li>\(\text{p.v} \le \alpha\) ← דחה את H₀.</li>
+<li>\(\text{p.v} &gt; \alpha\) ← אל תדחה את H₀.</li>
+</ul>
+<p><strong>היתרון של p-value</strong>: הוא קיצוניות־רציפה. p=0.049 ו־p=0.001 שניהם דוחים ב־α=0.05, אבל השני הרבה יותר חזק.</p>
 </div>
-
-<h2>7 · תרגילי מבחן</h2>
-
-<div class="box exercise">
-  <div class="box-head"><span class="icon">📝</span>תרגיל 1 — ניסוח השערות (תרגיל בית 6, שאלה 1: דוגמת מודי 4 שעות)</div>
-  <div class="box-body">
-    <p>חברת תרופות טוענת שהיא ייצרה תרופה שמקצרת את זמן ההחלמה משפעת (התוחלת המקורית: שבוע, σ = 2 ימים).</p>
-    <p>(א) רשמו את \(H_{0}\) ואת \(H_{1}\). (ב) מה המשמעות של טעות מסוג ראשון? (ג) של טעות מסוג שני?</p>
-    <button class="reveal-btn" onclick="this.parentElement.parentElement.classList.toggle('open')">הצג פתרון</button>
-    <div class="solution">
-      <p>(א) הטענה היא של החברה (משהו חדש קורה) ← היא <strong>H<sub>1</sub></strong>:</p>
-      <p>\(H_{0}: \mu = 7\) (התרופה לא משנה כלום)</p>
-      <p>\(H_{1}: \mu &lt; 7\) (זמן ההחלמה התקצר)</p>
-      <p>(ב) <strong>טעות מסוג ראשון</strong>: דחינו את H₀ למרות שהיא נכונה. כלומר נכריז שהתרופה עובדת — אבל בעצם היא לא. תוצאה: התרופה תאושר לשיווק לחינם, אנשים יקבלו אותה לחינם, ואין שיפור. הסת׳ = α.</p>
-      <p>(ג) <strong>טעות מסוג שני</strong>: לא דחינו את H₀ למרות שהיא לא נכונה. התרופה עובדת — אבל לא הכרזנו על זה. תוצאה: תרופה מועילה לא מאושרת, אנשים סובלים יותר זמן. הסת׳ = β.</p>
-    </div>
-  </div>
 </div>
+<h2>7 · תרגילים</h2>
+<div class="kbox exercise">
+<div class="kbox-h"><span>תרגיל 1 — ניסוח השערות (דוגמת מודי 4 שעות)</span></div>
+<div class="kbox-b">
+<p>חברת תרופות טוענת שהיא ייצרה תרופה שמקצרת את זמן ההחלמה משפעת (התוחלת המקורית: שבוע, σ = 2 ימים).</p>
+<p>(א) רשמו את \(H_{0}\) ואת \(H_{1}\). (ב) מה המשמעות של טעות מסוג ראשון? (ג) של טעות מסוג שני?</p>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<p>(א) הטענה היא של החברה (משהו חדש קורה) ← היא <strong>H<sub>1</sub></strong>:</p>
+<p>\(H_{0}: \mu = 7\) (התרופה לא משנה כלום)</p>
+<p>\(H_{1}: \mu &lt; 7\) (זמן ההחלמה התקצר)</p>
+<p>(ב) <strong>טעות מסוג ראשון</strong>: דחינו את H₀ למרות שהיא נכונה. כלומר נכריז שהתרופה עובדת — אבל בעצם היא לא. תוצאה: התרופה תאושר לשיווק לחינם, אנשים יקבלו אותה לחינם, ואין שיפור. הסת׳ = α.</p>
+<p>(ג) <strong>טעות מסוג שני</strong>: לא דחינו את H₀ למרות שהיא לא נכונה. התרופה עובדת — אבל לא הכרזנו על זה. תוצאה: תרופה מועילה לא מאושרת, אנשים סובלים יותר זמן. הסת׳ = β.</p>
+</div></details>
 
-<div class="box exercise">
-  <div class="box-head"><span class="icon">📝</span>תרגיל 2 — מערכת המשפט (דוגמה 2(א))</div>
-  <div class="box-body">
-    <p>במערכת המשפט מקובלת חזקת החפות: נאשם חף מפשע עד שהוכחה אשמתו. נסחו את H₀, H₁, ושני סוגי הטעויות.</p>
-    <button class="reveal-btn" onclick="this.parentElement.parentElement.classList.toggle('open')">הצג פתרון</button>
-    <div class="solution">
-      <p>\(H_{0}:\) הנאשם חף מפשע (זה ה"מצב ההתחלתי" — נטל ההוכחה על התביעה).</p>
-      <p>\(H_{1}:\) הנאשם אשם.</p>
-      <p><strong>טעות מסוג ראשון</strong>: הרשענו חף מפשע. <em>זה החמור יותר בעיני המשפט — לכן הסת׳ α קטנה מאוד</em>.</p>
-      <p><strong>טעות מסוג שני</strong>: זיכינו אשם.</p>
-      <p>סדר העדיפויות במערכת המשפט: עדיף לזכות אשם (β) מאשר להרשיע חף (α). זה אומר במונחים סטטיסטיים: α נמוכה מאוד, גם אם המחיר הוא β גבוה יותר.</p>
-    </div>
-  </div>
 </div>
-
-<div class="box exercise">
-  <div class="box-head"><span class="icon">📝</span>תרגיל 3 — חישוב α, β, π (תרגיל בית 6, שאלה 2)</div>
-  <div class="box-body">
-    <p>על מדף הספרים של ורד 5 ספרים של ג'יין אוסטן; אחד מהם 'גאווה ודעה קדומה' — האהוב עליה. ורד בוחרת באקראי עד שתמצא את הספר האהוב.</p>
-    <p>\(H_{0}:\) בחירה <strong>ללא</strong> החזרה. \(H_{1}:\) בחירה <strong>עם</strong> החזרה.</p>
-    <p>אזור דחייה: \(C = \{X &gt; 2\}\) (יותר מ־2 בחירות ← עם החזרה).</p>
-    <p>חשבו α ו־β.</p>
-    <button class="reveal-btn" onclick="this.parentElement.parentElement.classList.toggle('open')">הצג פתרון</button>
-    <div class="solution">
-      <p>\(X\) = מספר הבחירות עד שמוצאים את הספר האהוב.</p>
-      <p><strong>תחת H<sub>0</sub> (ללא החזרה):</strong> \(X\) מתפלג אחיד על \(\{1, 2, 3, 4, 5\}\) בהסת׳ \(\tfrac15\) כל אחד.</p>
-      <p>α = P<sub>H<sub>0</sub></sub>(X &gt; 2) = P(X ∈ {3, 4, 5}) = \(\tfrac35 = 0.6\). <em>α גבוהה מאוד</em> — אזור דחייה רע.</p>
-      <p><strong>תחת H<sub>1</sub> (עם החזרה):</strong> בכל ניסיון הסת׳ ¹⁄₅ למצוא. \(X \sim G(0.2)\) גיאומטרית. \(P(X = k) = (0.8)^{k-1} \cdot 0.2\).</p>
-      <p>β = P<sub>H<sub>1</sub></sub>(X ≤ 2) = P(X=1) + P(X=2) = 0.2 + 0.16 = \(0.36\).</p>
-      <p>אזור דחייה רע — שתי הטעויות גבוהות. שיפור אפשרי: דרוש \(X &gt; 5\) כדי לדחות H₀ (כי תחת H₀ זה <strong>בלתי אפשרי</strong> — α=0). אבל זה יעלה את β מאוד.</p>
-    </div>
-  </div>
 </div>
+<div class="kbox exercise">
+<div class="kbox-h"><span>תרגיל 2 — מערכת המשפט (דוגמה 2(א))</span></div>
+<div class="kbox-b">
+<p>במערכת המשפט מקובלת חזקת החפות: נאשם חף מפשע עד שהוכחה אשמתו. נסחו את H₀, H₁, ושני סוגי הטעויות.</p>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<p>\(H_{0}:\) הנאשם חף מפשע (זה ה"מצב ההתחלתי" — נטל ההוכחה על התביעה).</p>
+<p>\(H_{1}:\) הנאשם אשם.</p>
+<p><strong>טעות מסוג ראשון</strong>: הרשענו חף מפשע. <em>זה החמור יותר בעיני המשפט — לכן הסת׳ α קטנה מאוד</em>.</p>
+<p><strong>טעות מסוג שני</strong>: זיכינו אשם.</p>
+<p>סדר העדיפויות במערכת המשפט: עדיף לזכות אשם (β) מאשר להרשיע חף (α). זה אומר במונחים סטטיסטיים: α נמוכה מאוד, גם אם המחיר הוא β גבוה יותר.</p>
+</div></details>
 
+</div>
+</div>
+<div class="kbox exercise">
+<div class="kbox-h"><span>תרגיל 3 — חישוב α, β, π</span></div>
+<div class="kbox-b">
+<p>על מדף הספרים של ורד 5 ספרים של ג'יין אוסטן; אחד מהם 'גאווה ודעה קדומה' — האהוב עליה. ורד בוחרת באקראי עד שתמצא את הספר האהוב.</p>
+<p>\(H_{0}:\) בחירה <strong>ללא</strong> החזרה. \(H_{1}:\) בחירה <strong>עם</strong> החזרה.</p>
+<p>אזור דחייה: \(C = \{X &gt; 2\}\) (יותר מ־2 בחירות ← עם החזרה).</p>
+<p>חשבו α ו־β.</p>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<p>\(X\) = מספר הבחירות עד שמוצאים את הספר האהוב.</p>
+<p><strong>תחת H<sub>0</sub> (ללא החזרה):</strong> \(X\) מתפלג אחיד על \(\{1, 2, 3, 4, 5\}\) בהסת׳ \(\tfrac15\) כל אחד.</p>
+<p>α = P<sub>H<sub>0</sub></sub>(X &gt; 2) = P(X ∈ {3, 4, 5}) = \(\tfrac35 = 0.6\). <em>α גבוהה מאוד</em> — אזור דחייה רע.</p>
+<p><strong>תחת H<sub>1</sub> (עם החזרה):</strong> בכל ניסיון הסת׳ ¹⁄₅ למצוא. \(X \sim G(0.2)\) גיאומטרית. \(P(X = k) = (0.8)^{k-1} \cdot 0.2\).</p>
+<p>β = P<sub>H<sub>1</sub></sub>(X ≤ 2) = P(X=1) + P(X=2) = 0.2 + 0.16 = \(0.36\).</p>
+<p>אזור דחייה רע — שתי הטעויות גבוהות. שיפור אפשרי: דרוש \(X &gt; 5\) כדי לדחות H₀ (כי תחת H₀ זה <strong>בלתי אפשרי</strong> — α=0). אבל זה יעלה את β מאוד.</p>
+</div></details>
+
+</div>
+</div>
 <div class="chap-nav">
-  <a class="prev" href="05-descriptive.html">→ פרק 5: סטטיסטיקה תיאורית</a>
-  <a class="next" href="07-z-test.html">פרק 7: מבחן z ←</a>
+<a class="prev" href="05-descriptive.html">→ פרק 5: סטטיסטיקה תיאורית</a>
+<a class="next" href="07-z-test.html">פרק 7: מבחן z ←</a>
 </div>
+<!-- chapter content ends above this line -->
+</main><div class="kbox summary"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><p><strong>שתי השערות:</strong> השערת האפס היא מצב ברירת המחדל, וההשערה החלופית היא מה שרוצים להראות.</p><p><strong>טעות מסוג ראשון (α):</strong> דחינו השערת אפס נכונה. את הסיכוי לטעות הזו בוחרים מראש.</p><p><strong>טעות מסוג שני (β):</strong> לא דחינו השערת אפס שגויה.</p><p><strong>עוצמה:</strong> שווה ל-1 פחות β, כלומר הסיכוי לגלות הבדל שבאמת קיים.</p><p><strong><bdi dir="ltr">p-value</bdi>:</strong> אם הוא קטן מ-α או שווה לה, דוחים את השערת האפס.</p></div></div>
 
-  <!-- chapter content ends above this line -->
-
-</main>
 
 </div>
 </body>
