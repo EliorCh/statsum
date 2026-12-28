@@ -181,7 +181,7 @@
 <main>
 <span class="page-eyebrow">פרק 2 · בסיס הסתברותי</span>
 <h1 class="page-title">התפלגות נורמלית ומשפט הגבול המרכזי</h1>
-<p class="hook">למה עקומת הפעמון מופיעה כמעט בכל מקום, ואיך מחשבים איתה.</p><p class="klead">ב<strong>תקנון</strong> הופכים כל משתנה נורמלי ל<strong>נורמלי סטנדרטי</strong>, ואז קוראים את ההסתברות מטבלה אחת. לפי <strong>משפט הגבול המרכזי</strong>, סכום או ממוצע של הרבה משתנים מתפלגים בקירוב נורמלית, גם אם כל משתנה לבדו לא.</p>
+<p class="hook">למה עקומת הפעמון מופיעה כמעט בכל מקום, ואיך מחשבים איתה.</p><p class="klead">ב<strong><span class="gt" data-tip="מחסירים את התוחלת ומחלקים בסטיית התקן, ומקבלים נורמלית סטנדרטית." tabindex="0">תקנון</span></strong> הופכים כל משתנה נורמלי ל<strong><span class="gt" data-tip="התפלגות נורמלית עם תוחלת 0 וסטיית תקן 1." tabindex="0">נורמלי סטנדרטי</span></strong>, ואז קוראים את ההסתברות מטבלה אחת. לפי <strong><span class="gt" data-tip="סכום או ממוצע של הרבה משתנים בלתי תלויים ושווי התפלגות מתפלג בקירוב נורמלי." tabindex="0">משפט הגבול המרכזי</span></strong>, סכום או ממוצע של הרבה משתנים מתפלגים בקירוב נורמלית, גם אם כל משתנה לבדו לא.</p>
 <h2>1 · ההתפלגות הנורמלית</h2>
 <div class="kbox theory">
 <div class="kbox-h"><span>הגדרה ותכונות</span></div>
@@ -189,7 +189,7 @@
 <p>$X \sim N(\mu, \sigma^2)$ אם פונקציית הצפיפות שלו היא צורת פעמון:</p>
     $$f(x) = \frac{1}{\sqrt{2\pi\sigma^2}} \exp\!\left(-\frac{(x-\mu)^2}{2\sigma^2}\right)$$
     <p>אז $E(X) = \mu$ ו־$V(X) = \sigma^2$.</p>
-<p><strong>סימון חשוב — שונות לעומת סטיית תקן:</strong> כאשר רואים $N(\mu, \sigma^2)$, הפרמטר השני <em>תמיד</em> הוא השונות $\sigma^2$ ולא סטיית התקן. אם כתוב "סטיית תקן 3" — אז $\sigma = 3$ ו־$\sigma^2 = 9$, כותבים $N(\mu, 9)$.</p>
+<p><strong>סימון חשוב — שונות לעומת סטיית תקן:</strong> כאשר רואים $N(\mu, \sigma^2)$, הפרמטר השני <em>תמיד</em> הוא <span class="gt" data-tip="תוחלת ריבוע המרחק מהתוחלת. מודדת פיזור." tabindex="0">השונות</span> $\sigma^2$ ולא <span class="gt" data-tip="שורש השונות: פיזור סביב הממוצע, ביחידות המקוריות." tabindex="0">סטיית התקן</span>. אם כתוב "סטיית תקן 3" — אז $\sigma = 3$ ו־$\sigma^2 = 9$, כותבים $N(\mu, 9)$.</p>
 <p><strong>חוק 68-95-99.7:</strong> בנורמלית, כ־68% מהמסה ב־$\mu \pm \sigma$, כ־95% ב־$\mu \pm 2\sigma$, וכ־99.7% ב־$\mu \pm 3\sigma$. שווה לשנן — חוסך תקנון בשאלות "סדר גודל".</p>
 </div>
 </div>
@@ -268,7 +268,7 @@
 <div class="kbox formula">
 <div class="kbox-h"><span>אחוזונים</span></div>
 <div class="kbox-b">
-<p>האחוזון $z_p$ הוא הערך שמקיים $P(Z \le z_p) = p$. כלומר $z_p = \Phi^{-1}(p)$.</p>
+<p><span class="gt" data-tip="הערך שאחוז מסוים מהנתונים קטנים ממנו או שווים לו." tabindex="0">האחוזון</span> $z_p$ הוא הערך שמקיים $P(Z \le z_p) = p$. כלומר $z_p = \Phi^{-1}(p)$.</p>
 <p>הקשר בין אחוזון בנורמלית סטנדרטית לאחוזון בנורמלית הכללית:</p>
     $$X_p = \mu + \sigma \cdot z_p$$
     <p>סימטריה: $z_p = -z_{1-p}$. למשל $z_{0.05} = -z_{0.95} = -1.645$.</p>
@@ -295,7 +295,7 @@
     $$\sum_{i=1}^n X_i \sim N(n\mu,\, n\sigma^2)$$
     $$\bar X \sim N\!\left(\mu,\, \frac{\sigma^2}{n}\right)$$
     <div class="keypoint">
-<strong>זכור:</strong> בממוצע, התוחלת לא משתנה אבל השונות יורדת פי $n$ (וסטיית התקן יורדת פי $\sqrt{n}$). זה למה דגימה גדולה נותנת אמדן מדויק יותר.
+<strong>זכור:</strong> בממוצע, <span class="gt" data-tip="הממוצע המשוקלל של כל הערכים, לפי ההסתברות שלהם." tabindex="0">התוחלת</span> לא משתנה אבל השונות יורדת פי $n$ (וסטיית התקן יורדת פי $\sqrt{n}$). זה למה דגימה גדולה נותנת אמדן מדויק יותר.
     </div>
 </div>
 </div>
@@ -389,7 +389,6 @@
     </div>
 </div>
 </div>
-
 <div class="kbox warn">
 <div class="kbox-h"><span>שש טעויות שגונבות נקודות</span></div>
 <div class="kbox-b">
@@ -468,7 +467,7 @@
 <div class="kbox-b">
 <div class="exercise-card">
 <div class="exercise-q">
-<span class="exercise-tag">קירוב נורמלי לבינום + תיקון רציפות</span>
+<span class="exercise-tag">קירוב נורמלי לבינום + <span class="gt" data-tip="תוספת של חצי לגבול, כשמקרבים התפלגות של מספרים שלמים בעזרת נורמלית." tabindex="0">תיקון רציפות</span></span>
 <p>מטילים קובייה הוגנת 200 פעמים. $X$ = מספר פעמים שיצא 6. חשבו בקירוב נורמלי:</p>
 <ol style="margin: 10px 24px;">
 <li>$P(X \ge 30)$</li>
@@ -544,7 +543,6 @@
 </div>
 </div>
 </div>
-
 <div class="kbox summary">
 <div class="kbox-h"><span>סיכום הפרק</span></div>
 <div class="kbox-b">
@@ -564,5 +562,6 @@
 <!-- chapter content ends above this line -->
 </main>
 </div>
+<script src="../main/gtips.js" defer></script>
 </body>
 </html>

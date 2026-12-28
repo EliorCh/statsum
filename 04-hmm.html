@@ -1,21 +1,18 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+
+<html dir="rtl" lang="he">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>פרק 4 · Hidden Markov Model</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800&family=Frank+Ruhl+Libre:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/styles/atom-one-dark.min.css">
-<script defer src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/highlight.min.js"></script>
-
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800&amp;family=Frank+Ruhl+Libre:wght@400;500;700;900&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/styles/atom-one-dark.min.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/highlight.min.js"></script>
 <script>
   window.addEventListener('load', () => {
     if (window.renderMathInElement) {
@@ -25,7 +22,6 @@
     document.body.classList.add('ready');
   });
 </script>
-
 <style>
   :root {
     --bg: #fbf9f3; --bg-paper: #fffefa; --ink: #1c1917; --ink-soft: #44403c; --ink-mute: #78716c;
@@ -140,62 +136,52 @@
   .figure .cap { font-size: 13px; color: var(--ink-mute); margin-top: 12px; font-style: italic; }
   @media (max-width: 900px) { .app { grid-template-columns: 1fr; } .sidebar { position: static; height: auto; } main { padding: 32px 24px 80px; } h1.page-title { font-size: 36px; } h2 { font-size: 26px; } }
 </style>
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="stats" data-fam="ind" data-footer="body"></script><!-- /mta-theme -->
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="stats" data-fam="ind" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 </head>
 <body>
 <div class="app">
-
 <aside class="sidebar">
-  <div class="brand"><a href="index.html">סטטיסטיקה<br>ללמידה</a></div>
-  <div class="brand-sub">מדריך הכנה למבחן</div>
-  <div class="brand-meta">MTA · סמסטר ב׳ 2026<br>ד״ר נילי בק</div>
-
-  <!-- ============================================================
+<div class="brand"><a href="index.html">סטטיסטיקה<br/>ללמידה</a></div>
+<div class="brand-sub">מדריך הכנה למבחן</div>
+<div class="brand-meta">MTA · סמסטר ב׳ 2026<br/>ד״ר נילי בק</div>
+<!-- ============================================================
        SIDEBAR: replace these <li> items with your course's chapters.
        For the current chapter, add class="active" to its link.
        Group chapters under <nav-label> sections (add/remove as needed).
        ============================================================ -->
-
-  <div class="nav-label">בסיס הסתברותי</div>
-  <ul class="nav-list">
-    <li><a href="01-revision.html"><span class="nav-num">1</span>חזרה – הסתברות ומ״מ</a></li>
-    <li><a href="02-normal-clt.html"><span class="nav-num">2</span>נורמלי + מ.ה.מ.</a></li>
-  </ul>
-
-  <div class="nav-label">תהליכים סטוכסטיים</div>
-  <ul class="nav-list">
-    <li><a href="03-markov.html"><span class="nav-num">3</span>שרשרת מרקוב</a></li>
-    <li><a class="active" href="04-hmm.html"><span class="nav-num">4</span>Hidden Markov</a></li>
-  </ul>
-
-  <div class="nav-label">סטטיסטיקה תיאורית</div>
-  <ul class="nav-list">
-    <li><a href="05-descriptive.html"><span class="nav-num">5</span>סטטיסטיקה תיאורית</a></li>
-  </ul>
-
-  <div class="nav-label">בדיקת השערות</div>
-  <ul class="nav-list">
-    <li><a href="06-hypothesis-intro.html"><span class="nav-num">6</span>יסודות בדיקת השערות</a></li>
-    <li><a href="07-z-test.html"><span class="nav-num">7</span>מבחן z (σ ידועה)</a></li>
-    <li><a href="08-t-tests.html"><span class="nav-num">8</span>מבחני t · F</a></li>
-    <li><a href="09-nonparametric.html"><span class="nav-num">9</span>א־פרמטריים</a></li>
-    <li><a href="10-chi-squared.html"><span class="nav-num">10</span>χ² – טיב התאמה ואי־תלות</a></li>
-  </ul>
-
-  <div class="nav-label">חומרי עזר</div>
-  <ul class="nav-list">
-    <li><a href="formulas.html"><span class="nav-num">📐</span>דף נוסחאות</a></li>
-    <li><a href="cheat-sheet.html"><span class="nav-num">🗂️</span>Cheat sheet</a></li>
-  </ul>
-
+<div class="nav-label">בסיס הסתברותי</div>
+<ul class="nav-list">
+<li><a href="01-revision.html"><span class="nav-num">1</span>חזרה – הסתברות ומ״מ</a></li>
+<li><a href="02-normal-clt.html"><span class="nav-num">2</span>נורמלי + מ.ה.מ.</a></li>
+</ul>
+<div class="nav-label">תהליכים סטוכסטיים</div>
+<ul class="nav-list">
+<li><a href="03-markov.html"><span class="nav-num">3</span>שרשרת מרקוב</a></li>
+<li><a class="active" href="04-hmm.html"><span class="nav-num">4</span>Hidden Markov</a></li>
+</ul>
+<div class="nav-label">סטטיסטיקה תיאורית</div>
+<ul class="nav-list">
+<li><a href="05-descriptive.html"><span class="nav-num">5</span>סטטיסטיקה תיאורית</a></li>
+</ul>
+<div class="nav-label">בדיקת השערות</div>
+<ul class="nav-list">
+<li><a href="06-hypothesis-intro.html"><span class="nav-num">6</span>יסודות בדיקת השערות</a></li>
+<li><a href="07-z-test.html"><span class="nav-num">7</span>מבחן z (σ ידועה)</a></li>
+<li><a href="08-t-tests.html"><span class="nav-num">8</span>מבחני t · F</a></li>
+<li><a href="09-nonparametric.html"><span class="nav-num">9</span>א־פרמטריים</a></li>
+<li><a href="10-chi-squared.html"><span class="nav-num">10</span>χ² – טיב התאמה ואי־תלות</a></li>
+</ul>
+<div class="nav-label">חומרי עזר</div>
+<ul class="nav-list">
+<li><a href="formulas.html"><span class="nav-num">📐</span>דף נוסחאות</a></li>
+<li><a href="cheat-sheet.html"><span class="nav-num">🗂️</span>Cheat sheet</a></li>
+</ul>
 </aside>
-
 <main>
 <span class="page-eyebrow">פרק 4 · תהליכים סטוכסטיים</span>
 <h1 class="page-title">שרשרת מרקוב חבויה (<bdi dir="ltr">HMM</bdi>)</h1>
-<p class="hook">רואים רק את התוצאות. מה היו המצבים שיצרו אותן?</p><p class="klead">ב<strong>שרשרת מרקוב חבויה</strong> (<bdi dir="ltr">HMM</bdi>) לא רואים את המצבים, אלא רק <strong>פלט</strong> שכל מצב מייצר בהסתברות מסוימת. <strong>ויטרבי</strong> מוצא את רצף המצבים הסביר ביותר. <strong><bdi dir="ltr">Forward</bdi></strong> מחשב את הסיכוי לרצף הפלט, ו-<strong><bdi dir="ltr">Posterior</bdi></strong> את הסיכוי למצב מסוים ברגע מסוים.</p>
-
+<p class="hook">רואים רק את התוצאות. מה היו המצבים שיצרו אותן?</p><p class="klead">ב<strong><span class="gt" data-tip="תהליך שעובר בין מצבים, והצעד הבא תלוי רק במצב הנוכחי." tabindex="0">שרשרת מרקוב</span> חבויה</strong> (<bdi dir="ltr"><span class="gt" data-tip="מודל מרקוב חבוי: המצבים נסתרים, ורואים רק תצפיות שתלויות בהם." tabindex="0">HMM</span></bdi>) לא רואים את המצבים, אלא רק <strong>פלט</strong> שכל מצב מייצר בהסתברות מסוימת. <strong>ויטרבי</strong> מוצא את רצף המצבים הסביר ביותר. <strong><bdi dir="ltr"><span class="gt" data-tip="מחשב את ההסתברות לרצף התצפיות, צעד אחרי צעד." tabindex="0">Forward</span></bdi></strong> מחשב את הסיכוי לרצף הפלט, ו-<strong><bdi dir="ltr">Posterior</bdi></strong> את הסיכוי למצב מסוים ברגע מסוים.</p>
 <h2>1 · ההגדרה</h2>
 <div class="kbox theory">
 <div class="kbox-h"><span>HMM = שלישייה (Σ, Q, θ)</span></div>
@@ -362,7 +348,6 @@
 <p><strong>שחזור:</strong> <span class="term">V<sub>4</sub>(שמח) ≫ V<sub>4</sub>(עצבני)</span> ← <span class="term">h*<sub>4</sub> = שמח</span>. כל ה־P מצביעים על שמח. <strong>החיזוי: כל 4 השעות מודי שמח</strong>.</p>
 <p>זה הגיוני: הוא חייך 3 מתוך 4 פעמים, ובמודל הוא מחייך בשמח עם הסת׳ 0.8.</p>
 </div></details>
-
 </div>
 </div>
 <div class="kbox exercise">
@@ -420,7 +405,6 @@
 <p>סדרה אפשרית 1: <strong>3, 3, 0</strong>. סדרה אפשרית 2: <strong>3, 3, 1</strong>. שתיהן ממקסמות.</p>
 <p>אינטואיציה: 'נהדר' פעמיים ← כנראה היו 3 זמרים בחזרות 1, 2. ואז 'יפה מאד' ← לא 3 זמרים בחזרה 3.</p>
 </div></details>
-
 </div>
 </div>
 <div class="kbox exercise">
@@ -439,7 +423,6 @@
 <p>אחרי 2 שלבים — עדיין הוגנת מובילה.</p>
 <p><strong>(ג)</strong> ההסת׳ ה־apriori להישאר הוגנת היא מאוד גבוהה (0.95), אבל הסת׳ ה־conditional לראות 6 חמש פעמים ברצף בקובייה הוגנת היא \((\tfrac16)^{5} \approx 0.00013\); במוטה \(0.5^{5} = 0.03125\) — פי 240. בשלב מסוים העובדה שראינו רצף ארוך של 6 גוברת על אינרציית המעבר. ויטרבי כנראה יצביע על <strong>מוטה</strong> מהשלב השני־שלישי והלאה.</p>
 </div></details>
-
 </div>
 </div>
 <div class="chap-nav">
@@ -448,7 +431,7 @@
 </div>
 <!-- chapter content ends above this line -->
 </main>
-
 </div>
+<script src="../main/gtips.js" defer></script>
 </body>
 </html>

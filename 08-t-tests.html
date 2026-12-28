@@ -1,21 +1,18 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+
+<html dir="rtl" lang="he">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>פרק 8 · מבחני t · F</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800&family=Frank+Ruhl+Libre:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/styles/atom-one-dark.min.css">
-<script defer src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/highlight.min.js"></script>
-
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800&amp;family=Frank+Ruhl+Libre:wght@400;500;700;900&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/styles/atom-one-dark.min.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/highlight.min.js"></script>
 <script>
   window.addEventListener('load', () => {
     if (window.renderMathInElement) {
@@ -25,7 +22,6 @@
     document.body.classList.add('ready');
   });
 </script>
-
 <style>
   :root {
     --bg: #fbf9f3; --bg-paper: #fffefa; --ink: #1c1917; --ink-soft: #44403c; --ink-mute: #78716c;
@@ -140,74 +136,64 @@
   .figure .cap { font-size: 13px; color: var(--ink-mute); margin-top: 12px; font-style: italic; }
   @media (max-width: 900px) { .app { grid-template-columns: 1fr; } .sidebar { position: static; height: auto; } main { padding: 32px 24px 80px; } h1.page-title { font-size: 36px; } h2 { font-size: 26px; } }
 </style>
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="stats" data-fam="ind" data-footer="body"></script><!-- /mta-theme -->
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="stats" data-fam="ind" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 </head>
 <body>
 <div class="app">
-
 <aside class="sidebar">
-  <div class="brand"><a href="index.html">סטטיסטיקה<br>ללמידה</a></div>
-  <div class="brand-sub">מדריך הכנה למבחן</div>
-  <div class="brand-meta">MTA · סמסטר ב׳ 2026<br>ד״ר נילי בק</div>
-
-  <!-- ============================================================
+<div class="brand"><a href="index.html">סטטיסטיקה<br/>ללמידה</a></div>
+<div class="brand-sub">מדריך הכנה למבחן</div>
+<div class="brand-meta">MTA · סמסטר ב׳ 2026<br/>ד״ר נילי בק</div>
+<!-- ============================================================
        SIDEBAR: replace these <li> items with your course's chapters.
        For the current chapter, add class="active" to its link.
        Group chapters under <nav-label> sections (add/remove as needed).
        ============================================================ -->
-
-  <div class="nav-label">בסיס הסתברותי</div>
-  <ul class="nav-list">
-    <li><a href="01-revision.html"><span class="nav-num">1</span>חזרה – הסתברות ומ״מ</a></li>
-    <li><a href="02-normal-clt.html"><span class="nav-num">2</span>נורמלי + מ.ה.מ.</a></li>
-  </ul>
-
-  <div class="nav-label">תהליכים סטוכסטיים</div>
-  <ul class="nav-list">
-    <li><a href="03-markov.html"><span class="nav-num">3</span>שרשרת מרקוב</a></li>
-    <li><a href="04-hmm.html"><span class="nav-num">4</span>Hidden Markov</a></li>
-  </ul>
-
-  <div class="nav-label">סטטיסטיקה תיאורית</div>
-  <ul class="nav-list">
-    <li><a href="05-descriptive.html"><span class="nav-num">5</span>סטטיסטיקה תיאורית</a></li>
-  </ul>
-
-  <div class="nav-label">בדיקת השערות</div>
-  <ul class="nav-list">
-    <li><a href="06-hypothesis-intro.html"><span class="nav-num">6</span>יסודות בדיקת השערות</a></li>
-    <li><a href="07-z-test.html"><span class="nav-num">7</span>מבחן z (σ ידועה)</a></li>
-    <li><a class="active" href="08-t-tests.html"><span class="nav-num">8</span>מבחני t · F</a></li>
-    <li><a href="09-nonparametric.html"><span class="nav-num">9</span>א־פרמטריים</a></li>
-    <li><a href="10-chi-squared.html"><span class="nav-num">10</span>χ² – טיב התאמה ואי־תלות</a></li>
-  </ul>
-
-  <div class="nav-label">חומרי עזר</div>
-  <ul class="nav-list">
-    <li><a href="formulas.html"><span class="nav-num">📐</span>דף נוסחאות</a></li>
-    <li><a href="cheat-sheet.html"><span class="nav-num">🗂️</span>Cheat sheet</a></li>
-  </ul>
-
+<div class="nav-label">בסיס הסתברותי</div>
+<ul class="nav-list">
+<li><a href="01-revision.html"><span class="nav-num">1</span>חזרה – הסתברות ומ״מ</a></li>
+<li><a href="02-normal-clt.html"><span class="nav-num">2</span>נורמלי + מ.ה.מ.</a></li>
+</ul>
+<div class="nav-label">תהליכים סטוכסטיים</div>
+<ul class="nav-list">
+<li><a href="03-markov.html"><span class="nav-num">3</span>שרשרת מרקוב</a></li>
+<li><a href="04-hmm.html"><span class="nav-num">4</span>Hidden Markov</a></li>
+</ul>
+<div class="nav-label">סטטיסטיקה תיאורית</div>
+<ul class="nav-list">
+<li><a href="05-descriptive.html"><span class="nav-num">5</span>סטטיסטיקה תיאורית</a></li>
+</ul>
+<div class="nav-label">בדיקת השערות</div>
+<ul class="nav-list">
+<li><a href="06-hypothesis-intro.html"><span class="nav-num">6</span>יסודות בדיקת השערות</a></li>
+<li><a href="07-z-test.html"><span class="nav-num">7</span>מבחן z (σ ידועה)</a></li>
+<li><a class="active" href="08-t-tests.html"><span class="nav-num">8</span>מבחני t · F</a></li>
+<li><a href="09-nonparametric.html"><span class="nav-num">9</span>א־פרמטריים</a></li>
+<li><a href="10-chi-squared.html"><span class="nav-num">10</span>χ² – טיב התאמה ואי־תלות</a></li>
+</ul>
+<div class="nav-label">חומרי עזר</div>
+<ul class="nav-list">
+<li><a href="formulas.html"><span class="nav-num">📐</span>דף נוסחאות</a></li>
+<li><a href="cheat-sheet.html"><span class="nav-num">🗂️</span>Cheat sheet</a></li>
+</ul>
 </aside>
-
 <main>
 <span class="page-eyebrow">פרק 8 · בדיקת השערות</span>
 <h1 class="page-title">מבחני <bdi dir="ltr">t</bdi> ומבחן <bdi dir="ltr">F</bdi></h1>
-<p class="hook">מה עושים כשלא יודעים את סטיית התקן, כלומר כמעט תמיד.</p><p class="klead">במקום סטיית התקן האמיתית משתמשים בזו של המדגם, ולכן ההתפלגות היא <strong><bdi dir="ltr">t</bdi></strong> עם <strong>דרגות חופש</strong>, ולא נורמלית. יש שלושה מצבים: מדגם אחד, מדגם <strong>מזווג</strong>, ושני מדגמים <strong>בלתי תלויים</strong>. <strong>מבחן <bdi dir="ltr">F</bdi></strong> בודק קודם אם השונויות שוות.</p>
-
+<p class="hook">מה עושים כשלא יודעים את <span class="gt" data-tip="שורש השונות: פיזור סביב הממוצע, ביחידות המקוריות." tabindex="0">סטיית התקן</span>, כלומר כמעט תמיד.</p><p class="klead">במקום סטיית התקן האמיתית משתמשים בזו של המדגם, ולכן ההתפלגות היא <strong><bdi dir="ltr">t</bdi></strong> עם <strong><span class="gt" data-tip="מספר הערכים שחופשיים להשתנות. קובע באיזו שורה של הטבלה משתמשים." tabindex="0">דרגות חופש</span></strong>, ולא נורמלית. יש שלושה מצבים: מדגם אחד, מדגם <strong><span class="gt" data-tip="שתי מדידות על אותו נבדק. עובדים על ההפרש ביניהן." tabindex="0">מזווג</span></strong>, ושני מדגמים <strong>בלתי תלויים</strong>. <strong>מבחן <bdi dir="ltr">F</bdi></strong> בודק קודם אם השונויות שוות.</p>
 <h2>1 · התפלגות t</h2>
 <div class="kbox theory">
 <div class="kbox-h"><span>הגדרה ותכונות</span></div>
 <div class="kbox-b">
-<p>אם \(X_{1}, \ldots , X_{n}\) מתפלגים \(N(\mu , \sigma ^{2})\) בלתי תלויים, ו־\(S^{2}\) הוא <strong>האומד החסר־הטיה</strong> לשונות:</p>
+<p>אם \(X_{1}, \ldots , X_{n}\) מתפלגים \(N(\mu , \sigma ^{2})\) בלתי תלויים, ו־\(S^{2}\) הוא <strong><span class="gt" data-tip="נוסחה שמחשבת מהמדגם הערכה לפרמטר לא ידוע." tabindex="0">האומד</span> <span class="gt" data-tip="אומד שבממוצע, על פני כל המדגמים, שווה לפרמטר האמיתי." tabindex="0">החסר־הטיה</span></strong> לשונות:</p>
 <p>$$S^2 = \frac{1}{n-1}\sum_{i=1}^n (X_i - \bar X)^2$$</p>
 <p>אז:</p>
 <p>$$T = \frac{\bar X - \mu}{S/\sqrt n} \sim t_{n-1}$$</p>
 <p>תכונות t<sub>k</sub>:</p>
 <ul>
 <li>סימטרית מסביב ל־0.</li>
-<li>שונות &gt; 1 (יותר פיזור מ־Z, "זנבות עבים").</li>
+<li><span class="gt" data-tip="תוחלת ריבוע המרחק מהתוחלת. מודדת פיזור." tabindex="0">שונות</span> &gt; 1 (יותר פיזור מ־Z, "זנבות עבים").</li>
 <li>ככל ש־\(k\) (=דרגות חופש) גדל ← t<sub>k</sub> ← N(0,1). בערך מ־k≥30 כבר אפשר לקרב.</li>
 <li>אין נוסחה סגורה — משתמשים בטבלאות או scipy.</li>
 </ul>
@@ -254,17 +240,17 @@
 <div class="kbox formula">
 <div class="kbox-h"><span>סטטיסטי, אזורי דחייה, p-value</span></div>
 <div class="kbox-b">
-<p>בדיקת השערה על תוחלת \(\mu\) כאשר \(\sigma\) לא ידועה.</p>
+<p>בדיקת השערה על <span class="gt" data-tip="הממוצע המשוקלל של כל הערכים, לפי ההסתברות שלהם." tabindex="0">תוחלת</span> \(\mu\) כאשר \(\sigma\) לא ידועה.</p>
 <p><strong>סטטיסטי המבחן:</strong></p>
 <p>$$T = \frac{\bar X_n - \mu_0}{S/\sqrt n} \sim t_{n-1}$$</p>
-<p>אזורי דחייה (אותו רעיון כמו ב־z, רק עם \(t_{n-1,1-\alpha}\)):</p>
+<p><span class="gt" data-tip="הערכים של הסטטיסטי שבגללם דוחים את השערת האפס." tabindex="0">אזורי דחייה</span> (אותו רעיון כמו ב־z, רק עם \(t_{n-1,1-\alpha}\)):</p>
 <p><strong>חד־צדדי שמאלי</strong> (\(H_{1}: \mu &lt; \mu _{0}\)):</p>
 <p>$$C = \{ T \le -t_{n-1,1-\alpha} \}$$</p>
 <p><strong>חד־צדדי ימני</strong> (\(H_{1}: \mu &gt; \mu _{0}\)):</p>
 <p>$$C = \{ T \ge t_{n-1,1-\alpha} \}$$</p>
 <p><strong>דו־צדדי</strong> (\(H_{1}: \mu \neq \mu _{0}\)):</p>
 <p>$$C = \{ |T| \ge t_{n-1,1-\alpha/2} \}$$</p>
-<p>p-value מחושב על אותו רעיון:</p>
+<p><span class="gt" data-tip="ההסתברות לקבל תוצאה קיצונית לפחות כמו זו שהתקבלה, אם השערת האפס נכונה." tabindex="0">p-value</span> מחושב על אותו רעיון:</p>
 <p>$$p.v(x_s) = \begin{cases} P(t_{n-1} \le t_s) &amp; \text{שמאלי} \\ P(t_{n-1} \ge t_s) &amp; \text{ימני} \\ 2\min\{P(t_{n-1} \le t_s),\, P(t_{n-1} \ge t_s)\} &amp; \text{דו-צדדי} \end{cases}$$</p>
 </div>
 </div>
@@ -288,7 +274,7 @@
 <div class="kbox-b">
 <p>$$\bar D = \frac{1}{n}\sum D_i, \quad S_D^2 = \frac{1}{n-1}\sum (D_i - \bar D)^2$$</p>
 <p>$$T = \frac{\bar D - 0}{S_D/\sqrt n} \sim t_{n-1}$$</p>
-<p>רווח סמך להפרש התוחלות:</p>
+<p><span class="gt" data-tip="טווח שמחושב מהמדגם, ובשיטה שלו נופל הפרמטר האמיתי באחוז קבוע מהמדגמים, למשל 95%." tabindex="0">רווח סמך</span> להפרש התוחלות:</p>
 <p>$$\left[ \bar D - t_{n-1,1-\alpha/2} \cdot \frac{S_D}{\sqrt n},\ \bar D + t_{n-1,1-\alpha/2} \cdot \frac{S_D}{\sqrt n} \right]$$</p>
 </div>
 </div>
@@ -309,7 +295,7 @@
 <li><strong>pooled t (שונויות שוות):</strong> מניחים \(\sigma _{X}^{2} = \sigma _{Y}^{2}\), מאמדים את השונות המשותפת ממוצעת ממושקלת.</li>
 <li><strong>Welch t (שונויות שונות):</strong> לא מניחים שוויון, מתאמים את דרגות החופש.</li>
 </ol>
-<p>איך מחליטים? <strong>מבחן F</strong> מקדים (סעיף 5).</p>
+<p>איך מחליטים? <strong><span class="gt" data-tip="בודק אם לשתי אוכלוסיות יש אותה שונות." tabindex="0">מבחן F</span></strong> מקדים (סעיף 5).</p>
 </div>
 </div>
 <div class="kbox formula">
@@ -347,8 +333,8 @@
 <ol>
 <li>חישוב \(\bar{X}, \bar{Y}, S_{X}^{2}, S_{Y}^{2}\).</li>
 <li>מבחן F לשוויון שונויות.</li>
-<li>אם לא דחינו שוויון ← השתמש ב־<strong>pooled t</strong>.</li>
-<li>אם דחינו שוויון ← השתמש ב־<strong>Welch t</strong>.</li>
+<li>אם לא דחינו שוויון ← השתמש ב־<strong><span class="gt" data-tip="מבחן t לשני מדגמים בלתי תלויים, כשהשונויות שוות. משלב את שתיהן להערכה אחת." tabindex="0">pooled t</span></strong>.</li>
+<li>אם דחינו שוויון ← השתמש ב־<strong><span class="gt" data-tip="מבחן t לשני מדגמים בלתי תלויים, בלי להניח שהשונויות שוות." tabindex="0">Welch t</span></strong>.</li>
 <li>השוואה ל־α הראשי של מבחן ההפרש בתוחלות.</li>
 </ol>
 </div>
@@ -357,7 +343,7 @@
 <div class="kbox exercise">
 <div class="kbox-h"><span>תרגיל 1 — מדגם בודד</span></div>
 <div class="kbox-b">
-<p>מרחק קפיצה בחלל: \(N(20, 4)\) שנות אור. ספינה הגיעה ליקום מקבילי וטוענים שתוחלת המרחק קטנה. ב־5 קפיצות נמדדו: \(18, 17, 18, 19, 20\). בדקו ברמת מובהקות 5%.</p>
+<p>מרחק קפיצה בחלל: \(N(20, 4)\) שנות אור. ספינה הגיעה ליקום מקבילי וטוענים שתוחלת המרחק קטנה. ב־5 קפיצות נמדדו: \(18, 17, 18, 19, 20\). בדקו <span class="gt" data-tip="הסיכוי המרבי שמסכימים לקחת לדחיית השערת אפס נכונה. מסומנת α." tabindex="0">ברמת מובהקות</span> 5%.</p>
 <details class="sol"><summary>פתרון</summary><div class="ans">
 <p>\(H_{0}: \mu = 20, H_{1}: \mu &lt; 20\). n = 5, α = 0.05.</p>
 <p><strong>הכנה — חישובי מדגם:</strong></p>
@@ -375,7 +361,6 @@
 <p>\(\text{p.v} = P(t_{4} \le -3.14) \approx 0.0173\) (מ־scipy.stats.t.cdf). \(0.0173 &lt; 0.05\) ← <strong>דוחים</strong>.</p>
 <p>שלוש השיטות מסכימות: תוחלת המרחק קטנה ביקום המקבילי.</p>
 </div></details>
-
 </div>
 </div>
 <div class="kbox exercise">
@@ -402,7 +387,6 @@
 <p>\([\bar{X} \pm t_{8, 0.975} \cdot S/\sqrt{n}] = [70.44 \pm 2.306\cdot 3.03] = [70.44 \pm 6.99] = [63.45, 77.43]\)</p>
 <p>79 מחוץ ← מאשר את הדחייה בסעיף (ב).</p>
 </div></details>
-
 </div>
 </div>
 <div class="kbox exercise">
@@ -436,7 +420,6 @@
 <p>\(\text{p.v} = P(t_{3} \ge 2.03) \approx 0.0676\). \(0.0676 &lt; 0.1\) ← <strong>דוחים</strong>.</p>
 <p>(שימו לב: ברמת 5% לא היו דוחים כאן — \(0.0676 &gt; 0.05\).) תוחלת זמן הטלוויזיה ארוכה יותר ברמת 10%.</p>
 </div></details>
-
 </div>
 </div>
 <div class="kbox exercise">
@@ -453,7 +436,6 @@
 <p>קריטי דו־צדדי \(t_{30, 0.995} \approx 2.750\). \(2.26 &lt; 2.750\) ← <strong>לא דוחים</strong> H<sub>0</sub> ברמת 1%. אין מספיק ראיות להבדל בהכנסות.</p>
 <p>(הערה: ברמת 5% — קריטי \(t_{30, 0.975} \approx 2.042\), ושם <strong>היו דוחים</strong>.)</p>
 </div></details>
-
 </div>
 </div>
 <div class="chap-nav">
@@ -462,7 +444,7 @@
 </div>
 <!-- chapter content ends above this line -->
 </main>
-
 </div>
+<script src="../main/gtips.js" defer></script>
 </body>
 </html>

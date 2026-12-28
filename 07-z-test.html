@@ -1,21 +1,18 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+
+<html dir="rtl" lang="he">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>פרק 7 · מבחן z (σ ידועה)</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800&family=Frank+Ruhl+Libre:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/styles/atom-one-dark.min.css">
-<script defer src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/highlight.min.js"></script>
-
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800&amp;family=Frank+Ruhl+Libre:wght@400;500;700;900&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/styles/atom-one-dark.min.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/highlight.min.js"></script>
 <script>
   window.addEventListener('load', () => {
     if (window.renderMathInElement) {
@@ -25,7 +22,6 @@
     document.body.classList.add('ready');
   });
 </script>
-
 <style>
   :root {
     --bg: #fbf9f3; --bg-paper: #fffefa; --ink: #1c1917; --ink-soft: #44403c; --ink-mute: #78716c;
@@ -140,62 +136,52 @@
   .figure .cap { font-size: 13px; color: var(--ink-mute); margin-top: 12px; font-style: italic; }
   @media (max-width: 900px) { .app { grid-template-columns: 1fr; } .sidebar { position: static; height: auto; } main { padding: 32px 24px 80px; } h1.page-title { font-size: 36px; } h2 { font-size: 26px; } }
 </style>
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="stats" data-fam="ind" data-footer="body"></script><!-- /mta-theme -->
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="stats" data-fam="ind" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 </head>
 <body>
 <div class="app">
-
 <aside class="sidebar">
-  <div class="brand"><a href="index.html">סטטיסטיקה<br>ללמידה</a></div>
-  <div class="brand-sub">מדריך הכנה למבחן</div>
-  <div class="brand-meta">MTA · סמסטר ב׳ 2026<br>ד״ר נילי בק</div>
-
-  <!-- ============================================================
+<div class="brand"><a href="index.html">סטטיסטיקה<br/>ללמידה</a></div>
+<div class="brand-sub">מדריך הכנה למבחן</div>
+<div class="brand-meta">MTA · סמסטר ב׳ 2026<br/>ד״ר נילי בק</div>
+<!-- ============================================================
        SIDEBAR: replace these <li> items with your course's chapters.
        For the current chapter, add class="active" to its link.
        Group chapters under <nav-label> sections (add/remove as needed).
        ============================================================ -->
-
-  <div class="nav-label">בסיס הסתברותי</div>
-  <ul class="nav-list">
-    <li><a href="01-revision.html"><span class="nav-num">1</span>חזרה – הסתברות ומ״מ</a></li>
-    <li><a href="02-normal-clt.html"><span class="nav-num">2</span>נורמלי + מ.ה.מ.</a></li>
-  </ul>
-
-  <div class="nav-label">תהליכים סטוכסטיים</div>
-  <ul class="nav-list">
-    <li><a href="03-markov.html"><span class="nav-num">3</span>שרשרת מרקוב</a></li>
-    <li><a href="04-hmm.html"><span class="nav-num">4</span>Hidden Markov</a></li>
-  </ul>
-
-  <div class="nav-label">סטטיסטיקה תיאורית</div>
-  <ul class="nav-list">
-    <li><a href="05-descriptive.html"><span class="nav-num">5</span>סטטיסטיקה תיאורית</a></li>
-  </ul>
-
-  <div class="nav-label">בדיקת השערות</div>
-  <ul class="nav-list">
-    <li><a href="06-hypothesis-intro.html"><span class="nav-num">6</span>יסודות בדיקת השערות</a></li>
-    <li><a class="active" href="07-z-test.html"><span class="nav-num">7</span>מבחן z (σ ידועה)</a></li>
-    <li><a href="08-t-tests.html"><span class="nav-num">8</span>מבחני t · F</a></li>
-    <li><a href="09-nonparametric.html"><span class="nav-num">9</span>א־פרמטריים</a></li>
-    <li><a href="10-chi-squared.html"><span class="nav-num">10</span>χ² – טיב התאמה ואי־תלות</a></li>
-  </ul>
-
-  <div class="nav-label">חומרי עזר</div>
-  <ul class="nav-list">
-    <li><a href="formulas.html"><span class="nav-num">📐</span>דף נוסחאות</a></li>
-    <li><a href="cheat-sheet.html"><span class="nav-num">🗂️</span>Cheat sheet</a></li>
-  </ul>
-
+<div class="nav-label">בסיס הסתברותי</div>
+<ul class="nav-list">
+<li><a href="01-revision.html"><span class="nav-num">1</span>חזרה – הסתברות ומ״מ</a></li>
+<li><a href="02-normal-clt.html"><span class="nav-num">2</span>נורמלי + מ.ה.מ.</a></li>
+</ul>
+<div class="nav-label">תהליכים סטוכסטיים</div>
+<ul class="nav-list">
+<li><a href="03-markov.html"><span class="nav-num">3</span>שרשרת מרקוב</a></li>
+<li><a href="04-hmm.html"><span class="nav-num">4</span>Hidden Markov</a></li>
+</ul>
+<div class="nav-label">סטטיסטיקה תיאורית</div>
+<ul class="nav-list">
+<li><a href="05-descriptive.html"><span class="nav-num">5</span>סטטיסטיקה תיאורית</a></li>
+</ul>
+<div class="nav-label">בדיקת השערות</div>
+<ul class="nav-list">
+<li><a href="06-hypothesis-intro.html"><span class="nav-num">6</span>יסודות בדיקת השערות</a></li>
+<li><a class="active" href="07-z-test.html"><span class="nav-num">7</span>מבחן z (σ ידועה)</a></li>
+<li><a href="08-t-tests.html"><span class="nav-num">8</span>מבחני t · F</a></li>
+<li><a href="09-nonparametric.html"><span class="nav-num">9</span>א־פרמטריים</a></li>
+<li><a href="10-chi-squared.html"><span class="nav-num">10</span>χ² – טיב התאמה ואי־תלות</a></li>
+</ul>
+<div class="nav-label">חומרי עזר</div>
+<ul class="nav-list">
+<li><a href="formulas.html"><span class="nav-num">📐</span>דף נוסחאות</a></li>
+<li><a href="cheat-sheet.html"><span class="nav-num">🗂️</span>Cheat sheet</a></li>
+</ul>
 </aside>
-
 <main>
 <span class="page-eyebrow">פרק 7 · בדיקת השערות</span>
 <h1 class="page-title">מבחן <bdi dir="ltr">z</bdi>: כשסטיית התקן ידועה</h1>
-<p class="hook">האם הממוצע באוכלוסייה באמת השתנה, או שזה רק מקרה?</p><p class="klead"><strong>מבחן <bdi dir="ltr">z</bdi></strong> בודק טענה על תוחלת כשסטיית התקן של האוכלוסייה ידועה. מחשבים בכמה סטיות תקן הממוצע שקיבלנו רחוק מהצפוי. <strong><bdi dir="ltr">p-value</bdi></strong> הוא הסיכוי לתוצאה קיצונית לפחות כמו שלנו אם השערת האפס נכונה. <strong>רווח סמך</strong> עונה על אותה שאלה בצורה אחרת.</p>
-
+<p class="hook">האם הממוצע באוכלוסייה באמת השתנה, או שזה רק מקרה?</p><p class="klead"><strong>מבחן <bdi dir="ltr">z</bdi></strong> בודק טענה על <span class="gt" data-tip="הממוצע המשוקלל של כל הערכים, לפי ההסתברות שלהם." tabindex="0">תוחלת</span> <span class="gt" data-tip="שורש השונות: פיזור סביב הממוצע, ביחידות המקוריות." tabindex="0">כשסטיית התקן</span> של האוכלוסייה ידועה. מחשבים בכמה סטיות תקן הממוצע שקיבלנו רחוק מהצפוי. <strong><bdi dir="ltr"><span class="gt" data-tip="ההסתברות לקבל תוצאה קיצונית לפחות כמו זו שהתקבלה, אם השערת האפס נכונה." tabindex="0">p-value</span></bdi></strong> הוא הסיכוי לתוצאה קיצונית לפחות כמו שלנו אם <span class="gt" data-tip="טענת ברירת המחדל שבודקים. דוחים אותה רק כשהנתונים מספיק חריגים." tabindex="0">השערת האפס</span> נכונה. <strong><span class="gt" data-tip="טווח שמחושב מהמדגם, ובשיטה שלו נופל הפרמטר האמיתי באחוז קבוע מהמדגמים, למשל 95%." tabindex="0">רווח סמך</span></strong> עונה על אותה שאלה בצורה אחרת.</p>
 <h2>1 · המסגרת — שלוש בדיקות אפשריות</h2>
 <div class="kbox theory">
 <div class="kbox-h"><span>אותה \(H_{0}\), שלוש \(H_{1}\)</span></div>
@@ -215,7 +201,7 @@
 <div class="kbox theory">
 <div class="kbox-h"><span>התפלגות הממוצע</span></div>
 <div class="kbox-b">
-<p>תחת \(H_{0}\) (וכאשר האוכלוסייה נורמלית, או n גדול לפי מ.ה.מ):</p>
+<p>תחת \(H_{0}\) (וכאשר האוכלוסייה נורמלית, או n גדול לפי <span class="gt" data-tip="סכום או ממוצע של הרבה משתנים בלתי תלויים ושווי התפלגות מתפלג בקירוב נורמלי." tabindex="0">מ.ה.מ</span>):</p>
 <p>$$\bar X_n \sim N\!\left(\mu_0,\ \frac{\sigma^2}{n}\right)$$</p>
 <p>כלומר הסטטיסטי המתוקנן:</p>
 <p>$$Z = \frac{\bar X_n - \mu_0}{\sigma/\sqrt n} \sim N(0,1)$$</p>
@@ -289,7 +275,7 @@
 <text fill="#1c1917" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle" x="120" y="20">H₁: μ ≠ μ₀</text>
 </g>
 </svg>
-<div class="cap">שלושת אזורי הדחייה. בדו־צדדי <span dir="ltr">α</span> מתחלק לשני זנבות, ולכן צריך <span dir="ltr">Z<sub>1−α/2</sub></span> במקום <span dir="ltr">Z<sub>1−α</sub></span>.</div>
+<div class="cap">שלושת <span class="gt" data-tip="הערכים של הסטטיסטי שבגללם דוחים את השערת האפס." tabindex="0">אזורי הדחייה</span>. בדו־צדדי <span dir="ltr">α</span> מתחלק לשני זנבות, ולכן צריך <span dir="ltr">Z<sub>1−α/2</sub></span> במקום <span dir="ltr">Z<sub>1−α</sub></span>.</div>
 </div>
 <div class="kbox summary">
 <div class="kbox-h"><span>ערכי Z חשובים</span></div>
@@ -349,14 +335,14 @@
 <div class="kbox-h"><span>אורך הרווח</span></div>
 <div class="kbox-b">
 <p>$$\text{אורך} = 2 \cdot Z_{1-\alpha/2} \cdot \frac{\sigma}{\sqrt n}$$</p>
-<p>תלוי ב־3 דברים: <strong>רמת הסמך</strong> (גבוהה ← רחב יותר), <strong>שונות האוכלוסייה</strong> (גדולה ← רחב), <strong>גודל המדגם</strong> (גדול ← צר). כדי לחתוך את אורך הרווח לחצי — צריך מדגם פי 4 בגודל.</p>
+<p>תלוי ב־3 דברים: <strong>רמת הסמך</strong> (גבוהה ← רחב יותר), <strong><span class="gt" data-tip="תוחלת ריבוע המרחק מהתוחלת. מודדת פיזור." tabindex="0">שונות</span> האוכלוסייה</strong> (גדולה ← רחב), <strong>גודל המדגם</strong> (גדול ← צר). כדי לחתוך את אורך הרווח לחצי — צריך מדגם פי 4 בגודל.</p>
 </div>
 </div>
 <h2>6 · הקשר בין רווח סמך לבדיקת השערות דו־צדדית</h2>
 <div class="kbox theory">
 <div class="kbox-h"><span>שתי דרכים, מסקנה אחת</span></div>
 <div class="kbox-b">
-<p>בדיקת השערות דו־צדדית \(H_{0}: \mu = \mu _{0}\) נגד \(H_{1}: \mu \neq \mu _{0}\) ברמת מובהקות α, שקולה לחישוב רווח סמך ברמת סמך \(1 - \alpha\):</p>
+<p>בדיקת השערות דו־צדדית \(H_{0}: \mu = \mu _{0}\) נגד \(H_{1}: \mu \neq \mu _{0}\) <span class="gt" data-tip="הסיכוי המרבי שמסכימים לקחת לדחיית השערת אפס נכונה. מסומנת α." tabindex="0">ברמת מובהקות</span> α, שקולה לחישוב רווח סמך ברמת סמך \(1 - \alpha\):</p>
 <ul>
 <li>אם \(\mu _{0}\) <strong>נמצא בתוך</strong> הרווח ← לא דוחים את H<sub>0</sub>.</li>
 <li>אם \(\mu _{0}\) <strong>מחוץ</strong> לרווח ← דוחים את H<sub>0</sub>.</li>
@@ -388,7 +374,6 @@
 <p>$$\pi = P_{\mu_1}(\bar X \ge 76.17) = P\!\left(Z \ge \frac{76.17 - 74}{3.75}\right) = P(Z \ge 0.579) \approx 1 - \Phi(0.58) ≈ 0.281$$</p>
 <p>עוצמה ≈ 28%. נמוכה — המדגם קטן יחסית להפרש בין 70 ל־74 (בסטיות תקן).</p>
 </div></details>
-
 </div>
 </div>
 <div class="kbox exercise">
@@ -413,7 +398,6 @@
 <p>\([x_{s} - Z_{0.975}\cdot \sigma /\sqrt{n}, x_{s} + Z_{0.975}\cdot \sigma /\sqrt{n}] = [1.8 - 1.96\cdot 0.0791, 1.8 + 1.96\cdot 0.0791] = [1.645, 1.955]\)</p>
 <p>הקשר עם סעיף א': כאמור, 2 לא נמצא ברווח, מה שעקבי עם הדחייה ברמת 5%.</p>
 </div></details>
-
 </div>
 </div>
 <div class="kbox exercise">
@@ -426,7 +410,6 @@
 <p>$$\frac{3.92}{\sqrt n} \le 0.15 \;\Leftrightarrow\; \sqrt n \ge \frac{3.92}{0.15} = 26.13 \;\Leftrightarrow\; n \ge 683$$</p>
 <p>צריך לפחות <strong>683 ימים</strong>. גודל המדגם גדל ברבועי כאשר רוצים לחתוך אורך פי 5.</p>
 </div></details>
-
 </div>
 </div>
 <div class="chap-nav">
@@ -435,7 +418,7 @@
 </div>
 <!-- chapter content ends above this line -->
 </main>
-
 </div>
+<script src="../main/gtips.js" defer></script>
 </body>
 </html>

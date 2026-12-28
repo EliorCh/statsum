@@ -1,21 +1,18 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+
+<html dir="rtl" lang="he">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>פרק 9 · מבחנים א־פרמטריים</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800&family=Frank+Ruhl+Libre:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/styles/atom-one-dark.min.css">
-<script defer src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/highlight.min.js"></script>
-
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800&amp;family=Frank+Ruhl+Libre:wght@400;500;700;900&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/styles/atom-one-dark.min.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/highlight.min.js"></script>
 <script>
   window.addEventListener('load', () => {
     if (window.renderMathInElement) {
@@ -25,7 +22,6 @@
     document.body.classList.add('ready');
   });
 </script>
-
 <style>
   :root {
     --bg: #fbf9f3; --bg-paper: #fffefa; --ink: #1c1917; --ink-soft: #44403c; --ink-mute: #78716c;
@@ -140,69 +136,59 @@
   .figure .cap { font-size: 13px; color: var(--ink-mute); margin-top: 12px; font-style: italic; }
   @media (max-width: 900px) { .app { grid-template-columns: 1fr; } .sidebar { position: static; height: auto; } main { padding: 32px 24px 80px; } h1.page-title { font-size: 36px; } h2 { font-size: 26px; } }
 </style>
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="stats" data-fam="ind" data-footer="body"></script><!-- /mta-theme -->
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="stats" data-fam="ind" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 </head>
 <body>
 <div class="app">
-
 <aside class="sidebar">
-  <div class="brand"><a href="index.html">סטטיסטיקה<br>ללמידה</a></div>
-  <div class="brand-sub">מדריך הכנה למבחן</div>
-  <div class="brand-meta">MTA · סמסטר ב׳ 2026<br>ד״ר נילי בק</div>
-
-  <!-- ============================================================
+<div class="brand"><a href="index.html">סטטיסטיקה<br/>ללמידה</a></div>
+<div class="brand-sub">מדריך הכנה למבחן</div>
+<div class="brand-meta">MTA · סמסטר ב׳ 2026<br/>ד״ר נילי בק</div>
+<!-- ============================================================
        SIDEBAR: replace these <li> items with your course's chapters.
        For the current chapter, add class="active" to its link.
        Group chapters under <nav-label> sections (add/remove as needed).
        ============================================================ -->
-
-  <div class="nav-label">בסיס הסתברותי</div>
-  <ul class="nav-list">
-    <li><a href="01-revision.html"><span class="nav-num">1</span>חזרה – הסתברות ומ״מ</a></li>
-    <li><a href="02-normal-clt.html"><span class="nav-num">2</span>נורמלי + מ.ה.מ.</a></li>
-  </ul>
-
-  <div class="nav-label">תהליכים סטוכסטיים</div>
-  <ul class="nav-list">
-    <li><a href="03-markov.html"><span class="nav-num">3</span>שרשרת מרקוב</a></li>
-    <li><a href="04-hmm.html"><span class="nav-num">4</span>Hidden Markov</a></li>
-  </ul>
-
-  <div class="nav-label">סטטיסטיקה תיאורית</div>
-  <ul class="nav-list">
-    <li><a href="05-descriptive.html"><span class="nav-num">5</span>סטטיסטיקה תיאורית</a></li>
-  </ul>
-
-  <div class="nav-label">בדיקת השערות</div>
-  <ul class="nav-list">
-    <li><a href="06-hypothesis-intro.html"><span class="nav-num">6</span>יסודות בדיקת השערות</a></li>
-    <li><a href="07-z-test.html"><span class="nav-num">7</span>מבחן z (σ ידועה)</a></li>
-    <li><a href="08-t-tests.html"><span class="nav-num">8</span>מבחני t · F</a></li>
-    <li><a class="active" href="09-nonparametric.html"><span class="nav-num">9</span>א־פרמטריים</a></li>
-    <li><a href="10-chi-squared.html"><span class="nav-num">10</span>χ² – טיב התאמה ואי־תלות</a></li>
-  </ul>
-
-  <div class="nav-label">חומרי עזר</div>
-  <ul class="nav-list">
-    <li><a href="formulas.html"><span class="nav-num">📐</span>דף נוסחאות</a></li>
-    <li><a href="cheat-sheet.html"><span class="nav-num">🗂️</span>Cheat sheet</a></li>
-  </ul>
-
+<div class="nav-label">בסיס הסתברותי</div>
+<ul class="nav-list">
+<li><a href="01-revision.html"><span class="nav-num">1</span>חזרה – הסתברות ומ״מ</a></li>
+<li><a href="02-normal-clt.html"><span class="nav-num">2</span>נורמלי + מ.ה.מ.</a></li>
+</ul>
+<div class="nav-label">תהליכים סטוכסטיים</div>
+<ul class="nav-list">
+<li><a href="03-markov.html"><span class="nav-num">3</span>שרשרת מרקוב</a></li>
+<li><a href="04-hmm.html"><span class="nav-num">4</span>Hidden Markov</a></li>
+</ul>
+<div class="nav-label">סטטיסטיקה תיאורית</div>
+<ul class="nav-list">
+<li><a href="05-descriptive.html"><span class="nav-num">5</span>סטטיסטיקה תיאורית</a></li>
+</ul>
+<div class="nav-label">בדיקת השערות</div>
+<ul class="nav-list">
+<li><a href="06-hypothesis-intro.html"><span class="nav-num">6</span>יסודות בדיקת השערות</a></li>
+<li><a href="07-z-test.html"><span class="nav-num">7</span>מבחן z (σ ידועה)</a></li>
+<li><a href="08-t-tests.html"><span class="nav-num">8</span>מבחני t · F</a></li>
+<li><a class="active" href="09-nonparametric.html"><span class="nav-num">9</span>א־פרמטריים</a></li>
+<li><a href="10-chi-squared.html"><span class="nav-num">10</span>χ² – טיב התאמה ואי־תלות</a></li>
+</ul>
+<div class="nav-label">חומרי עזר</div>
+<ul class="nav-list">
+<li><a href="formulas.html"><span class="nav-num">📐</span>דף נוסחאות</a></li>
+<li><a href="cheat-sheet.html"><span class="nav-num">🗂️</span>Cheat sheet</a></li>
+</ul>
 </aside>
-
 <main>
 <span class="page-eyebrow">פרק 9 · בדיקת השערות</span>
 <h1 class="page-title">מבחנים א-פרמטריים</h1>
-<p class="hook">איך משווים קבוצות כשהנתונים לא מתפלגים נורמלית.</p><p class="klead">מבחנים <strong>א-פרמטריים</strong> לא דורשים התפלגות נורמלית. רובם מחליפים את הערכים ב<strong>דרגות</strong>, כלומר במקום שלהם בסדר. <strong><bdi dir="ltr">Wilcoxon</bdi></strong> ו<strong>מבחן הסימן</strong> מתאימים לזוגות, ו-<strong><bdi dir="ltr">Mann–Whitney</bdi></strong> לשתי קבוצות נפרדות.</p>
-
+<p class="hook">איך משווים קבוצות כשהנתונים לא מתפלגים נורמלית.</p><p class="klead">מבחנים <strong><span class="gt" data-tip="מבחן שלא מניח התפלגות מסוימת. עובד עם סימנים או דירוגים." tabindex="0">א-פרמטריים</span></strong> לא דורשים התפלגות נורמלית. רובם מחליפים את הערכים ב<strong>דרגות</strong>, כלומר במקום שלהם בסדר. <strong><bdi dir="ltr"><span class="gt" data-tip="מבחן למדגם מזווג, שמדרג את ההפרשים לפי גודלם." tabindex="0">Wilcoxon</span></bdi></strong> ו<strong>מבחן הסימן</strong> מתאימים לזוגות, ו-<strong><bdi dir="ltr"><span class="gt" data-tip="מבחן לשני מדגמים בלתי תלויים, לפי הדירוג של כל הערכים יחד." tabindex="0">Mann–Whitney</span></bdi></strong> לשתי קבוצות נפרדות.</p>
 <h2>1 · המוטיבציה</h2>
 <div class="kbox theory">
 <div class="kbox-h"><span>מתי עוברים לא־פרמטרי</span></div>
 <div class="kbox-b">
 <p>שלוש סיבות נפוצות:</p>
 <ol>
-<li><strong>משתנה סדר</strong> (אורדינלי). ציון "מהמם / טוב / סביר / גרוע" אי אפשר להפעיל עליו ממוצע ושונות.</li>
+<li><strong>משתנה סדר</strong> (אורדינלי). ציון "מהמם / טוב / סביר / גרוע" אי אפשר להפעיל עליו ממוצע <span class="gt" data-tip="תוחלת ריבוע המרחק מהתוחלת. מודדת פיזור." tabindex="0">ושונות</span>.</li>
 <li><strong>משתנה כמותי שלא נורמלי</strong>. בדקנו (היסטוגרמה / boxplot / מבחן נורמליות) — לא נורמלי. מבחני t לא תקפים.</li>
 <li><strong>מדגם קטן עם חשד לחריגות חזקות</strong>. גם אם האוכלוסייה אולי נורמלית, אין מספיק תצפיות לבטוח.</li>
 </ol>
@@ -213,7 +199,7 @@
 <div class="kbox theory">
 <div class="kbox-h"><span>מה זה ולמה</span></div>
 <div class="kbox-b">
-<p>הגרסה הא־פרמטרית של t מזווג. דורש <strong>ערכים מספריים</strong> (כי מחשבים הפרשים) אבל לא דורש נורמליות. הנחה היחידה: התפלגות ההפרשים <strong>סימטרית</strong>. תחת H<sub>0</sub> סימטרית מסביב ל־0.</p>
+<p>הגרסה הא־פרמטרית של t <span class="gt" data-tip="שתי מדידות על אותו נבדק. עובדים על ההפרש ביניהן." tabindex="0">מזווג</span>. דורש <strong>ערכים מספריים</strong> (כי מחשבים הפרשים) אבל לא דורש נורמליות. הנחה היחידה: התפלגות ההפרשים <strong>סימטרית</strong>. תחת H<sub>0</sub> סימטרית מסביב ל־0.</p>
 <p>\(H_{0}:\) אין הבדל בין שני הגדלים המושווים. \(H_{1}:\) יש הבדל (חד־צדדי או דו־צדדי).</p>
 </div>
 </div>
@@ -239,7 +225,7 @@
 <ul>
 <li>חד־צדדי ימני (H<sub>1</sub>: X &gt; Y): \(\text{p.v} = P(R_{+} \ge R_{+}^{S})\)</li>
 <li>חד־צדדי שמאלי: \(\text{p.v} = P(R_{+} \le R_{+}^{S})\)</li>
-<li>דו־צדדי: פי 2 מהקטן מבין השניים (תלוי בכיוון שבו \(R_{+}^{S}\) רחוק מהתוחלת).</li>
+<li>דו־צדדי: פי 2 מהקטן מבין השניים (תלוי בכיוון שבו \(R_{+}^{S}\) רחוק <span class="gt" data-tip="הממוצע המשוקלל של כל הערכים, לפי ההסתברות שלהם." tabindex="0">מהתוחלת</span>).</li>
 </ul>
 <p><strong>תיקון רציפות:</strong> \(R_{+}\) בדיד — מקרבים \(P(R_{+} \ge k)\) ב־\(P(Y \ge k - 0.5)\) ו־\(P(R_{+} \le k)\) ב־\(P(Y \le k + 0.5)\). למדגמים קטנים (n* בערך 12–20) זה הבדל משמעותי.</p>
 <p><strong>מדגם קטן מאוד</strong> (n* &lt; 8): חישוב מדויק על־ידי ספירת כל הצירופים האפשריים של סימני ההפרשים, כפי שמדגימה דוגמה 1.</p>
@@ -255,7 +241,7 @@
     $$C = \bigl\{ R_+ \le \mu_R - Z_{1-\alpha}\, \sigma_R \bigr\} \;=\; \bigl\{ Z_s \le -Z_{1-\alpha} \bigr\}$$
     <p><strong>דו־צדדי</strong>:</p>
     $$C = \bigl\{ |R_+ - \mu_R| \ge Z_{1-\alpha/2}\, \sigma_R \bigr\} \;=\; \bigl\{ |Z_s| \ge Z_{1-\alpha/2} \bigr\}$$
-    <p>הערה: לקפדנות יש להחיל גם פה תיקון רציפות (\(\pm 0.5\)) על \(R_{+}^{S}\) לפני התקנון.</p>
+    <p>הערה: לקפדנות יש להחיל גם פה <span class="gt" data-tip="תוספת של חצי לגבול, כשמקרבים התפלגות של מספרים שלמים בעזרת נורמלית." tabindex="0">תיקון רציפות</span> (\(\pm 0.5\)) על \(R_{+}^{S}\) לפני <span class="gt" data-tip="מחסירים את התוחלת ומחלקים בסטיית התקן, ומקבלים נורמלית סטנדרטית." tabindex="0">התקנון</span>.</p>
 </div>
 </div>
 <h2>3 · מבחן הסימן (Sign Test)</h2>
@@ -273,11 +259,11 @@
 <ol>
 <li>סופרים בכמה זוגות ההפרש שונה מ־0 ← \(n^*\).</li>
 <li>סופרים בכמה ההפרש חיובי ← \(S_{+}^{S}\).</li>
-<li>תחת H<sub>0</sub>, \(S_{+} \sim B(n^*, 0.5)\) בינומית.</li>
+<li>תחת H<sub>0</sub>, \(S_{+} \sim B(n^*, 0.5)\) <span class="gt" data-tip="מספר ההצלחות ב-n ניסויים בלתי תלויים, עם אותו סיכוי להצלחה בכל ניסוי." tabindex="0">בינומית</span>.</li>
 <li>לקירוב נורמלי (n* גדול):</li>
 </ol>
 <p>$$S_+ \sim_{H_0} N(0.5 n^*,\ 0.25 n^*)$$</p>
-<p>p-value מחושב כרגיל לפי הכיוון.</p>
+<p><span class="gt" data-tip="ההסתברות לקבל תוצאה קיצונית לפחות כמו זו שהתקבלה, אם השערת האפס נכונה." tabindex="0">p-value</span> מחושב כרגיל לפי הכיוון.</p>
 <p><strong>תיקון רציפות:</strong> \(S_{+}\) בדיד (סופר אירועים), והקירוב הוא רציף. כשמחשבים \(P(S_{+} \ge k)\) מקרבים ב־\(P(Y \ge k - 0.5)\), וכן \(P(S_{+} \le k)\) ב־\(P(Y \le k + 0.5)\) (בדומה לפרק 2).</p>
 </div>
 </div>
@@ -335,7 +321,7 @@
     $$C = \bigl\{ R_X \le \mu_R - Z_{1-\alpha}\, \sigma_R \bigr\} \;=\; \bigl\{ Z_s \le -Z_{1-\alpha} \bigr\}$$
     <p><strong>דו־צדדי</strong>:</p>
     $$C = \bigl\{ |R_X - \mu_R| \ge Z_{1-\alpha/2}\, \sigma_R \bigr\} \;=\; \bigl\{ |Z_s| \ge Z_{1-\alpha/2} \bigr\}$$
-    <p>(אותם אזורי דחייה מתאימים ל־R<sub>Y</sub> בהחלפת אינדקסים, ול־M<sub>X</sub> = U עם תוחלת ושונות מתאימות.) בקפדנות — תיקון רציפות (\(\pm 0.5\)) על \(R_{X}^{S}\) לפני התקנון.</p>
+    <p>(אותם <span class="gt" data-tip="הערכים של הסטטיסטי שבגללם דוחים את השערת האפס." tabindex="0">אזורי דחייה</span> מתאימים ל־R<sub>Y</sub> בהחלפת אינדקסים, ול־M<sub>X</sub> = U עם תוחלת ושונות מתאימות.) בקפדנות — תיקון רציפות (\(\pm 0.5\)) על \(R_{X}^{S}\) לפני התקנון.</p>
 </div>
 </div>
 <div class="kbox theory">
@@ -364,7 +350,7 @@
 <tr><td>2 ב"ת, סולם סדר</td><td>—</td><td>Mann−Whitney</td></tr>
 </tbody>
 </table>
-<p><strong>כלל אצבע</strong>: אם המבחן הפרמטרי תקף — תמיד מועדף (עוצמה גבוהה יותר). אם לא ניתן (סדר/לא נורמלי/חשש) — עבר לא־פרמטרי.</p>
+<p><strong>כלל אצבע</strong>: אם המבחן הפרמטרי תקף — תמיד מועדף (<span class="gt" data-tip="הסיכוי לדחות את השערת האפס כשהיא באמת שגויה." tabindex="0">עוצמה</span> גבוהה יותר). אם לא ניתן (סדר/לא נורמלי/חשש) — עבר לא־פרמטרי.</p>
 </div>
 </div>
 <h2>6 · תרגילים</h2>
@@ -402,7 +388,6 @@
 <p>H<sub>1</sub>: Y &gt; X ← חד־צדדי ימני ← \(\text{p.v} = P(R_{+} \ge 5) = 2/8 = 0.25\).</p>
 <p>\(0.25 \le 0.3\) ← <strong>דוחים</strong> את H<sub>0</sub> ברמת 0.3. הציונים בסטטיסטיקה גבוהים יותר.</p>
 </div></details>
-
 </div>
 </div>
 <div class="kbox exercise">
@@ -419,7 +404,6 @@
 <p><strong>(ב) חד־צדדי ימני</strong> (H<sub>1</sub>: יום גבוה יותר ← S<sub>+</sub> גדול). p.v ≈ \(1 - \Phi (2.056) \approx 0.0199 &lt; 0.05\) ← <strong>דוחים</strong>. רמת הסוכרים ביום גבוהה יותר.</p>
 <p><em>(בלי תיקון רציפות היינו מקבלים \(Z_{s} \approx 2.214\) ו־p.v ≈ 0.0268 — קצת נמוך מדי, וזה ההבדל שמצדיק את התיקון.)</em></p>
 </div></details>
-
 </div>
 </div>
 <div class="kbox exercise">
@@ -442,7 +426,6 @@
 <p>\(0.0537 &gt; 0.01\) ← <strong>לא דוחים</strong> ברמת 0.01.</p>
 <p>שימו לב שגם ברמת 0.05 לא היינו דוחים (\(0.0537 &gt; 0.05\)). זה מתיישב יפה עם scipy שמחזיר \(\text{p.v} \approx 0.050\) (בגבול).</p>
 </div></details>
-
 </div>
 </div>
 <div class="kbox exercise">
@@ -459,7 +442,6 @@
 <p>(ג) <strong>t מזווג</strong>: מזווג, נורמליות ← המבחן הפרמטרי תקף ועוצמתי יותר.</p>
 <p>(ד) <strong>Sign</strong>: מזווג, סולם סדר בלבד (אין הפרש מספרי) ← Sign היחיד שתקף.</p>
 </div></details>
-
 </div>
 </div>
 <div class="chap-nav">
@@ -468,7 +450,7 @@
 </div>
 <!-- chapter content ends above this line -->
 </main>
-
 </div>
+<script src="../main/gtips.js" defer></script>
 </body>
 </html>

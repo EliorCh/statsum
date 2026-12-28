@@ -1,21 +1,18 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+
+<html dir="rtl" lang="he">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>פרק 6 · יסודות בדיקת השערות</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800&family=Frank+Ruhl+Libre:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/styles/atom-one-dark.min.css">
-<script defer src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/highlight.min.js"></script>
-
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800&amp;family=Frank+Ruhl+Libre:wght@400;500;700;900&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/styles/atom-one-dark.min.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/highlight.min.js"></script>
 <script>
   window.addEventListener('load', () => {
     if (window.renderMathInElement) {
@@ -25,7 +22,6 @@
     document.body.classList.add('ready');
   });
 </script>
-
 <style>
   :root {
     --bg: #fbf9f3; --bg-paper: #fffefa; --ink: #1c1917; --ink-soft: #44403c; --ink-mute: #78716c;
@@ -140,62 +136,52 @@
   .figure .cap { font-size: 13px; color: var(--ink-mute); margin-top: 12px; font-style: italic; }
   @media (max-width: 900px) { .app { grid-template-columns: 1fr; } .sidebar { position: static; height: auto; } main { padding: 32px 24px 80px; } h1.page-title { font-size: 36px; } h2 { font-size: 26px; } }
 </style>
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="stats" data-fam="ind" data-footer="body"></script><!-- /mta-theme -->
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="stats" data-fam="ind" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 </head>
 <body>
 <div class="app">
-
 <aside class="sidebar">
-  <div class="brand"><a href="index.html">סטטיסטיקה<br>ללמידה</a></div>
-  <div class="brand-sub">מדריך הכנה למבחן</div>
-  <div class="brand-meta">MTA · סמסטר ב׳ 2026<br>ד״ר נילי בק</div>
-
-  <!-- ============================================================
+<div class="brand"><a href="index.html">סטטיסטיקה<br/>ללמידה</a></div>
+<div class="brand-sub">מדריך הכנה למבחן</div>
+<div class="brand-meta">MTA · סמסטר ב׳ 2026<br/>ד״ר נילי בק</div>
+<!-- ============================================================
        SIDEBAR: replace these <li> items with your course's chapters.
        For the current chapter, add class="active" to its link.
        Group chapters under <nav-label> sections (add/remove as needed).
        ============================================================ -->
-
-  <div class="nav-label">בסיס הסתברותי</div>
-  <ul class="nav-list">
-    <li><a href="01-revision.html"><span class="nav-num">1</span>חזרה – הסתברות ומ״מ</a></li>
-    <li><a href="02-normal-clt.html"><span class="nav-num">2</span>נורמלי + מ.ה.מ.</a></li>
-  </ul>
-
-  <div class="nav-label">תהליכים סטוכסטיים</div>
-  <ul class="nav-list">
-    <li><a href="03-markov.html"><span class="nav-num">3</span>שרשרת מרקוב</a></li>
-    <li><a href="04-hmm.html"><span class="nav-num">4</span>Hidden Markov</a></li>
-  </ul>
-
-  <div class="nav-label">סטטיסטיקה תיאורית</div>
-  <ul class="nav-list">
-    <li><a href="05-descriptive.html"><span class="nav-num">5</span>סטטיסטיקה תיאורית</a></li>
-  </ul>
-
-  <div class="nav-label">בדיקת השערות</div>
-  <ul class="nav-list">
-    <li><a class="active" href="06-hypothesis-intro.html"><span class="nav-num">6</span>יסודות בדיקת השערות</a></li>
-    <li><a href="07-z-test.html"><span class="nav-num">7</span>מבחן z (σ ידועה)</a></li>
-    <li><a href="08-t-tests.html"><span class="nav-num">8</span>מבחני t · F</a></li>
-    <li><a href="09-nonparametric.html"><span class="nav-num">9</span>א־פרמטריים</a></li>
-    <li><a href="10-chi-squared.html"><span class="nav-num">10</span>χ² – טיב התאמה ואי־תלות</a></li>
-  </ul>
-
-  <div class="nav-label">חומרי עזר</div>
-  <ul class="nav-list">
-    <li><a href="formulas.html"><span class="nav-num">📐</span>דף נוסחאות</a></li>
-    <li><a href="cheat-sheet.html"><span class="nav-num">🗂️</span>Cheat sheet</a></li>
-  </ul>
-
+<div class="nav-label">בסיס הסתברותי</div>
+<ul class="nav-list">
+<li><a href="01-revision.html"><span class="nav-num">1</span>חזרה – הסתברות ומ״מ</a></li>
+<li><a href="02-normal-clt.html"><span class="nav-num">2</span>נורמלי + מ.ה.מ.</a></li>
+</ul>
+<div class="nav-label">תהליכים סטוכסטיים</div>
+<ul class="nav-list">
+<li><a href="03-markov.html"><span class="nav-num">3</span>שרשרת מרקוב</a></li>
+<li><a href="04-hmm.html"><span class="nav-num">4</span>Hidden Markov</a></li>
+</ul>
+<div class="nav-label">סטטיסטיקה תיאורית</div>
+<ul class="nav-list">
+<li><a href="05-descriptive.html"><span class="nav-num">5</span>סטטיסטיקה תיאורית</a></li>
+</ul>
+<div class="nav-label">בדיקת השערות</div>
+<ul class="nav-list">
+<li><a class="active" href="06-hypothesis-intro.html"><span class="nav-num">6</span>יסודות בדיקת השערות</a></li>
+<li><a href="07-z-test.html"><span class="nav-num">7</span>מבחן z (σ ידועה)</a></li>
+<li><a href="08-t-tests.html"><span class="nav-num">8</span>מבחני t · F</a></li>
+<li><a href="09-nonparametric.html"><span class="nav-num">9</span>א־פרמטריים</a></li>
+<li><a href="10-chi-squared.html"><span class="nav-num">10</span>χ² – טיב התאמה ואי־תלות</a></li>
+</ul>
+<div class="nav-label">חומרי עזר</div>
+<ul class="nav-list">
+<li><a href="formulas.html"><span class="nav-num">📐</span>דף נוסחאות</a></li>
+<li><a href="cheat-sheet.html"><span class="nav-num">🗂️</span>Cheat sheet</a></li>
+</ul>
 </aside>
-
 <main>
 <span class="page-eyebrow">פרק 6 · בדיקת השערות</span>
 <h1 class="page-title">יסודות בדיקת השערות</h1>
-<p class="hook">איך מחליטים לפי נתונים, ואיך שולטים בסיכוי לטעות.</p><p class="klead">ב<strong>בדיקת השערות</strong> יש <strong>השערת אפס</strong> ו<strong>השערה חלופית</strong>. דוחים את השערת האפס אם התוצאה נופלת ב<strong>אזור הדחייה</strong>. אפשר לטעות בשתי דרכים: לדחות השערה נכונה (<strong>α</strong>), או לא לדחות השערה שגויה (<strong>β</strong>). <strong>העוצמה</strong> היא הסיכוי לגלות הבדל שבאמת קיים.</p>
-
+<p class="hook">איך מחליטים לפי נתונים, ואיך שולטים בסיכוי לטעות.</p><p class="klead">ב<strong>בדיקת השערות</strong> יש <strong><span class="gt" data-tip="טענת ברירת המחדל שבודקים. דוחים אותה רק כשהנתונים מספיק חריגים." tabindex="0">השערת אפס</span></strong> ו<strong>השערה חלופית</strong>. דוחים את השערת האפס אם התוצאה נופלת ב<strong><span class="gt" data-tip="הערכים של הסטטיסטי שבגללם דוחים את השערת האפס." tabindex="0">אזור הדחייה</span></strong>. אפשר לטעות בשתי דרכים: לדחות השערה נכונה (<strong>α</strong>), או לא לדחות השערה שגויה (<strong>β</strong>). <strong><span class="gt" data-tip="הסיכוי לדחות את השערת האפס כשהיא באמת שגויה." tabindex="0">העוצמה</span></strong> היא הסיכוי לגלות הבדל שבאמת קיים.</p>
 <h2>1 · השפה הבסיסית</h2>
 <div class="kbox theory">
 <div class="kbox-h"><span>הגדרות חובה</span></div>
@@ -205,7 +191,7 @@
 <li><strong>פרמטר</strong> — גודל המאפיין את האוכלוסייה ואינו ידוע. אותיות יווניות: \(\mu , \sigma , p\).</li>
 <li><strong>מדגם</strong> — תת־קבוצה אקראית מהאוכלוסייה.</li>
 <li><strong>סטטיסטי</strong> — כל חישוב שנעשה על המדגם. אותיות לטיניות: \(\bar{X}, S, \hat{P}\).</li>
-<li><strong>אומד</strong> — סטטיסטי שמשמש לאמידת פרמטר באוכלוסייה. למשל \(\bar{X}\) אומד את \(\mu\).</li>
+<li><strong><span class="gt" data-tip="נוסחה שמחשבת מהמדגם הערכה לפרמטר לא ידוע." tabindex="0">אומד</span></strong> — סטטיסטי שמשמש לאמידת פרמטר באוכלוסייה. למשל \(\bar{X}\) אומד את \(\mu\).</li>
 </ul>
 <p>הסקה סטטיסטית כוללת שני ענפים: <strong>אמידה</strong> (להעריך את ערך הפרמטר) ו<strong>בדיקת השערות</strong> (להחליט אם הנחה מסוימת על הפרמטר נכונה).</p>
 </div>
@@ -246,8 +232,8 @@
 <tr><th></th><th>המציאות: H<sub>0</sub> נכונה</th><th>המציאות: H<sub>1</sub> נכונה</th></tr>
 </thead>
 <tbody>
-<tr><td><strong>לא דחינו H<sub>0</sub></strong></td><td>☺ צדקנו</td><td>טעות מסוג שני (β)</td></tr>
-<tr><td><strong>דחינו H<sub>0</sub></strong></td><td>טעות מסוג ראשון (α)</td><td>☺ צדקנו (עוצמה π)</td></tr>
+<tr><td><strong>לא דחינו H<sub>0</sub></strong></td><td>☺ צדקנו</td><td><span class="gt" data-tip="אי-דחייה של השערת האפס כשהיא בעצם שגויה." tabindex="0">טעות מסוג שני</span> (β)</td></tr>
+<tr><td><strong>דחינו H<sub>0</sub></strong></td><td><span class="gt" data-tip="דחיית השערת האפס כשהיא בעצם נכונה." tabindex="0">טעות מסוג ראשון</span> (α)</td><td>☺ צדקנו (עוצמה π)</td></tr>
 </tbody>
 </table>
 <p><strong>טעות מסוג ראשון</strong> — דחינו H₀ למרות שהיא נכונה (false alarm).</p>
@@ -337,7 +323,7 @@
 <div class="kbox example">
 <div class="kbox-h"><span>דוגמה — סארק או מייקל</span></div>
 <div class="kbox-b">
-<p>זמן המדיטציה היומי של מייקל מתפלג \(X \sim N(20, 9)\), ושל סארק \(Y \sim N(30, 1)\) (השונויות, לא סטיות תקן).</p>
+<p>זמן המדיטציה היומי של מייקל מתפלג \(X \sim N(20, 9)\), ושל סארק \(Y \sim N(30, 1)\) (השונויות, לא <span class="gt" data-tip="שורש השונות: פיזור סביב הממוצע, ביחידות המקוריות." tabindex="0">סטיות תקן</span>).</p>
 <p>טילי רשמה זמן ולא יודעת של מי. \(H_{0}:\) סארק. \(H_{1}:\) מייקל. אזור דחייה: <span class="term">C = {זמן ≤ 28}</span>.</p>
 <p><strong>α</strong> = P<sub>סארק</sub>(זמן ≤ 28) = P(Z ≤ (28−30)/1) = P(Z ≤ −2) = Φ(−2) ≈ <strong>0.0228</strong>.</p>
 <p><strong>β</strong> = P<sub>מייקל</sub>(זמן &gt; 28) = P(Z &gt; (28−20)/3) = P(Z &gt; 2.67) = 1 − Φ(2.67) ≈ <strong>0.0038</strong>.</p>
@@ -352,7 +338,7 @@
 <p>$$H_0: L = L_0 \quad,\quad H_1: L = L_1$$</p>
 <p><strong>יחס הנראות:</strong></p>
 <p>$$\lambda(X_1, \ldots, X_n) = \frac{L_{H_1}(X_1, \ldots, X_n)}{L_{H_0}(X_1, \ldots, X_n)}$$</p>
-<p><strong>הלמה (Neyman−Pearson):</strong> המבחן בעל העוצמה המקסימלית, מבין כל המבחנים עם רמת מובהקות ≤ α, הוא:</p>
+<p><strong>הלמה (Neyman−Pearson):</strong> המבחן בעל העוצמה המקסימלית, מבין כל המבחנים עם <span class="gt" data-tip="הסיכוי המרבי שמסכימים לקחת לדחיית השערת אפס נכונה. מסומנת α." tabindex="0">רמת מובהקות</span> ≤ α, הוא:</p>
 <p>$$C = \{ \lambda(X_1, \ldots, X_n) &gt; K \}$$</p>
 <p>כאשר \(K\) נקבע כך ש־\(P_{H_{0}}(\lambda &gt; K) = \alpha\).</p>
 <p><strong>אינטואיציה:</strong> דחה כאשר ההסת׳ של המדגם תחת H₁ הרבה יותר גדולה מתחת H₀ — אז המדגם "מעיד נגד" H₀.</p>
@@ -375,7 +361,7 @@
 <div class="kbox exercise">
 <div class="kbox-h"><span>תרגיל 1 — ניסוח השערות (דוגמת מודי 4 שעות)</span></div>
 <div class="kbox-b">
-<p>חברת תרופות טוענת שהיא ייצרה תרופה שמקצרת את זמן ההחלמה משפעת (התוחלת המקורית: שבוע, σ = 2 ימים).</p>
+<p>חברת תרופות טוענת שהיא ייצרה תרופה שמקצרת את זמן ההחלמה משפעת (<span class="gt" data-tip="הממוצע המשוקלל של כל הערכים, לפי ההסתברות שלהם." tabindex="0">התוחלת</span> המקורית: שבוע, σ = 2 ימים).</p>
 <p>(א) רשמו את \(H_{0}\) ואת \(H_{1}\). (ב) מה המשמעות של טעות מסוג ראשון? (ג) של טעות מסוג שני?</p>
 <details class="sol"><summary>פתרון</summary><div class="ans">
 <p>(א) הטענה היא של החברה (משהו חדש קורה) ← היא <strong>H<sub>1</sub></strong>:</p>
@@ -384,7 +370,6 @@
 <p>(ב) <strong>טעות מסוג ראשון</strong>: דחינו את H₀ למרות שהיא נכונה. כלומר נכריז שהתרופה עובדת — אבל בעצם היא לא. תוצאה: התרופה תאושר לשיווק לחינם, אנשים יקבלו אותה לחינם, ואין שיפור. הסת׳ = α.</p>
 <p>(ג) <strong>טעות מסוג שני</strong>: לא דחינו את H₀ למרות שהיא לא נכונה. התרופה עובדת — אבל לא הכרזנו על זה. תוצאה: תרופה מועילה לא מאושרת, אנשים סובלים יותר זמן. הסת׳ = β.</p>
 </div></details>
-
 </div>
 </div>
 <div class="kbox exercise">
@@ -398,7 +383,6 @@
 <p><strong>טעות מסוג שני</strong>: זיכינו אשם.</p>
 <p>סדר העדיפויות במערכת המשפט: עדיף לזכות אשם (β) מאשר להרשיע חף (α). זה אומר במונחים סטטיסטיים: α נמוכה מאוד, גם אם המחיר הוא β גבוה יותר.</p>
 </div></details>
-
 </div>
 </div>
 <div class="kbox exercise">
@@ -416,7 +400,6 @@
 <p>β = P<sub>H<sub>1</sub></sub>(X ≤ 2) = P(X=1) + P(X=2) = 0.2 + 0.16 = \(0.36\).</p>
 <p>אזור דחייה רע — שתי הטעויות גבוהות. שיפור אפשרי: דרוש \(X &gt; 5\) כדי לדחות H₀ (כי תחת H₀ זה <strong>בלתי אפשרי</strong> — α=0). אבל זה יעלה את β מאוד.</p>
 </div></details>
-
 </div>
 </div>
 <div class="chap-nav">
@@ -426,7 +409,7 @@
 <!-- chapter content ends above this line -->
 <div class="kbox summary"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><p><strong>שתי השערות:</strong> השערת האפס היא מצב ברירת המחדל, וההשערה החלופית היא מה שרוצים להראות.</p><p><strong>טעות מסוג ראשון (α):</strong> דחינו השערת אפס נכונה. את הסיכוי לטעות הזו בוחרים מראש.</p><p><strong>טעות מסוג שני (β):</strong> לא דחינו השערת אפס שגויה.</p><p><strong>עוצמה:</strong> שווה ל-1 פחות β, כלומר הסיכוי לגלות הבדל שבאמת קיים.</p><p><strong><bdi dir="ltr">p-value</bdi>:</strong> אם הוא קטן מ-α או שווה לה, דוחים את השערת האפס.</p></div></div>
 </main>
-
 </div>
+<script src="../main/gtips.js" defer></script>
 </body>
 </html>
